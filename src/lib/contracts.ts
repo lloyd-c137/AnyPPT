@@ -51,14 +51,14 @@ export const modelResultSchema = z.object({ decision: decisionSchema, slide: sli
 export type Slide = z.infer<typeof slideSchema>;
 export type Decision = z.infer<typeof decisionSchema>;
 export type OriginalSlide = { id: string; kind: "original"; title: string; text: string; index: number; pageNumber: number; documentId: string };
-type CandidateBase = { id: string; status: "ready" | "locked"; reason: string; createdAt: number; sourceSegmentId: string };
+type CandidateBase = { id: string; status: "ready" | "locked"; reason: string; createdAt: number; sourceSegmentId: string; intentKey?: string; relevance?: number; utility?: number };
 export type Candidate = (CandidateBase & { slide: Slide; kind: "generated" }) | (CandidateBase & { slide: OriginalSlide; kind: "original" });
 export type TranscriptSegment = { id: string; revision: number; startMs: number; endMs: number; text: string; final: boolean; speakerId: string | null };
 
 export function validateSlideFacts(slide: Slide) {
   const evidence = new Map(slide.evidence.map((item) => [item.id, item.excerpt]));
   for (const claim of slide.claims) {
-    if (claim.kind === "sourced" && (!claim.evidenceIds.length || claim.evidenceIds.some((id) => !evidence.has(id)))) return false;
+    if ((claim.kind === "sourced" || claim.kind === "live_statement") && (!claim.evidenceIds.length || claim.evidenceIds.some((id) => !evidence.has(id)))) return false;
   }
   if ((slide.layout.type === "metric" || slide.layout.type === "chart" || slide.layout.type === "evidence") && !evidence.has(slide.layout.evidenceId)) return false;
   if (slide.layout.type === "chart" && slide.layout.labels.length !== slide.layout.values.length) return false;

@@ -26,7 +26,7 @@
 
 | 能力 | 候选 | 决策 |
 |---|---|---|
-| 实时 STT | [Soniox](https://docs.soniox.com/stt), [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime-transcription), [Deepgram](https://developers.deepgram.com/docs/endpointing) | 用短录音对比，首版只集成一个；验证 diarization、partial、中文及成本 |
+| 实时 STT | [Soniox](https://docs.soniox.com/stt), [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime-transcription), [Deepgram](https://developers.deepgram.com/docs/endpointing) | 首版只实现 Soniox WebSocket adapter，使用 PCM16、partial/final、diarization 与中英提示；真实凭证和授权麦克风尚未验证，不集成第二供应商 |
 | Realtime agent framework | [Pipecat](https://github.com/pipecat-ai/pipecat), [LiveKit](https://docs.livekit.io/agents/) | 参考音频与取消；单机架构优先，不强制框架 |
 | PDF | [PDF.js](https://github.com/mozilla/pdf.js) | 使用现成解析与渲染；不自写 PDF parser |
 | Presentation | [Reveal.js](https://github.com/hakimel/reveal.js), [Slidev](https://github.com/slidevjs/slidev) | 参考导航和 presenter UX；采用单一 React runtime 避免双状态 |

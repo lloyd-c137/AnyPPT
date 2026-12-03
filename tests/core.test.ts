@@ -3,7 +3,7 @@ import test from "node:test";
 import { randomUUID } from "node:crypto";
 import { slideSchema, validateSlideFacts, type Slide } from "../src/lib/contracts";
 import { advanceSession, createSession, returnToMainline, restoreHistory, snapshot } from "../src/server/session-store";
-import { generationSnapshotStillRelevant } from "../src/server/intelligence";
+import { generationSnapshotStillRelevant, offerCandidate, retainCurrentIntent } from "../src/server/intelligence";
 
 const slide = (title: string): Slide => ({
   id: randomUUID(), title,
@@ -18,6 +18,7 @@ test("slide contracts reject unknown layout fields and unsupported evidence", ()
   assert.equal(slideSchema.safeParse(valid).success, true);
   assert.equal(validateSlideFacts(valid), true);
   assert.equal(slideSchema.safeParse({ ...valid, script: "alert(1)" }).success, false);
+  assert.equal(validateSlideFacts({ ...valid, claims: [{ ...valid.claims[0], evidenceIds: [] }] }), false);
   assert.equal(validateSlideFacts({ ...valid, layout: { type: "metric", value: 10, unit: "%", label: "growth", evidenceId: "missing" } } as Slide), false);
 });
 
@@ -55,4 +56,23 @@ test("late model output is valid only while its session, topic, and transcript p
   session.status = "paused";
   session.topicEpoch = 0;
   assert.equal(generationSnapshotStillRelevant(session, "0:segment-a", "We need to explain"), false);
+});
+
+test("candidate buffer ranks ready slides, caps at three, and preserves locked previews across intent changes", () => {
+  const session = createSession();
+  const candidate = (id: string, utility: number, status: "ready" | "locked" = "ready") => ({
+    id, kind: "generated" as const, slide: slide(id), status, reason: id, createdAt: Date.now(), sourceSegmentId: `0:${id}`, intentKey: id, relevance: utility, utility,
+  });
+  const low = candidate("low", 0.2);
+  const medium = candidate("medium", 0.5);
+  const high = candidate("high", 0.8);
+  const top = candidate("top", 1);
+  assert.equal(offerCandidate(session, low), true);
+  assert.equal(offerCandidate(session, medium), true);
+  assert.equal(offerCandidate(session, high), true);
+  session.candidates.find((item) => item.id === "low")!.status = "locked";
+  assert.equal(offerCandidate(session, top), true);
+  assert.deepEqual(session.candidates.map((item) => item.id), ["low", "top", "high"]);
+  retainCurrentIntent(session, "top");
+  assert.deepEqual(session.candidates.map((item) => item.id), ["low", "top"]);
 });

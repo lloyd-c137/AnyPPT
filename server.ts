@@ -90,6 +90,12 @@ function attachSoniox(socket: WebSocket, session: Session) {
   let lastSignature = "";
   let lastFinalAt = -1;
   let debounce: ReturnType<typeof setTimeout> | undefined;
+  const clearDebounce = () => {
+    if (!debounce) return;
+    clearTimeout(debounce);
+    session.timers.delete(debounce);
+    debounce = undefined;
+  };
 
   const replaceTranscript = (final: boolean) => {
     const text = `${stableText}${partialText}`.replace(/\s+/g, " ").trim();
@@ -106,13 +112,19 @@ function attachSoniox(socket: WebSocket, session: Session) {
     }
     revision++;
     const segment: TranscriptSegment = { id: segmentId, revision, startMs, endMs, text, final, speakerId: speakerIds.size === 1 ? `speaker-${[...speakerIds][0]}` : null };
+    const obsoleteJobs = [...session.jobs.entries()].filter(([jobSegmentId]) => jobSegmentId !== segment.id);
+    for (const [jobSegmentId, controller] of obsoleteJobs) {
+      controller.abort(new Error("A newer transcript segment superseded this prediction."));
+      session.jobs.delete(jobSegmentId);
+    }
+    if (obsoleteJobs.length) addMetric(session, "generation.canceled", segment.id, { count: obsoleteJobs.length, reason: "new_transcript_segment" });
     session.currentPartial = segment;
     if (final) {
       session.transcripts.push(segment);
       session.transcripts = session.transcripts.slice(-100);
       addMetric(session, "utterance.ended", segmentId, { utteranceEndAt: Date.now(), segmentEndMs: endMs });
       sessionBroadcast(session, "transcript.final", { segment });
-      if (debounce) clearTimeout(debounce);
+      clearDebounce();
       if (!session.candidates.some(({ sourceSegmentId }) => sourceSegmentId === segmentId) && !session.jobs.has(segmentId)) startPrediction(session, text, segment);
       segmentId = `${session.topicEpoch}:${randomUUID()}`;
       stableText = "";
@@ -123,12 +135,14 @@ function attachSoniox(socket: WebSocket, session: Session) {
       return;
     }
     sessionBroadcast(session, "transcript.partial", { segment });
-    if (debounce) clearTimeout(debounce);
-    debounce = setTimeout(() => {
+    clearDebounce();
+    const scheduled = setTimeout(() => {
+      session.timers.delete(scheduled);
       if (session.currentPartial?.id !== segmentId || session.currentPartial.revision !== revision || session.currentPartial.final) return;
       startPrediction(session, session.currentPartial.text, session.currentPartial);
     }, 650);
-    session.timers.add(debounce);
+    debounce = scheduled;
+    session.timers.add(scheduled);
   };
 
   upstream.on("open", () => {

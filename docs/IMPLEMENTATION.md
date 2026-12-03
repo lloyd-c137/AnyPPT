@@ -18,14 +18,17 @@ M0 · real microphone-to-slide vertical slice — application and authenticated 
 - DeepSeek authenticated model request through fnox — HTTP 200; returned JSON parsed successfully (50 tokens for the small smoke prompt).
 - DeepSeek `/models` authentication check — HTTP 200.
 - Authenticated DeepSeek generation smoke — `GENERATE`, valid flow slide, 948 provider tokens, clearly marked synthetic partial input. This does not prove microphone or pre-utterance timing.
-- Four later authenticated generation smoke samples with explicit layout objects — all `GENERATE`, one provider call each, 971–984 tokens, candidate ready in 1,511–1,829 ms (sample median 1,573 ms). Inputs were synthetic partial transcripts without project Q&A evidence; not an acceptance result for live speech.
-- `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test` (3/3), and `pnpm build` — passed.
+- Eleven authenticated generation smoke samples with explicit layout objects — all `GENERATE`, one provider call each, 965–984 tokens, candidate ready in 1,511–2,019 ms (sample median 1,852 ms). Inputs were synthetic partial transcripts without project Q&A evidence; not an acceptance result for live speech.
+- `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test` (4/4), and `pnpm build` — passed.
 - Production server on port 3101 — homepage HTTP 200, session creation HTTP 201, browser rendered Setup view. Dev server on port 3100 — Setup to Presenter/Audience flow passed.
 - Temporary three-page PDF plus Markdown uploaded through the running server; PDF.js extracted all three pages. Presenter Next committed page 1, rendered PDF canvas at 1280×720 with 6,521 non-white pixels; the Audience window showed the same frame and no transcript/control UI.
 - WebSocket/API check — audience token cannot navigate; presenter Next is idempotent for duplicate command IDs; audience snapshot omits private session data; session teardown returns 404 afterward.
 - Production navigation measurement — 30 pre-imported PDF page commands over local WebSocket; command-to-`display.committed` p50 0.17 ms, p95 0.59 ms, max 1.37 ms. This measures local state commit/broadcast, not audience paint.
+- Production browser render acknowledgment — first PDF page ack at 159 ms (PDF draw 143 ms); next page of the cached PDF at 42 ms (draw 25.7 ms). Two samples are insufficient for a P95 claim; the cold sample exceeds the 100 ms end-to-end target. The audience now acknowledges only after the shared renderer paints the generated slide or finishes drawing its PDF canvas.
 - Missing-provider fallback — a real session start without `SONIOX_API_KEY` moves to `degraded`; Stop moves it to `ended` and clears transcript state. No audio capture was started.
 - Production presenter UI without Soniox configuration — live-listening control is visibly disabled, while presentation/navigation remain available.
+- Content validation now rejects unsupported live-statement claims that omit their transcript evidence reference; covered by the core slide-contract test.
+- Candidate previews are ranked by the model's relevance/utility scores, capped at three, and locked previews survive intent changes; old ready previews are invalidated when the predicted intent changes.
 - First local PDF heading assertion expected an exact title; PDF.js correctly extracted title plus body, so the check was corrected to a prefix assertion and passed. No product defect was found.
 - Soniox WebSocket/audio requirements reviewed against the official current API reference; no authenticated stream run yet.
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SlideCanvas } from "@/components/slides/slide-canvas";
 import type { Slide } from "@/lib/contracts";
 
@@ -43,12 +43,12 @@ export function Audience({ id, token }: { id: string; token: string }) {
     versionRef.current = nextVersion;
     setVersion(nextVersion);
     setSlide(next);
-    const renderStart = performance.now();
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const ws = socket.current;
-      if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "display.rendered", displayVersion: nextVersion, renderMs: performance.now() - renderStart }));
-    }));
   }
+
+  const reportRendered = useCallback((renderedVersion: number, renderMs: number) => {
+    const ws = socket.current;
+    if (renderedVersion === versionRef.current && ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "display.rendered", displayVersion: renderedVersion, renderMs }));
+  }, []);
 
   async function fullscreen() {
     try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch {}
@@ -56,7 +56,7 @@ export function Audience({ id, token }: { id: string; token: string }) {
 
   return <main className="audience-shell">
     <div className="audience-top"><span className="wordmark light">anyppt<span>.</span></span><button onClick={fullscreen}>{typeof document !== "undefined" && document.fullscreenElement ? "Exit full screen" : "Full screen ↗"}</button></div>
-    <div className="audience-stage"><SlideCanvas slide={slide} sessionId={id} token={token} /></div>
+    <div className="audience-stage"><SlideCanvas slide={slide} sessionId={id} token={token} renderVersion={version} onRendered={reportRendered} /></div>
     <div className="audience-bottom"><span>{status === "connected" ? "LIVE PRESENTATION" : status.toUpperCase()}</span><span>{version ? `FRAME ${version}` : "WAITING FOR PRESENTER"}</span></div>
   </main>;
 }

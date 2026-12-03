@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { modelResultSchema, validateSlideFacts, type Candidate } from "@/lib/contracts";
-import { addMetric, type Material, type Session } from "@/server/session-store";
+import { addMetric, broadcast, type Material, type Session } from "@/server/session-store";
 
 const minuteStarts = new Map<string, number[]>();
 const active = new Map<string, number>();
@@ -29,6 +29,24 @@ function allowed(session: Session) {
   minuteStarts.set(session.id, recent);
   active.set(session.id, (active.get(session.id) ?? 0) + 1);
   return true;
+}
+
+export function offerCandidate(session: Session, candidate: Candidate) {
+  const locked = session.candidates.filter((item) => item.status === "locked");
+  const slots = Math.max(0, 3 - locked.length);
+  const ready = session.candidates.filter((item) => item.status !== "locked").concat(candidate)
+    .sort((a, b) => ((b.relevance ?? 0) + (b.utility ?? 0)) - ((a.relevance ?? 0) + (a.utility ?? 0)) || a.createdAt - b.createdAt)
+    .slice(0, slots);
+  session.candidates = [...locked, ...ready];
+  return ready.includes(candidate);
+}
+
+export function retainCurrentIntent(session: Session, intentKey: string) {
+  const stale = session.candidates.filter((item) => item.status !== "locked" && item.intentKey !== intentKey);
+  if (!stale.length) return;
+  session.candidates = session.candidates.filter((item) => item.status === "locked" || item.intentKey === intentKey);
+  addMetric(session, "candidate.expired", undefined, { count: stale.length, reason: "superseded_intent", intentKey });
+  broadcast(session, "candidate.invalidated", { reason: "The predicted topic changed.", candidateIds: stale.map((item) => item.id) }, ["presenter"]);
 }
 
 export async function predictAndGenerate(session: Session, text: string, segmentId: string, revisionAtStart: number, controller: AbortController) {
@@ -104,10 +122,13 @@ export async function predictAndGenerate(session: Session, text: string, segment
       const repairedRaw = repaired.choices?.[0]?.message?.content;
       if (!repairedRaw) throw new Error("DeepSeek repair returned an empty response.");
       raw = repairedRaw;
+      totalTokens += repaired.usage?.total_tokens ?? 0;
+      promptTokens += repaired.usage?.prompt_tokens ?? 0;
+      completionTokens += repaired.usage?.completion_tokens ?? 0;
       payload.usage = {
-        total_tokens: totalTokens + (repaired.usage?.total_tokens ?? 0),
-        prompt_tokens: promptTokens + (repaired.usage?.prompt_tokens ?? 0),
-        completion_tokens: completionTokens + (repaired.usage?.completion_tokens ?? 0),
+        total_tokens: totalTokens,
+        prompt_tokens: promptTokens,
+        completion_tokens: completionTokens,
       };
       let repairedJson: unknown;
       try { repairedJson = JSON.parse(raw); } catch { throw new Error("DeepSeek repair returned invalid JSON."); }
@@ -120,16 +141,21 @@ export async function predictAndGenerate(session: Session, text: string, segment
     const result = parsed.data;
     addMetric(session, "generation.response", segmentId, { requestId, modelCallCount, tokenUsage: totalTokens, promptTokens, completionTokens, durationMs: Date.now() - startedAt });
     if (!generationSnapshotStillRelevant(session, segmentId, text) || controller.signal.aborted) return null;
+    retainCurrentIntent(session, result.decision.intentKey);
     if (result.decision.action === "NOOP" || result.decision.action === "RETRIEVE") {
       if (result.decision.action === "RETRIEVE" && result.decision.existingSlideId) {
         const original = session.mainline.find((item) => item.id === result.decision.existingSlideId);
         const generated = session.history.find((item) => item.id === result.decision.existingSlideId);
         if (original || generated) {
-          const base = { id: randomUUID(), status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId };
+          if (session.candidates.some((item) => item.slide.id === result.decision.existingSlideId)) return { decision: result.decision, candidate: null };
+          const base = { id: randomUUID(), status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId, intentKey: result.decision.intentKey, relevance: result.decision.relevance, utility: result.decision.utility };
           const candidate: Candidate = original
             ? { ...base, slide: { ...original, kind: "original" }, kind: "original" }
             : { ...base, slide: generated!, kind: "generated" };
-          session.candidates = session.candidates.filter((item) => item.status === "locked").concat(candidate).slice(-3);
+          if (!offerCandidate(session, candidate)) {
+            addMetric(session, "candidate.rejected", segmentId, { reason: "candidate_buffer_full_or_ranked_out", intentKey: result.decision.intentKey });
+            return { decision: result.decision, candidate: null };
+          }
           addMetric(session, "candidate.reused", segmentId, { slideId: candidate.slide.id });
           return { decision: result.decision, candidate };
         }
@@ -150,8 +176,11 @@ export async function predictAndGenerate(session: Session, text: string, segment
       if (numbers.some((number) => !backing.includes(number))) throw new Error("Generated numeric claim was not found in its cited source.");
     }
     if (session.candidates.some((candidate) => candidate.kind === "generated" && candidate.slide.intentKey === result.slide?.intentKey)) return null;
-    const candidate = { id: randomUUID(), slide: result.slide, kind: "generated" as const, status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId };
-    session.candidates = session.candidates.filter((item) => item.status === "locked").concat(candidate).slice(-3);
+    const candidate = { id: randomUUID(), slide: result.slide, kind: "generated" as const, status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId, intentKey: result.decision.intentKey, relevance: result.decision.relevance, utility: result.decision.utility };
+    if (!offerCandidate(session, candidate)) {
+      addMetric(session, "candidate.rejected", segmentId, { requestId, reason: "candidate_buffer_full_or_ranked_out", intentKey: result.decision.intentKey });
+      return { decision: result.decision, candidate: null };
+    }
     addMetric(session, "candidate.ready", segmentId, { requestId, readyAt: Date.now(), tokenUsage: payload.usage?.total_tokens ?? null, promptTokens: payload.usage?.prompt_tokens ?? null, completionTokens: payload.usage?.completion_tokens ?? null, durationMs: Date.now() - startedAt });
     return { decision: result.decision, candidate };
   } finally {
