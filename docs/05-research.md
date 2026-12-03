@@ -1,6 +1,6 @@
 # 05 · Research & reuse decisions
 
-2026-12-03 | 前期公开资料调研的索引。以下为候选及机制参考，未克隆运行、未逐行审计、未验证实际性能与最新许可证；开发前检查仓库、当前文档和依赖。商业宣传不是实测结果。不要把 AnyPPT 定义为市场唯一产品。
+2026-12-03 | 前期公开资料调研的索引。商业宣传不是实测结果。不要把 AnyPPT 定义为市场唯一产品。
 
 ## 直接相关案例
 
@@ -40,3 +40,18 @@
 复用前检查：许可证及 attribution、活动维护、浏览器/Node 兼容、SDK API 版本、支持真实 streaming 与取消、数据传输及服务保留政策、调用费用、是否会带来第二份权威状态。只提取实际需要的能力；如果引用/复制上游代码，保留许可证和 attribution。仓库自身开源许可证尚未由所有者决定，本方案不替用户选许可证。未知或未验证项写入 spike 结果；不得将上述候选全部安装。
 
 当前主要未知：真实教室远场音质、多人交叠的识别率、中文语义检索质量、推理 P95 和误触发率、候选采纳率、单位时间成本、PPTX 保真。以上应通过 M0–M3 逐步验证。
+
+## MVP targeted reuse check · 2026-12-03
+
+| Upstream | Current check | MVP decision |
+|---|---|---|
+| [ZeroPrep](https://github.com/ramsrigouthamg/zeroprep) | MIT; current README describes Next.js 16/React 19 with OpenAI Realtime, scene updates and optional image generation. | Reused as a product-flow reference only. AnyPPT needs Soniox diarized STT, evidence-bound slide JSON and a presenter-controlled commit path; its app stack and visual scene generation are not a drop-in module. |
+| [ARChat](https://github.com/google/archat) | Apache-2.0; a Chrome extension accompanying the Visual Captions research, not a session server or slide renderer. | Borrowed the private recommendation / presenter-control concept. No source copied. |
+| [json-render](https://github.com/vercel-labs/json-render) | Apache-2.0; component-catalog pattern. | A fixed eight-layout Zod union is smaller than adopting its broader generative UI framework and catalog dependencies. |
+| [reveal.js](https://github.com/hakimel/reveal.js) | MIT; full presentation/navigation framework. | Not installed. A second runtime would create competing navigation state; AnyPPT uses one React slide renderer and one session reducer. |
+| [Presenton](https://github.com/presenton/presenton) | Apache-2.0; full presentation generation application with server, templates, export and AI flows. | Not forked; this MVP does not need its editor/export application. |
+| [PDF.js](https://github.com/mozilla/pdf.js) | Apache-2.0; Mozilla's PDF parser/renderer and npm distribution `pdfjs-dist`. | Directly reused for PDF text extraction and original-page rendering. |
+
+The live STT API was checked against [Soniox's WebSocket reference](https://docs.soniox.com/api-reference/stt/websocket-api) and [audio format/transcription guide](https://docs.soniox.com/stt/rt/real-time-transcription): persistent WebSocket, binary audio frames, raw PCM parameters, final/provisional tokens, timestamps and optional speaker labels. The selected adapter requests `stt-rt-v6`, 16 kHz mono PCM16, diarization and endpoint detection. This confirms the contract, not a successful account-authenticated session; the local `SONIOX_API_KEY` is still missing.
+
+DeepSeek's official [Chat Completions API](https://api-docs.deepseek.com/api/create-chat-completion/) supports JSON output mode. A live authenticated request from the configured local key returned HTTP 200 and parseable JSON. Its configured model value is intentionally not recorded here. The full slide prompt/schema call and live microphone path remain unverified until Soniox credentials are supplied.

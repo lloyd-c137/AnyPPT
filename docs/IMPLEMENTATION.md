@@ -1,0 +1,45 @@
+# Implementation log
+
+## Current milestone
+
+M0 · real microphone-to-slide vertical slice — application and authenticated model path work; live speech acceptance is blocked on Soniox credentials and microphone run.
+
+## Key capabilities implemented
+
+- Next.js 16 / React 19 local app with a custom Node HTTP + WebSocket server and one in-memory session state.
+- Setup, presenter and audience views; PDF deck and Markdown/TXT import; fixed React slide renderer with eight layouts.
+- Browser `getUserMedia` + AudioWorklet mono PCM16/16 kHz stream; server-side Soniox WebSocket adapter with partial/final tokens and speaker labels.
+- DeepSeek JSON decision/slide call; strict Zod schema, evidence-reference and numeric-claim checks; bounded candidate buffer; presenter-only publish.
+- Mainline/history navigation, display versioning, audience acknowledgement metrics, pause/stop cleanup.
+
+## Real verification evidence
+
+- `pnpm typecheck` — passed on the implementation in progress.
+- DeepSeek authenticated model request through fnox — HTTP 200; returned JSON parsed successfully (50 tokens for the small smoke prompt).
+- DeepSeek `/models` authentication check — HTTP 200.
+- Authenticated DeepSeek generation smoke — `GENERATE`, valid flow slide, 948 provider tokens, clearly marked synthetic partial input. This does not prove microphone or pre-utterance timing.
+- Four later authenticated generation smoke samples with explicit layout objects — all `GENERATE`, one provider call each, 971–984 tokens, candidate ready in 1,511–1,829 ms (sample median 1,573 ms). Inputs were synthetic partial transcripts without project Q&A evidence; not an acceptance result for live speech.
+- `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test` (3/3), and `pnpm build` — passed.
+- Production server on port 3101 — homepage HTTP 200, session creation HTTP 201, browser rendered Setup view. Dev server on port 3100 — Setup to Presenter/Audience flow passed.
+- Temporary three-page PDF plus Markdown uploaded through the running server; PDF.js extracted all three pages. Presenter Next committed page 1, rendered PDF canvas at 1280×720 with 6,521 non-white pixels; the Audience window showed the same frame and no transcript/control UI.
+- WebSocket/API check — audience token cannot navigate; presenter Next is idempotent for duplicate command IDs; audience snapshot omits private session data; session teardown returns 404 afterward.
+- Production navigation measurement — 30 pre-imported PDF page commands over local WebSocket; command-to-`display.committed` p50 0.17 ms, p95 0.59 ms, max 1.37 ms. This measures local state commit/broadcast, not audience paint.
+- Missing-provider fallback — a real session start without `SONIOX_API_KEY` moves to `degraded`; Stop moves it to `ended` and clears transcript state. No audio capture was started.
+- Production presenter UI without Soniox configuration — live-listening control is visibly disabled, while presentation/navigation remain available.
+- First local PDF heading assertion expected an exact title; PDF.js correctly extracted title plus body, so the check was corrected to a prefix assertion and passed. No product defect was found.
+- Soniox WebSocket/audio requirements reviewed against the official current API reference; no authenticated stream run yet.
+
+## Remaining critical tasks
+
+- The user will add `SONIOX_API_KEY` later using `fnox set SONIOX_API_KEY`; the fnox MCP cannot open its secure input page in this client.
+- After key entry, restart with `fnox exec -- pnpm dev`; verify actual mic partial/final transcription, DeepSeek-generated page, pre-end speculative timing, Next publish, audience sync, and stop cleanup.
+- Measure audience-render acknowledgment and actual live generation/cancellation metrics. No live audio timing has been measured.
+- Exercise live Q&A generation, correction cancellation, stale result rejection, and network/model failure recovery with real session events.
+
+## Current blocker
+
+No Soniox key exists in fnox or the local configuration document, so live streaming speech cannot be authenticated. DeepSeek credentials are available and were individually tested. Browser and production-build verification have started; microphone acceptance remains untested.
+
+## Next action
+
+When the user adds the Soniox key, restart the service and run the authorized real microphone-to-slide acceptance without synthetic speech; then record live transcript, speculative timing, audience acknowledgment, and stop cleanup evidence.

@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { randomUUID } from "node:crypto";
+import { slideSchema, validateSlideFacts, type Slide } from "../src/lib/contracts";
+import { advanceSession, createSession, returnToMainline, restoreHistory, snapshot } from "../src/server/session-store";
+import { generationSnapshotStillRelevant } from "../src/server/intelligence";
+
+const slide = (title: string): Slide => ({
+  id: randomUUID(), title,
+  layout: { type: "statement", headline: title },
+  claims: [{ text: title, kind: "live_statement", evidenceIds: ["live-segment"] }],
+  evidence: [{ id: "live-segment", label: "Live speech", excerpt: title }],
+  intentKey: title.toLowerCase(), disclosure: "live_analysis",
+});
+
+test("slide contracts reject unknown layout fields and unsupported evidence", () => {
+  const valid = slide("A safe statement");
+  assert.equal(slideSchema.safeParse(valid).success, true);
+  assert.equal(validateSlideFacts(valid), true);
+  assert.equal(slideSchema.safeParse({ ...valid, script: "alert(1)" }).success, false);
+  assert.equal(validateSlideFacts({ ...valid, layout: { type: "metric", value: 10, unit: "%", label: "growth", evidenceId: "missing" } } as Slide), false);
+});
+
+test("Next publishes only a selected candidate, then preserves the mainline and review history", () => {
+  const session = createSession();
+  session.mainline = ["A", "B", "C"].map((title, index) => ({ id: title, title, text: title, index, documentId: "doc", pageNumber: index + 1 }));
+  assert.equal(advanceSession(session), true);
+  assert.equal(advanceSession(session), true);
+  assert.equal(session.visibleSlide?.id, "B");
+  const questionPage = slide("Q1");
+  session.candidates.push({ id: "q1", slide: questionPage, kind: "generated", status: "ready", reason: "Audience question", createdAt: Date.now(), sourceSegmentId: "1:question" });
+  assert.equal(advanceSession(session, "q1"), true);
+  assert.equal(session.visibleSlide?.id, questionPage.id);
+  const questionPageTwo = slide("Q2");
+  session.candidates.push({ id: "q2", slide: questionPageTwo, kind: "generated", status: "ready", reason: "Follow-up", createdAt: Date.now(), sourceSegmentId: "1:follow-up" });
+  assert.equal(advanceSession(session, "q2"), true);
+  assert.equal(returnToMainline(session), true);
+  assert.equal(session.visibleSlide?.id, "C");
+  assert.equal(restoreHistory(session, session.displayHistoryCursor - 1), true);
+  assert.equal(session.visibleSlide?.id, questionPageTwo.id);
+  assert.equal(snapshot(session, "audience").visibleSlide?.id, questionPageTwo.id);
+  assert.equal("transcripts" in snapshot(session, "audience"), false);
+});
+
+test("late model output is valid only while its session, topic, and transcript prefix remain current", () => {
+  const session = createSession();
+  session.status = "listening";
+  session.currentPartial = { id: "0:segment-a", revision: 4, startMs: 0, endMs: 900, text: "We need to explain the retrieval flow", final: false, speakerId: null };
+  assert.equal(generationSnapshotStillRelevant(session, "0:segment-a", "We need to explain"), true);
+  session.currentPartial = { ...session.currentPartial, text: "Actually, let's compare the two flows." };
+  assert.equal(generationSnapshotStillRelevant(session, "0:segment-a", "We need to explain"), false);
+  session.currentPartial = { ...session.currentPartial, text: "We need to explain the full retrieval flow" };
+  session.topicEpoch++;
+  assert.equal(generationSnapshotStillRelevant(session, "0:segment-a", "We need to explain"), false);
+  session.status = "paused";
+  session.topicEpoch = 0;
+  assert.equal(generationSnapshotStillRelevant(session, "0:segment-a", "We need to explain"), false);
+});
