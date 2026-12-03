@@ -9,7 +9,8 @@
     "start": "tsx server.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "smoke:model": "tsx scripts/smoke-deepseek.ts"
+    "smoke:model": "tsx scripts/smoke-deepseek.ts",
+    "smoke:materials": "tsx scripts/smoke-materials.ts"
   },
   "dependencies": {
     "next": "^16.4.6",

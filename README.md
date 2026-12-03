@@ -74,3 +74,5 @@ pnpm build
 ```
 
 With a configured `DEEPSEEK_API_KEY`, `fnox exec -- pnpm smoke:model` sends one synthetic partial transcript to the real provider. It checks structured slide generation only; it is not microphone or latency evidence.
+
+`fnox exec -- pnpm smoke:materials` additionally pairs a synthetic audience question with a synthetic project brief and checks that the real provider returns a source-based page accepted by the evidence validator. It is not a live Q&A acceptance test.
