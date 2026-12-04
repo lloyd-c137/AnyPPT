@@ -30,7 +30,7 @@ const mainline: Slide[] = [
 const steps = [
   { title: "Start on the original deck", transcript: "No live transcript yet.", event: "Mainline A is on stage. Prepared pages B and C remain in order.", decision: "WAIT" },
   { title: "Presenter advances to B", transcript: "No live transcript yet.", event: "The normal Next action commits page B.", decision: "NEXT → MAINLINE B" },
-  { title: "A question starts in partial speech", transcript: "Could you walk us through the rollout process…", event: "A stable partial is enough to begin preparing a relevant visual.", decision: "GENERATE · rollout-process" },
+  { title: "A question starts in partial speech", transcript: "Could you walk us through the rollout process…", event: "The walkthrough enters the stable-partial trigger stage. Predictive timing is not measured in this replay.", decision: "GENERATE · rollout-process" },
   { title: "The speaker corrects the question", transcript: "Actually, I mean what evidence is needed at each gate?", event: "The topic changes. The earlier rollout candidate is invalidated before it can be shown.", decision: "DISCARD · stale candidate" },
   { title: "A grounded candidate is ready", transcript: "…what evidence is needed at each gate?", event: "The prepared page cites the synthetic project brief. It waits for presenter control.", decision: "READY · evidence-based" },
   { title: "Presenter presses Next", transcript: "The answer is on screen; the audience can see the gate checklist.", event: "One Next commits the prepared answer. The audience view updates to the same slide.", decision: "PUBLISH · Q&A branch" },
@@ -58,7 +58,7 @@ export function MockdataDemo() {
 
   return <main className="demo-shell">
     <header className="demo-header"><a className="wordmark light" href="/">anyppt<span>.</span></a><div className="demo-badge"><i /> MOCKDATA REPLAY · NO MIC · NO MODEL CALL</div><a href="/" className="demo-exit">Exit demo ↗</a></header>
-    <section className="demo-intro"><div><span className="demo-overline">DEVELOPMENT WALKTHROUGH · 8 EVENTS</span><h1>See the prediction<br />become a slide.</h1></div><p>This replay uses synthetic speech, a synthetic project brief, and fixed slide fixtures. It demonstrates the product flow; it does not simulate live recognition or claim real model generation.</p></section>
+    <section className="demo-intro"><div><span className="demo-overline">DEVELOPMENT WALKTHROUGH · 8 TRANSITIONS</span><h1>See the prediction<br />become a slide.</h1></div><p>This replay uses synthetic speech, a synthetic project brief, and fixed slide fixtures. It demonstrates the product flow; it does not simulate live recognition or claim real model generation or predictive timing.</p></section>
     <section className="demo-workspace">
       <div className="demo-presenter">
         <div className="demo-panel-head"><span>01 / PRESENTER VIEW</span><span>STEP {String(step + 1).padStart(2, "0")} OF {String(steps.length).padStart(2, "0")}</span></div>
@@ -70,7 +70,7 @@ export function MockdataDemo() {
       <aside className="demo-side">
         <div className="demo-panel-head"><span>02 / PREPARATION</span><span>PRIVATE</span></div>
         <div className="demo-decision"><span>DECISION</span><strong>{current.decision}</strong><p>{current.event}</p></div>
-        <div className={`demo-candidate ${candidate?.startsWith("Canceled") ? "is-canceled" : ""}`}><div><span>CANDIDATE BUFFER</span><span>1 / 3</span></div><strong>{candidate ?? "No active candidate"}</strong><small>{candidate?.startsWith("Ready") ? "Validated · evidence attached · awaiting presenter" : candidate?.startsWith("Canceled") ? "Stale result rejected after topic correction" : candidate?.startsWith("Preparing") ? "Speculative task started before the utterance ended" : "The current page stays in control"}</small></div>
+        <div className={`demo-candidate ${candidate?.startsWith("Canceled") ? "is-canceled" : ""}`}><div><span>CANDIDATE BUFFER</span><span>LIMIT 3</span></div><strong>{candidate ?? "No active candidate"}</strong><small>{candidate?.startsWith("Ready") ? "Validated · evidence attached · awaiting presenter" : candidate?.startsWith("Canceled") ? "Stale result rejected after topic correction" : candidate?.startsWith("Preparing") ? "Predictive preparation phase · timing not measured" : "The current page stays in control"}</small></div>
         <div className="demo-source"><span>RETRIEVED EVIDENCE</span><strong>Synthetic rollout brief</strong><p>“The rollout process has three stages: intake, validation, and release approval. Each stage must pass its checklist before work advances.”</p></div>
         <div className="demo-audience"><div><span>03 / AUDIENCE VIEW</span><i>SYNCED · PUBLIC</i></div><div className="demo-audience-stage"><SlideCanvas slide={slide} tone="light" /></div><small>Only the committed slide is shown. Transcript and reasoning stay private.</small></div>
       </aside>
