@@ -13,8 +13,8 @@ export function Diagram({ layout }: { layout: Graph }) {
     return g;
   }, [layout]);
   return <section className="dagre-layout"><svg role="img" aria-label="Architecture diagram" viewBox={`0 0 ${graph.graph().width} ${graph.graph().height}`}>
-    <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#365f4b" /></marker></defs>
-    {graph.edges().map((edge, i) => { const data = graph.edge(edge); return <g key={i}><polyline points={data.points.map((p: { x: number; y: number }) => `${p.x},${p.y}`).join(" ")} fill="none" stroke="#365f4b" strokeWidth="2.5" markerEnd={`url(#${marker})`} />{data.label && <text x={data.x} y={data.y} textAnchor="middle" className="graph-edge-label">{data.label}</text>}</g>; })}
-    {graph.nodes().map((id) => { const node = graph.node(id); return <g key={id}><rect x={node.x - node.width / 2} y={node.y - node.height / 2} width={node.width} height={node.height} rx="3" className="graph-node" /><foreignObject x={node.x - node.width / 2 + 12} y={node.y - node.height / 2 + 8} width={node.width - 24} height={node.height - 16}><div className="graph-label">{node.label}</div></foreignObject></g>; })}
+    <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" className="graph-arrow" /></marker></defs>
+    {graph.edges().map((edge, i) => { const data = graph.edge(edge); return <g key={i}><polyline points={data.points.map((p: { x: number; y: number }) => `${p.x},${p.y}`).join(" ")} fill="none" className="graph-line" strokeWidth="2.5" markerEnd={`url(#${marker})`} />{data.label && <text x={data.x} y={data.y} textAnchor="middle" className="graph-edge-label">{data.label}</text>}</g>; })}
+    {graph.nodes().map((id) => { const node = graph.node(id); return <g key={id}><rect x={node.x - node.width / 2} y={node.y - node.height / 2} width={node.width} height={node.height} rx="5" className="graph-node" /><foreignObject x={node.x - node.width / 2 + 12} y={node.y - node.height / 2 + 8} width={node.width - 24} height={node.height - 16}><div className="graph-label">{node.label}</div></foreignObject></g>; })}
   </svg></section>;
 }
