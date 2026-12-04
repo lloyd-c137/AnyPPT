@@ -15,6 +15,9 @@ v0.2 M0–M4 implemented; M5 functional checks run, performance and broader visu
 
 ## Real verification
 
+- Loading failure follow-up: old port 3102 returned HTML with a deleted CSS chunk (HTTP 500) after another production build replaced `.next`. Stopped obsolete servers and rebuilt; added one production/build process lock per checkout and explicit Presenter recovery for missing browser credentials / closed session (WS 1008). Canonical local recovery entry is port 3102; restarting clears in-memory sessions.
+- Follow-up verified: typecheck, 7 core tests and guarded build passed. While the repaired production server was running, `pnpm build` was refused and BUILD_ID stayed unchanged. Home and the reported Presenter route returned 200 with all 9/11 referenced JS/CSS assets also 200. In the actual Chrome tab, Reload showed the recovery page; Return to setup → Start presenting → Start simulator reached a connected new session with the private input panel open.
+
 - `pnpm typecheck`, `pnpm test` (7/7), `pnpm replay:mockdata`, `pnpm build` passed. Fixed mock replay is only deterministic regression evidence.
 - Browser arbitrary Chinese Zero Deck → real model flow → Next → Audience, then spontaneous Q&A → second real flow → same audience frame. No transcript/reasoning on audience.
 - 22 real model cases: 20/20 annotated visual needs returned candidates, 2/2 idle NOOP; 20/20 successful tasks started before final and 16/20 ready before final. Generation P50 1,994 ms, P95 4,049 ms. Tokens: 29,771. Four-case reactive P50 2,098.5 ms versus same four speculative 1,887 ms. No future script supplied.

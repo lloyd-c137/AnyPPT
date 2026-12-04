@@ -46,6 +46,8 @@ fnox exec -- pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000). API keys stay on the Node server. If you use another local secret manager, provide `SONIOX_API_KEY`, `DEEPSEEK_API_KEY`, and optionally `DEEPSEEK_MODEL` as server environment variables. `.env.example` lists those names; never commit the values.
 
+For a production build, stop the running app, run `pnpm build`, then `PORT=3102 NODE_ENV=production fnox exec -- pnpm start`. Keep one production server per checkout. The build/start scripts reject overlapping production processes or builds so live pages cannot reference deleted assets. Restarting the server clears in-memory sessions; start a new presentation from Setup. Presenter access belongs to the browser tab that created the session, so copying its URL into another browser does not transfer access.
+
 Setup supports optional PDF decks plus Markdown/TXT material, Simulator (default) or Microphone, and a slide theme. Start without a deck for Zero Deck. Open the private Conversation simulator in Presenter, click **Start simulator**, type arbitrary natural speech, choose a role/speaker/speed, then **Speak incrementally**. Timed scenarios contain only human speech; custom JSON supports overlapping speakers and revisions. No future scenario text is sent to the model.
 
 A real model prepares candidates automatically. Wait for a rendered private preview, then Space/Right/PageDown publishes it. Left/PageUp reviews history; Up returns to mainline, L locks and S skips. Pause freezes simulator time and cancels pending requests; resume continues input. Stop clears input and jobs. A model failure keeps existing slides navigable. A configured key is not proof of provider availability.

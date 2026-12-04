@@ -7,9 +7,14 @@ import type { TranscriptSegment } from "./src/lib/contracts";
 import { addMetric, advanceSession, broadcast, getSession, restoreHistory, returnToMainline, snapshot, teardown, type Session } from "./src/server/session-store";
 import { ingestTranscript } from "./src/server/transcripts";
 import { createSession } from "./src/server/session-store";
+import { acquireRuntimeLock } from "./src/server/runtime-lock";
 
 const dev = process.env.NODE_ENV !== "production";
 const port = Number(process.env.PORT || 3000);
+if (!dev) {
+  try { acquireRuntimeLock(`serving on port ${port}`); }
+  catch (error) { console.error(error instanceof Error ? error.message : "Server could not start."); process.exit(1); }
+}
 const app = next({ dev, hostname: "0.0.0.0", port });
 const handle = app.getRequestHandler();
 const webSockets = new WebSocketServer({ noServer: true, maxPayload: 128 * 1024 });

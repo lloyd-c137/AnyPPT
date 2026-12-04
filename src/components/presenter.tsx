@@ -37,7 +37,7 @@ export function Presenter({ id }: { id: string }) {
     setInputSource(sessionStorage.getItem(`anyppt:${id}:input`) || "simulator");
     setToken(access);
     setAudienceToken(sessionStorage.getItem(`anyppt:${id}:audience`) ?? "");
-    if (!access) { setError("This presenter link expired. Start a new session from setup."); setConnection("offline"); return; }
+    if (!access) { setError("Presenter access is available only in the browser tab that started the session."); setConnection("expired"); return; }
     let disposed = false;
     let retry = 0;
     const connect = () => {
@@ -91,8 +91,14 @@ export function Presenter({ id }: { id: string }) {
           setError(String(message.message || "Slide generation failed."));
         }
       };
-      ws.onclose = () => {
+      ws.onclose = (event) => {
         if (disposed) return;
+        if (event.code === 1008) {
+          setConnection("expired");
+          setError("This session is no longer available. Restarting the local server clears its in-memory sessions.");
+          void releaseAudio();
+          return;
+        }
         setConnection("reconnecting");
         void releaseAudio();
         reconnectRef.current = setTimeout(connect, Math.min(8000, 500 * 2 ** retry++));
@@ -174,6 +180,11 @@ export function Presenter({ id }: { id: string }) {
   const selected = candidates.find((candidate) => candidate.id === selectedCandidate) ?? candidates[0];
   useEffect(() => { candidateIdRef.current = selected?.id ?? ""; }, [selected?.id]);
   const latestTranscript = snapshot?.transcripts.slice(-1)[0];
+
+  if (connection === "expired") return <main className="session-recovery">
+    <a className="wordmark light" href="/">anyppt<span>.</span></a>
+    <section><h1>Start a new presentation</h1><p>{error}</p><a href="/">Return to setup ↗</a></section>
+  </main>;
 
   return <main className="presenter-shell">
     <header className="presenter-topbar"><a className="wordmark light" href="/">anyppt<span>.</span></a><div className="topbar-center"><span className={`status-led ${snapshot?.status === "listening" ? "live" : ""}`} />{snapshot?.status === "listening" ? inputSource === "simulator" ? "SIMULATOR" : "LISTENING" : snapshot?.status === "paused" ? "PAUSED" : snapshot?.status === "degraded" ? "DEGRADED" : snapshot?.status === "ended" ? "STOPPED" : connection.toUpperCase()}</div><div className="topbar-actions"><a className="audience-link" href={`/audience/${id}?token=${encodeURIComponent(audienceToken)}`} target="anyppt-audience">Open audience ↗</a><span className="session-label">SESSION · LOCAL ONLY</span></div></header>
