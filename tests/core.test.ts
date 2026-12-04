@@ -144,6 +144,14 @@ test("correction markers invalidate locked candidates even when released increme
   assert.equal(session.metrics.some((metric) => metric.type === "generation.canceled"), false);
   session.timers.forEach(clearTimeout); session.timers.clear();
 
+  const partialCorrection = createSession(); partialCorrection.status = "listening";
+  const original = { ...event, id: "partial-correction", revision: 1, text: "We are explaining the original return workflow" };
+  ingestTranscript(partialCorrection, original);
+  ingestTranscript(partialCorrection, { ...original, revision: 2, text: "A" });
+  ingestTranscript(partialCorrection, { ...original, revision: 3, text: "Actually, change direction" });
+  assert.equal(partialCorrection.metrics.filter((metric) => metric.type === "input.corrected").length, 1);
+  partialCorrection.timers.forEach(clearTimeout); partialCorrection.timers.clear();
+
   const active = createSession(); active.status = "listening";
   const speech = { ...event, id: "active", text: "We need a clear explanation of the old flow" };
   ingestTranscript(active, speech);

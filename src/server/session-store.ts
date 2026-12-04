@@ -16,6 +16,7 @@ export type Session = {
   theme: "light" | "dark";
   inputSource: "simulator" | "microphone";
   segments: Map<string, TranscriptSegment>;
+  correctedSegments: Set<string>;
   revision: number;
   topicEpoch: number;
   displayVersion: number;
@@ -48,7 +49,7 @@ const token = () => randomBytes(24).toString("base64url");
 
 export function createSession() {
   const session: Session = {
-    evidenceVersion: 0, theme: "light", inputSource: "simulator", segments: new Map(), id: randomUUID(), presenterToken: token(), audienceToken: token(), status: "ready", revision: 0, topicEpoch: 0, displayVersion: 0,
+    evidenceVersion: 0, theme: "light", inputSource: "simulator", segments: new Map(), correctedSegments: new Set(), id: randomUUID(), presenterToken: token(), audienceToken: token(), status: "ready", revision: 0, topicEpoch: 0, displayVersion: 0,
     mainline: [], mainCursor: -1, history: [], historyCursor: -1, displayHistory: [], displayHistoryCursor: -1, visibleSlide: null, candidates: [], transcripts: [], materials: [], documents: [],
     peers: new Set(), timers: new Set(), jobs: new Map(), lastInference: new Map(), commandIds: new Set(), metrics: [], currentPartial: null,
     priorStableText: "", generationCount: 0, branchAnchor: null, displayAck: new Map(),

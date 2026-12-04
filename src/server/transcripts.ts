@@ -9,8 +9,11 @@ export function ingestTranscript(session: Session, input: unknown) {
   const prior = session.segments.get(segment.id);
   if (prior && (prior.final || prior.revision >= segment.revision)) return false;
   const correctionMarker = /\b(actually|correction|new topic|i mean)\b|更正|不对|换个话题|我是说/i;
-  const correction = (prior && !segment.text.startsWith(prior.text)) || (correctionMarker.test(segment.text) && !correctionMarker.test(prior?.text ?? ""));
+  const markerCorrection = correctionMarker.test(segment.text) && !correctionMarker.test(prior?.text ?? "") && !session.correctedSegments.has(segment.id);
+  const correction = Boolean(prior && !segment.text.startsWith(prior.text)) || markerCorrection;
   if (correction) {
+    session.correctedSegments.add(segment.id);
+    if (session.correctedSegments.size > 100) session.correctedSegments.delete(session.correctedSegments.values().next().value!);
     session.topicEpoch++;
     const canceledJobs = session.jobs.size;
     const invalidatedCandidates = session.candidates.length;
