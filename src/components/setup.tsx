@@ -70,7 +70,7 @@ export function Setup() {
   }
 
   return <main className="setup-shell">
-    <header className="brand-row"><a className="wordmark" href="/">anyppt<span>.</span></a><span className="local-label">LOCAL SESSION · NO ACCOUNT</span></header>
+    <header className="brand-row"><a className="wordmark" href="/">anyppt<span>.</span></a><div className="setup-header-actions"><a href="/demo">Watch mockdata demo ↗</a><span className="local-label">LOCAL SESSION · NO ACCOUNT</span></div></header>
     <section className="setup-hero">
       <div className="eyebrow"><span className="eyebrow-dot" /> LIVE PRESENTATION ENGINE</div>
       <h1>The next slide<br />doesn&apos;t exist. <em>Yet.</em></h1>

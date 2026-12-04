@@ -78,3 +78,5 @@ With a configured `DEEPSEEK_API_KEY`, `fnox exec -- pnpm smoke:model` sends one 
 `fnox exec -- pnpm smoke:materials` additionally pairs a synthetic audience question with a synthetic project brief and checks that the real provider returns a source-based page accepted by the evidence validator. It is not a live Q&A acceptance test.
 
 `pnpm replay:mockdata` runs a deterministic, provider-free session replay with a fixed slide fixture. It checks schema/evidence validation, Next publishing, audience privacy, mainline recovery, and stale-candidate invalidation. It does not simulate microphone capture, call an LLM, or measure predictive latency.
+
+Open [http://localhost:3101/demo](http://localhost:3101/demo) (or `/demo` on your dev server) to watch the mock walkthrough. Use **Play full replay** or step with **Next**. It shows the synthetic transcript, a corrected intent that invalidates the stale candidate, two presenter-approved Q&A pages, the audience projection, and recovery to mainline C. The UI is explicitly labelled as mockdata and does not call a speech or model provider.
