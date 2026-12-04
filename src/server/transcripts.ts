@@ -12,8 +12,12 @@ export function ingestTranscript(session: Session, input: unknown) {
   const correction = (prior && !segment.text.startsWith(prior.text)) || (correctionMarker.test(segment.text) && !correctionMarker.test(prior?.text ?? ""));
   if (correction) {
     session.topicEpoch++;
+    const canceledJobs = session.jobs.size;
+    const invalidatedCandidates = session.candidates.length;
     session.jobs.forEach((job) => job.abort());
-    addMetric(session, "generation.canceled", segment.id, { count: session.jobs.size, reason: "correction" });
+    if (canceledJobs) addMetric(session, "generation.canceled", segment.id, { count: canceledJobs, reason: "correction" });
+    if (invalidatedCandidates) addMetric(session, "candidate.invalidated", segment.id, { count: invalidatedCandidates, reason: "correction" });
+    addMetric(session, "input.corrected", segment.id, { reason: "correction" });
     session.jobs.clear();
     session.candidates = [];
     broadcast(session, "candidate.invalidated", { reason: "The speaker corrected the context.", all: true }, ["presenter"]);

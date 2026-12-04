@@ -23,6 +23,7 @@ const eventNames: Record<string, string> = {
   "candidate.ready": "Candidate validated", "candidate.reused": "Existing slide retrieved",
   "candidate.prerendered": "Preview rendered", "candidate.committed": "Candidate published",
   "candidate.expired": "Candidate expired", "candidate.rejected": "Candidate rejected",
+  "candidate.invalidated": "Candidate invalidated", "input.corrected": "Speech corrected",
   "generation.canceled": "Request canceled", "generation.discarded": "Stale result discarded",
   "generation.failed": "Generation failed", "display.committed": "Slide published",
   "audience.rendered": "Audience rendered slide", "session.paused": "Input paused",

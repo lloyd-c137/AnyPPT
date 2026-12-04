@@ -123,5 +123,18 @@ test("correction markers invalidate locked candidates even when released increme
   ingestTranscript(session, event);
   ingestTranscript(session, { ...event, revision: 2, text: "更正，我们换个话题" });
   assert.equal(session.candidates.length, 0);
+  assert.equal(session.metrics.some((metric) => metric.type === "candidate.invalidated"), true);
+  assert.equal(session.metrics.some((metric) => metric.type === "input.corrected"), true);
+  assert.equal(session.metrics.some((metric) => metric.type === "generation.canceled"), false);
   session.timers.forEach(clearTimeout); session.timers.clear();
+
+  const active = createSession(); active.status = "listening";
+  const speech = { ...event, id: "active", text: "We need a clear explanation of the old flow" };
+  ingestTranscript(active, speech);
+  const controller = new AbortController();
+  active.jobs.set(speech.id, controller);
+  ingestTranscript(active, { ...speech, revision: 2, text: "Actually, switch to the new topic" });
+  assert.equal(controller.signal.aborted, true);
+  assert.equal(active.metrics.find((metric) => metric.type === "generation.canceled")?.detail?.count, 1);
+  active.timers.forEach(clearTimeout); active.timers.clear();
 });

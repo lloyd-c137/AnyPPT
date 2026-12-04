@@ -8,12 +8,13 @@ Source audit 2026-12-04 at 28cfcaf. The Presenter uses a presenter-only projecti
 - Audience disconnect/reconnect was performed by closing and reopening its browser tab. Presenter changed to `No audience connected` / `0 connected`; after reconnect it reported `1 connected` and acknowledged the same published frame. The reconnect paint metric was 113.7 s because it includes the time with no audience window; it is not render latency.
 - The expired-candidate regression is now verified in the rebuilt browser: after the 20 s TTL, status and preview showed `Expired`, the action label changed to `Expired` and the lock button was disabled. An attempted click timed out specifically because the button was disabled. Locking a fresh candidate before TTL still allowed publication after the explicit lock.
 - Pause, resume and stop all changed live input/intelligence states and emitted their corresponding events. Stop changed both states to `Stopped`. Earlier browser runs exercised actual `NOOP` and separate presenter/audience speakers. Real-model generation and paint timings are observations from this run, not performance acceptance across a representative sample.
+- Mid-utterance correction was repeated after the event fix: a ready candidate disappeared and the log showed `Speech corrected` plus `Candidate invalidated`; it did not claim an active request was canceled. The unit test separately confirms an actually active request is aborted and counted. The earlier browser pass showed why this distinction matters: corrections with no active job had been logged as `Request canceled`.
 - Screenshots visually inspected: production Setup and the published Audience page at 1200×739. The Audience slide stayed 16:9, contained only its published comparison and disclosure, and exposed no transcript or private console. Presenter was inspected in the browser snapshot and screenshot; a screenshot of the full console top viewport was not captured in this pass.
 
 ## Not verified in this pass
 
-- Live correction while an LLM request is in flight and its cancellation/stale-result behavior; core tests cover correction invalidation, but this was not replayed in the browser.
-- A fresh provider/model failure, prepared-PDF rapid paging, or a populated mainline Q&A branch returning to its next original page.
+- A correction issued while a real LLM request is still in flight; the active-abort branch is covered by a focused unit test, while the browser correction occurred after the candidate had completed. A fresh provider failure was not induced in this browser run; an earlier real HTTP 402 is recorded in implementation evidence.
+- Prepared-PDF rapid paging or a populated mainline Q&A branch returning to its next original page.
 - Physical microphone/Soniox remains deferred. Do not treat the partial browser pass as full status-console or end-to-end acceptance. No fixed model output or fabricated metrics were used.
 
 Do not treat the above partial browser pass as full status-console acceptance. No fake metrics or fixed AI output were used.
