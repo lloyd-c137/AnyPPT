@@ -2,6 +2,14 @@ import { transcriptSchema, type TranscriptSegment } from "@/lib/contracts";
 import { addMetric, broadcast, queueConsoleUpdate, type Session } from "@/server/session-store";
 import { predictAndGenerate } from "@/server/intelligence";
 
+export function presenterGenerationError(error: unknown) {
+  const diagnostic = error instanceof Error ? error.message : String(error);
+  if (/HTTP (401|402|403)/i.test(diagnostic)) return "The model provider rejected the request. Check its credentials or account; the current slide is unchanged.";
+  if (/fetch failed|ECONN|ENOTFOUND|EAI_AGAIN|network/i.test(diagnostic)) return "The model service is unreachable. The current slide is unchanged; try again when the connection is restored.";
+  if (/timed out|timeout/i.test(diagnostic)) return "The model request timed out. The current slide is unchanged; try again when ready.";
+  return "The model could not prepare a slide. The current slide is unchanged.";
+}
+
 // Both input adapters release only observed text through this reducer.
 export function ingestTranscript(session: Session, input: unknown) {
   const segment = transcriptSchema.parse(input);
@@ -70,8 +78,9 @@ function startPrediction(session: Session, segment: TranscriptSegment) {
   }).catch((error) => {
     if (controller.signal.aborted && !(controller.signal.reason instanceof Error && controller.signal.reason.message === "Model request timed out")) return;
     if (/HTTP (402|401|403)/.test(String(error))) session.modelUnavailable = true;
-    addMetric(session, "generation.failed", segment.id, { message: String(error) });
-    broadcast(session, "error.recoverable", { message: error instanceof Error ? error.message : "Generation unavailable." }, ["presenter"]);
+    const diagnostic = error instanceof Error ? error.message : String(error);
+    addMetric(session, "generation.failed", segment.id, { message: presenterGenerationError(error), diagnostic });
+    broadcast(session, "error.recoverable", { message: presenterGenerationError(error) }, ["presenter"]);
   }).finally(() => {
     if (session.jobs.get(segment.id) === controller) session.jobs.delete(segment.id);
     broadcast(session, "generation.status", { active: session.jobs.size > 0 }, ["presenter"]);

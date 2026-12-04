@@ -162,3 +162,11 @@ test("correction markers invalidate locked candidates even when released increme
   assert.equal(active.metrics.find((metric) => metric.type === "generation.canceled")?.detail?.count, 1);
   active.timers.forEach(clearTimeout); active.timers.clear();
 });
+
+test("generation failures use presenter-safe recovery language and retain actionable causes", async () => {
+  const { presenterGenerationError } = await import("../src/server/transcripts");
+  assert.match(presenterGenerationError(new TypeError("fetch failed")), /service is unreachable/i);
+  assert.match(presenterGenerationError(new Error("DeepSeek request failed with HTTP 401.")), /credentials or account/i);
+  assert.match(presenterGenerationError(new Error("Model request timed out")), /timed out/i);
+  assert.match(presenterGenerationError(new Error("schema parse failure")), /current slide is unchanged/i);
+});
