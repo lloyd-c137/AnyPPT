@@ -32,7 +32,9 @@ AnyPPT 是面向现场表达的预测式演示引擎，而非另一个演讲前�
 - [Implementation & evaluation](docs/04-roadmap.md)
 - [Research & reuse decisions](docs/05-research.md)
 
-Status: **MVP implementation in progress**. The local application shell, session server, structured slide renderer, PDF/notes ingestion path, dual-window sync, and live speech/model adapters are implemented. Real Soniox microphone-to-slide verification remains blocked until a Soniox API key is entered and a live microphone run is completed. See [implementation log](docs/IMPLEMENTATION.md).
+Status: **MVP implementation in progress — v0.2 simulator-first plan approved for implementation**. The active implementation contract is [MVP v0.2](docs/MVP-v0.2.md); follow [Codex execution contract](docs/CODEX-v0.2.md). Simulator-first work must not wait for Soniox credentials; the microphone acceptance remains deferred. The following describes the existing v0.1 implementation, not completed v0.2 work.
+
+ The local application shell, session server, structured slide renderer, PDF/notes ingestion path, dual-window sync, and live speech/model adapters are implemented. Real Soniox microphone-to-slide verification remains blocked until a Soniox API key is entered and a live microphone run is completed. See [implementation log](docs/IMPLEMENTATION.md).
 
 Default target: a single presenter with a laptop, one audience display and an authorized room microphone. Classroom and defense use must comply with the relevant AI and recording rules.
 
