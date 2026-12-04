@@ -1,0 +1,527 @@
+{
+  "measurement": "local protocol navigation command to actual browser audience paint acknowledgment; not physical keyboard timing",
+  "mode": "imported synthetic PDF, cached alternating history pages",
+  "samplesMs": [
+    30,
+    28,
+    22,
+    30,
+    34,
+    32,
+    12,
+    19,
+    22,
+    26,
+    31,
+    11,
+    31,
+    22,
+    27,
+    31,
+    25,
+    33,
+    28,
+    6,
+    29,
+    3,
+    11,
+    28,
+    29,
+    20,
+    128,
+    50,
+    27,
+    32
+  ],
+  "p50": 28,
+  "p95": 50,
+  "max": 128,
+  "metrics": [
+    {
+      "type": "display.committed",
+      "at": 1796365004024,
+      "detail": {
+        "kind": "original",
+        "slideId": "c0f1505c-2da4-47c5-a86d-df71c835c3c5:1"
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365004024,
+      "detail": {
+        "commandId": "5eb10dad-f101-42bb-a601-99ac1063d669",
+        "commandAt": 1796365004022,
+        "displayVersion": 1,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017135,
+      "detail": {
+        "displayVersion": 1,
+        "audienceAckAt": 1796365017135,
+        "renderMs": 131.59999999403954,
+        "keyToAckMs": 13113
+      }
+    },
+    {
+      "type": "display.committed",
+      "at": 1796365017604,
+      "detail": {
+        "kind": "original",
+        "slideId": "c0f1505c-2da4-47c5-a86d-df71c835c3c5:2"
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365017605,
+      "detail": {
+        "commandId": "d85b0f39-0104-4d79-acc1-f1af4512284d",
+        "commandAt": 1796365017604,
+        "displayVersion": 2,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017634,
+      "detail": {
+        "displayVersion": 2,
+        "audienceAckAt": 1796365017634,
+        "renderMs": 28.700000002980232,
+        "keyToAckMs": 30
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017685,
+      "detail": {
+        "displayVersion": 3,
+        "audienceAckAt": 1796365017685,
+        "renderMs": 26,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365017713,
+      "detail": {
+        "commandId": "c83451ac-a8f9-4b29-83ac-7253f855692b",
+        "commandAt": 1796365017713,
+        "displayVersion": 4,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017735,
+      "detail": {
+        "displayVersion": 4,
+        "audienceAckAt": 1796365017735,
+        "renderMs": 20.5,
+        "keyToAckMs": 22
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017771,
+      "detail": {
+        "displayVersion": 5,
+        "audienceAckAt": 1796365017771,
+        "renderMs": 25.200000002980232,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365017800,
+      "detail": {
+        "commandId": "77fab341-0f84-4e5f-8909-1876fb04188b",
+        "commandAt": 1796365017800,
+        "displayVersion": 6,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017834,
+      "detail": {
+        "displayVersion": 6,
+        "audienceAckAt": 1796365017834,
+        "renderMs": 32.900000005960464,
+        "keyToAckMs": 34
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017885,
+      "detail": {
+        "displayVersion": 7,
+        "audienceAckAt": 1796365017885,
+        "renderMs": 29.899999991059303,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365017907,
+      "detail": {
+        "commandId": "893af483-4e0e-4c68-936a-212d65daca50",
+        "commandAt": 1796365017906,
+        "displayVersion": 8,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017918,
+      "detail": {
+        "displayVersion": 8,
+        "audienceAckAt": 1796365017918,
+        "renderMs": 10.5,
+        "keyToAckMs": 12
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017952,
+      "detail": {
+        "displayVersion": 9,
+        "audienceAckAt": 1796365017952,
+        "renderMs": 17.299999997019768,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365017964,
+      "detail": {
+        "commandId": "b24637b0-0045-41c4-9e79-ebd56efb8832",
+        "commandAt": 1796365017963,
+        "displayVersion": 10,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365017985,
+      "detail": {
+        "displayVersion": 10,
+        "audienceAckAt": 1796365017985,
+        "renderMs": 18.80000001192093,
+        "keyToAckMs": 22
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018018,
+      "detail": {
+        "displayVersion": 11,
+        "audienceAckAt": 1796365018018,
+        "renderMs": 24.799999997019768,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018020,
+      "detail": {
+        "commandId": "f9e2cc89-1ba8-42a3-ab2e-2103637e5489",
+        "commandAt": 1796365018020,
+        "displayVersion": 12,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018051,
+      "detail": {
+        "displayVersion": 12,
+        "audienceAckAt": 1796365018051,
+        "renderMs": 30.299999997019768,
+        "keyToAckMs": 31
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018085,
+      "detail": {
+        "displayVersion": 13,
+        "audienceAckAt": 1796365018085,
+        "renderMs": 9,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018103,
+      "detail": {
+        "commandId": "28505c9c-f3fb-4122-909b-67226f868c60",
+        "commandAt": 1796365018103,
+        "displayVersion": 14,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018134,
+      "detail": {
+        "displayVersion": 14,
+        "audienceAckAt": 1796365018134,
+        "renderMs": 29.899999991059303,
+        "keyToAckMs": 31
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018185,
+      "detail": {
+        "displayVersion": 15,
+        "audienceAckAt": 1796365018185,
+        "renderMs": 20.30000001192093,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018191,
+      "detail": {
+        "commandId": "e87e09e8-e050-49f2-923d-5f2f95864af6",
+        "commandAt": 1796365018191,
+        "displayVersion": 16,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018218,
+      "detail": {
+        "displayVersion": 16,
+        "audienceAckAt": 1796365018218,
+        "renderMs": 26,
+        "keyToAckMs": 27
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018251,
+      "detail": {
+        "displayVersion": 17,
+        "audienceAckAt": 1796365018251,
+        "renderMs": 30,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018275,
+      "detail": {
+        "commandId": "0a37d6b7-2598-4325-841c-79a344ba749d",
+        "commandAt": 1796365018275,
+        "displayVersion": 18,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018300,
+      "detail": {
+        "displayVersion": 18,
+        "audienceAckAt": 1796365018300,
+        "renderMs": 23.899999991059303,
+        "keyToAckMs": 25
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018335,
+      "detail": {
+        "displayVersion": 19,
+        "audienceAckAt": 1796365018335,
+        "renderMs": 31.700000002980232,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018357,
+      "detail": {
+        "commandId": "8f72f22a-6dbf-475c-a49c-16dcce354a43",
+        "commandAt": 1796365018357,
+        "displayVersion": 20,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018385,
+      "detail": {
+        "displayVersion": 20,
+        "audienceAckAt": 1796365018385,
+        "renderMs": 26.200000002980232,
+        "keyToAckMs": 28
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018418,
+      "detail": {
+        "displayVersion": 21,
+        "audienceAckAt": 1796365018418,
+        "renderMs": 4.200000002980232,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018442,
+      "detail": {
+        "commandId": "93be3316-8e39-4992-8db8-24a7641373af",
+        "commandAt": 1796365018441,
+        "displayVersion": 22,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018470,
+      "detail": {
+        "displayVersion": 22,
+        "audienceAckAt": 1796365018470,
+        "renderMs": 25.69999998807907,
+        "keyToAckMs": 29
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018501,
+      "detail": {
+        "displayVersion": 23,
+        "audienceAckAt": 1796365018501,
+        "renderMs": 2.5999999940395355,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018524,
+      "detail": {
+        "commandId": "7b2891ae-f2dd-454f-a41b-0942cb2d75b5",
+        "commandAt": 1796365018524,
+        "displayVersion": 24,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018535,
+      "detail": {
+        "displayVersion": 24,
+        "audienceAckAt": 1796365018535,
+        "renderMs": 9.700000002980232,
+        "keyToAckMs": 11
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018580,
+      "detail": {
+        "displayVersion": 25,
+        "audienceAckAt": 1796365018580,
+        "renderMs": 26.299999997019768,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018605,
+      "detail": {
+        "commandId": "ccab71de-f170-4c36-a8c5-260d4602c674",
+        "commandAt": 1796365018605,
+        "displayVersion": 26,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018634,
+      "detail": {
+        "displayVersion": 26,
+        "audienceAckAt": 1796365018634,
+        "renderMs": 28.200000002980232,
+        "keyToAckMs": 29
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018684,
+      "detail": {
+        "displayVersion": 27,
+        "audienceAckAt": 1796365018684,
+        "renderMs": 19.299999997019768,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365018930,
+      "detail": {
+        "commandId": "660bf3c4-6b97-40c1-a41f-1a44ea5ca88f",
+        "commandAt": 1796365018859,
+        "displayVersion": 28,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365018987,
+      "detail": {
+        "displayVersion": 28,
+        "audienceAckAt": 1796365018987,
+        "renderMs": 13.600000008940697,
+        "keyToAckMs": 128
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365019042,
+      "detail": {
+        "displayVersion": 29,
+        "audienceAckAt": 1796365019042,
+        "renderMs": 24.700000002980232,
+        "keyToAckMs": null
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796365019108,
+      "detail": {
+        "commandId": "ef34c6cb-c5ea-4a06-ad7e-02b9d8589730",
+        "commandAt": 1796365019107,
+        "displayVersion": 30,
+        "committed": true
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365019134,
+      "detail": {
+        "displayVersion": 30,
+        "audienceAckAt": 1796365019134,
+        "renderMs": 24.400000005960464,
+        "keyToAckMs": 27
+      }
+    },
+    {
+      "type": "audience.rendered",
+      "at": 1796365019168,
+      "detail": {
+        "displayVersion": 31,
+        "audienceAckAt": 1796365019168,
+        "renderMs": 29.400000005960464,
+        "keyToAckMs": null
+      }
+    }
+  ]
+}

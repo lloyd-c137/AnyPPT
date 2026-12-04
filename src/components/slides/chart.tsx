@@ -10,7 +10,7 @@ export function Chart({ layout, dark = false, onReady }: { layout: Extract<Slide
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!ref.current) return;
-    const chart = init(ref.current, undefined, { renderer: "svg", width: 1080, height: 420 });
+    const chart = init(ref.current, undefined, { renderer: "svg", width: ref.current.clientWidth, height: 420 });
     const ink = dark ? "#dce5d7" : "#42483f";
     chart.setOption({ animation: false, grid: { left: 95, right: 40, top: 40, bottom: 65 }, xAxis: { type: "category", data: layout.labels, axisLabel: { color: ink, fontSize: 20, interval: 0, width: 120, overflow: "break" }, axisTick: { show: false } }, yAxis: { type: "value", name: layout.unit, nameTextStyle: { color: ink, fontSize: 18 }, axisLabel: { color: ink, fontSize: 18 }, splitLine: { lineStyle: { color: dark ? "#394038" : "#dde1d9" } } }, series: [{ type: layout.chart, data: layout.values, barMaxWidth: 80, lineStyle: { width: 4 }, symbolSize: 10, itemStyle: { color: "#5b896b" }, label: { show: true, position: "top", color: ink, fontSize: 18 } }] });
     const frame = requestAnimationFrame(() => onReady?.());

@@ -61,13 +61,6 @@ function attachSoniox(socket: WebSocket, session: Session) {
   let seenTokens = new Set<string>();
   let lastSignature = "";
   let lastFinalAt = -1;
-  let debounce: ReturnType<typeof setTimeout> | undefined;
-  const clearDebounce = () => {
-    if (!debounce) return;
-    clearTimeout(debounce);
-    session.timers.delete(debounce);
-    debounce = undefined;
-  };
 
   const replaceTranscript = (final: boolean) => {
     const text = `${stableText}${partialText}`.replace(/\s+/g, " ").trim();
@@ -203,6 +196,10 @@ function apiRequest(request: import("node:http").IncomingMessage, response: impo
             added.push(name);
           } else return json(response, 415, { error: `${name}: use PDF, Markdown, or TXT.` });
         }
+        session.evidenceVersion++;
+        session.jobs.forEach((job) => job.abort()); session.jobs.clear();
+        session.candidates = [];
+        sessionBroadcast(session, "candidate.invalidated", { all: true, reason: "Imported evidence changed." });
         return json(response, 200, { added, pageCount: session.mainline.length, materialCount: session.materials.length });
       } catch (error) {
         return json(response, 400, { error: error instanceof Error && error.message === "Request is too large." ? error.message : "Could not parse these materials. Check that the files are valid PDF, Markdown, or TXT." });
@@ -227,7 +224,7 @@ function sendSnapshotToPresenters(session: Session) {
   for (const peer of session.peers) if ((peer as WebSocket & { anypptRole?: string }).anypptRole === "presenter") sendSnapshot(peer, session, "presenter");
 }
 function navigate(session: Session, message: Record<string, unknown>) {
-  const commandAt = Date.now();
+  const commandAt = typeof message.commandAt === "number" && Math.abs(Date.now() - message.commandAt) < 10000 ? message.commandAt : Date.now();
   const commandId = typeof message.commandId === "string" ? message.commandId : "";
   if (!commandId || session.commandIds.has(commandId)) {
     addMetric(session, "navigation.ignored", undefined, { reason: "missing_or_duplicate_command_id", commandAt });
@@ -241,6 +238,7 @@ function navigate(session: Session, message: Record<string, unknown>) {
   }
   const selected = session.candidates.find((candidate) => candidate.id === message.candidateId);
   if (selected && (!selected.previewed || Date.now() - selected.createdAt > 20000)) {
+    if (Date.now() - selected.createdAt > 20000) session.candidates = session.candidates.filter((candidate) => candidate.id !== selected.id);
     sendSnapshotToPresenters(session);
     return;
   }
@@ -276,7 +274,8 @@ app.prepare().then(() => {
             const message = JSON.parse(payload.toString());
             if (message.type === "display.rendered" && Number.isInteger(message.displayVersion)) {
               session.displayAck.set(message.displayVersion, Date.now());
-              addMetric(session, "audience.rendered", undefined, { displayVersion: message.displayVersion, audienceAckAt: Date.now(), renderMs: Number(message.renderMs) || null });
+              const command = [...session.metrics].reverse().find((metric) => metric.type === "navigation.command" && metric.detail?.displayVersion === message.displayVersion);
+              addMetric(session, "audience.rendered", undefined, { displayVersion: message.displayVersion, audienceAckAt: Date.now(), renderMs: Number(message.renderMs) || null, keyToAckMs: command ? Date.now() - Number(command.detail?.commandAt) : null });
             }
           } catch {}
         }
@@ -299,7 +298,12 @@ app.prepare().then(() => {
       }
       let message: Record<string, unknown>;
       try { message = JSON.parse(payload.toString()); } catch { return; }
-      if (message.type === "transcript.simulator") {
+      if (message.type === "session.configure") {
+        if (session.status === "ready" && session.displayVersion === 0) {
+          session.theme = message.theme === "dark" ? "dark" : "light";
+          for (const peer of session.peers) sendSnapshot(peer, session, (peer as WebSocket & { anypptRole: "audience" | "presenter" }).anypptRole);
+        }
+      } else if (message.type === "transcript.simulator") {
         if (session.inputSource === "simulator") {
           try { ingestTranscript(session, { ...(message.segment as object), source: "simulator" }); }
           catch { send(socket, "error.recoverable", { message: "Invalid simulator event." }); }
@@ -340,9 +344,13 @@ app.prepare().then(() => {
         if (session.displayHistoryCursor > 0) restoreHistory(session, session.displayHistoryCursor - 1);
       } else if (message.type === "navigation.return") {
         returnToMainline(session);
+      } else if (message.type === "candidate.reject") {
+        session.candidates = session.candidates.filter((candidate) => candidate.id !== message.candidateId);
+        sendSnapshotToPresenters(session);
+        send(socket, "error.recoverable", { message: "Candidate layout could not be prepared safely. Current slide is unchanged." });
       } else if (message.type === "candidate.previewed") {
         const candidate = session.candidates.find((item) => item.id === message.candidateId && item.slide.id === message.slideId);
-        if (candidate) { candidate.previewed = true; addMetric(session, "candidate.prerendered", candidate.sourceSegmentId, { candidateId: candidate.id }); }
+        if (candidate) { candidate.previewed = true; addMetric(session, "candidate.lifecycle", candidate.sourceSegmentId, { state: "previewed", candidateId: candidate.id }); addMetric(session, "candidate.prerendered", candidate.sourceSegmentId, { candidateId: candidate.id }); }
       } else if (message.type === "candidate.lock") {
         const candidate = session.candidates.find((item) => item.id === message.candidateId);
         if (candidate) {

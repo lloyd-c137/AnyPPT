@@ -11,6 +11,8 @@ export type Session = {
   audienceToken: string;
   status: "ready" | "listening" | "paused" | "ended" | "degraded";
   modelUnavailable?: boolean;
+  evidenceVersion: number;
+  theme: "light" | "dark";
   inputSource: "simulator" | "microphone";
   segments: Map<string, TranscriptSegment>;
   revision: number;
@@ -45,7 +47,7 @@ const token = () => randomBytes(24).toString("base64url");
 
 export function createSession() {
   const session: Session = {
-    inputSource: "simulator", segments: new Map(), id: randomUUID(), presenterToken: token(), audienceToken: token(), status: "ready", revision: 0, topicEpoch: 0, displayVersion: 0,
+    evidenceVersion: 0, theme: "light", inputSource: "simulator", segments: new Map(), id: randomUUID(), presenterToken: token(), audienceToken: token(), status: "ready", revision: 0, topicEpoch: 0, displayVersion: 0,
     mainline: [], mainCursor: -1, history: [], historyCursor: -1, displayHistory: [], displayHistoryCursor: -1, visibleSlide: null, candidates: [], transcripts: [], materials: [], documents: [],
     peers: new Set(), timers: new Set(), jobs: new Map(), lastInference: new Map(), commandIds: new Set(), metrics: [], currentPartial: null,
     priorStableText: "", generationCount: 0, branchAnchor: null, displayAck: new Map(),
@@ -68,7 +70,7 @@ export function addMetric(session: Session, type: string, segmentId?: string, de
   if (session.metrics.length > 1000) session.metrics.splice(0, session.metrics.length - 1000);
 }
 
-export function commitSlide(session: Session, slide: Slide | Session["visibleSlide"], kind: "generated" | "original" = "generated") {
+export function commitSlide(session: Session, slide: Slide | Session["visibleSlide"], kind: "generated" | "original" = "generated", branch = false) {
   if (!slide) return false;
   session.visibleSlide = slide;
   session.displayHistory = session.displayHistory.slice(0, session.displayHistoryCursor + 1);
@@ -79,6 +81,8 @@ export function commitSlide(session: Session, slide: Slide | Session["visibleSli
     session.history.push(slide as Slide);
     session.historyCursor = session.history.length - 1;
     if (session.branchAnchor === null) session.branchAnchor = session.mainCursor;
+  } else if (branch) {
+    if (session.branchAnchor === null) session.branchAnchor = session.mainCursor;
   } else {
     const index = (slide as { index: number }).index;
     session.mainCursor = index;
@@ -87,7 +91,7 @@ export function commitSlide(session: Session, slide: Slide | Session["visibleSli
   session.displayVersion++;
   session.revision++;
   addMetric(session, "display.committed", undefined, { kind, slideId: slide.id });
-  broadcast(session, "display.committed", { slide, kind });
+  broadcast(session, "display.committed", { slide, kind, mainCursor: session.mainCursor });
   return true;
 }
 
@@ -106,7 +110,7 @@ export function advanceSession(session: Session, candidateId?: string) {
   if (session.displayHistoryCursor < session.displayHistory.length - 1) return restoreHistory(session, session.displayHistoryCursor + 1);
   const candidate = session.candidates.find((item) => item.id === candidateId && ["ready", "locked"].includes(item.status));
   if (candidate) {
-    commitSlide(session, candidate.slide, candidate.kind === "original" ? "original" : "generated");
+    commitSlide(session, candidate.slide, candidate.kind === "original" ? "original" : "generated", true);
     session.candidates = session.candidates.filter((item) => item.id !== candidate.id);
     addMetric(session, "candidate.committed", candidate.sourceSegmentId, { candidateId: candidate.id });
     return true;
@@ -122,7 +126,7 @@ export function returnToMainline(session: Session) {
 }
 
 export function snapshot(session: Session, role: "presenter" | "audience") {
-  const base = { id: session.id, status: session.status, revision: session.revision, displayVersion: session.displayVersion, visibleSlide: session.visibleSlide };
+  const base = { theme: session.theme, id: session.id, status: session.status, revision: session.revision, displayVersion: session.displayVersion, visibleSlide: session.visibleSlide };
   if (role === "audience") return base;
   return { ...base, candidates: session.candidates, transcripts: session.transcripts.slice(-30), mainline: session.mainline, mainCursor: session.mainCursor, historyCursor: session.historyCursor, displayHistoryCursor: session.displayHistoryCursor, materials: session.materials.map(({ id, name }) => ({ id, name })), metrics: session.metrics.slice(-80), branchAnchor: session.branchAnchor };
 }

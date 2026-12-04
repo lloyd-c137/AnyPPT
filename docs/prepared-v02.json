@@ -1,0 +1,559 @@
+{
+  "inputMode": "simulator",
+  "test": "real provider + prepared PDF + notes, protocol navigation (not browser paint)",
+  "qna": [
+    {
+      "question": "According to the project brief, how should mismatched seed returns be handled? Show the proposed exception-handling flow rather than a general loan workflow.",
+      "slide": {
+        "id": "b7c2e4a1-9f3d-4c6e-8a21-5d0f7e3b9c14",
+        "title": "Proposed mismatched-return exception flow",
+        "supportingText": "Proposed exception path from the brief; not yet implemented.",
+        "layout": {
+          "type": "flow",
+          "steps": [
+            {
+              "label": "Mismatched return received"
+            },
+            {
+              "label": "Quarantine"
+            },
+            {
+              "label": "Label with reported variety"
+            },
+            {
+              "label": "Librarian review"
+            },
+            {
+              "label": "Add as separate inventory item"
+            }
+          ]
+        },
+        "claims": [
+          {
+            "text": "The audience asked how mismatched seed returns should be handled per the project brief.",
+            "kind": "live_statement",
+            "evidenceIds": [
+              "live-53189376-5162-4471-89ba-4025f11db6bf"
+            ]
+          },
+          {
+            "text": "Proposal: mismatched returns are quarantined, labelled with their reported variety, reviewed by a librarian, and added as a separate inventory item.",
+            "kind": "sourced",
+            "evidenceIds": [
+              "d61ffc21-a701-48ab-917c-2a0cc990be46-0"
+            ]
+          },
+          {
+            "text": "This is a proposal, not an implemented system.",
+            "kind": "sourced",
+            "evidenceIds": [
+              "d61ffc21-a701-48ab-917c-2a0cc990be46-1"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": "d61ffc21-a701-48ab-917c-2a0cc990be46-0",
+            "label": "brief.md",
+            "excerpt": "mismatched returns should be quarantined, labelled with their reported variety, reviewed by a librarian, and added as a separate inventory item."
+          },
+          {
+            "id": "d61ffc21-a701-48ab-917c-2a0cc990be46-1",
+            "label": "brief.md",
+            "excerpt": "This is a proposal, not an implemented system."
+          },
+          {
+            "id": "live-53189376-5162-4471-89ba-4025f11db6bf",
+            "label": "现场转录 · 未经外部核实",
+            "excerpt": "how should mismatched seed returns be handled?"
+          }
+        ],
+        "intentKey": "mismatched-return-exception-flow",
+        "disclosure": "source_based"
+      },
+      "kind": "generated",
+      "mainCursor": 1
+    },
+    {
+      "question": "What is the difference between the normal lending workflow and the proposed quarantine path for mismatched returns? Compare them using the brief.",
+      "slide": {
+        "id": "3f9a2c7e-6b14-4d8a-9e52-1c8b7a4d2f60",
+        "title": "Normal lending vs. proposed quarantine path",
+        "supportingText": "Quarantine path is a proposal; normal workflow steps are not detailed in the brief.",
+        "layout": {
+          "type": "comparison",
+          "columns": [
+            {
+              "label": "Normal lending workflow",
+              "items": [
+                "General loan workflow (not detailed in the brief)"
+              ]
+            },
+            {
+              "label": "Proposed quarantine path (mismatched returns)",
+              "items": [
+                "Quarantine the return",
+                "Label with reported variety",
+                "Librarian review",
+                "Add as a separate inventory item"
+              ]
+            }
+          ]
+        },
+        "claims": [
+          {
+            "text": "The audience asked to compare the normal lending workflow with the proposed quarantine path for mismatched returns.",
+            "kind": "live_statement",
+            "evidenceIds": [
+              "live-f0cf1130-5927-4664-88d7-7185deaadca9"
+            ]
+          },
+          {
+            "text": "Per the brief, mismatched returns should be quarantined, labelled with their reported variety, reviewed by a librarian, and added as a separate inventory item.",
+            "kind": "sourced",
+            "evidenceIds": [
+              "d61ffc21-a701-48ab-917c-2a0cc990be46-0"
+            ]
+          },
+          {
+            "text": "The brief describes this as a proposal, not an implemented system.",
+            "kind": "sourced",
+            "evidenceIds": [
+              "d61ffc21-a701-48ab-917c-2a0cc990be46-1"
+            ]
+          },
+          {
+            "text": "The brief does not specify the steps of the normal lending workflow; that column is left as a placeholder.",
+            "kind": "unknown",
+            "evidenceIds": []
+          }
+        ],
+        "evidence": [
+          {
+            "id": "d61ffc21-a701-48ab-917c-2a0cc990be46-0",
+            "label": "brief.md",
+            "excerpt": "mismatched returns should be quarantined, labelled with their reported variety, reviewed by a librarian, and added as a separate inventory item."
+          },
+          {
+            "id": "d61ffc21-a701-48ab-917c-2a0cc990be46-1",
+            "label": "brief.md",
+            "excerpt": "This is a proposal, not an implemented system."
+          },
+          {
+            "id": "live-f0cf1130-5927-4664-88d7-7185deaadca9",
+            "label": "现场转录 · 未经外部核实",
+            "excerpt": "What is the difference between the normal lending workflow and the proposed quarantine path for mismatched returns? Compare them using the brief."
+          }
+        ],
+        "intentKey": "compare-normal-vs-quarantine",
+        "disclosure": "source_based"
+      },
+      "kind": "generated",
+      "mainCursor": 1
+    }
+  ],
+  "existingPageRetrieved": true,
+  "lockedCorrectionRejected": true,
+  "mainlineRecoveredToC": true,
+  "audienceRedacted": true,
+  "stopClearedTranscript": true,
+  "metrics": [
+    {
+      "type": "display.committed",
+      "at": 1796364802519,
+      "detail": {
+        "kind": "original",
+        "slideId": "723ef3de-f2f8-498c-92a8-1d5d237ccf92:1"
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796364802519,
+      "detail": {
+        "commandId": "1431031b-1c50-4f40-8667-7f14b1da23f3",
+        "commandAt": 1796364802518,
+        "displayVersion": 1,
+        "committed": true
+      }
+    },
+    {
+      "type": "display.committed",
+      "at": 1796364802621,
+      "detail": {
+        "kind": "original",
+        "slideId": "723ef3de-f2f8-498c-92a8-1d5d237ccf92:2"
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796364802621,
+      "detail": {
+        "commandId": "4efedab6-3784-4a90-9ffd-d8048e35556f",
+        "commandAt": 1796364802621,
+        "displayVersion": 2,
+        "committed": true
+      }
+    },
+    {
+      "type": "input.released",
+      "at": 1796364802828,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "revision": 1,
+        "final": true
+      }
+    },
+    {
+      "type": "utterance.ended",
+      "at": 1796364802828,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "utteranceEndAt": 1796364802828
+      }
+    },
+    {
+      "type": "transcript.usable",
+      "at": 1796364802829,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "final": true
+      }
+    },
+    {
+      "type": "decision.started",
+      "at": 1796364802831,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "requestId": "5f11c70b-d1d1-489b-beff-916a0ed34632",
+        "revisionAtStart": 1
+      }
+    },
+    {
+      "type": "generation.started",
+      "at": 1796364802831,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "requestId": "5f11c70b-d1d1-489b-beff-916a0ed34632",
+        "startAt": 1796364802829,
+        "transcriptFinalAt": 1796364802829
+      }
+    },
+    {
+      "type": "generation.call",
+      "at": 1796364805169,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "requestId": "5f11c70b-d1d1-489b-beff-916a0ed34632",
+        "attempt": 1,
+        "tokenUsage": 1901,
+        "promptTokens": 1285,
+        "completionTokens": 616
+      }
+    },
+    {
+      "type": "generation.response",
+      "at": 1796364805172,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "requestId": "5f11c70b-d1d1-489b-beff-916a0ed34632",
+        "modelCallCount": 1,
+        "repairIssuePaths": [],
+        "tokenUsage": 1901,
+        "promptTokens": 1285,
+        "completionTokens": 616,
+        "durationMs": 2343
+      }
+    },
+    {
+      "type": "candidate.ready",
+      "at": 1796364805173,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "requestId": "5f11c70b-d1d1-489b-beff-916a0ed34632",
+        "readyAt": 1796364805173,
+        "tokenUsage": 1901,
+        "promptTokens": 1285,
+        "completionTokens": 616,
+        "durationMs": 2344
+      }
+    },
+    {
+      "type": "candidate.prerendered",
+      "at": 1796364805357,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "candidateId": "37c5183b-6391-43fe-8549-4439574a5a85"
+      }
+    },
+    {
+      "type": "display.committed",
+      "at": 1796364805421,
+      "detail": {
+        "kind": "generated",
+        "slideId": "b7c2e4a1-9f3d-4c6e-8a21-5d0f7e3b9c14"
+      }
+    },
+    {
+      "type": "candidate.committed",
+      "at": 1796364805421,
+      "segmentId": "53189376-5162-4471-89ba-4025f11db6bf",
+      "detail": {
+        "candidateId": "37c5183b-6391-43fe-8549-4439574a5a85"
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796364805421,
+      "detail": {
+        "commandId": "25d7c147-d601-4118-aee7-1b41c42cc06a",
+        "commandAt": 1796364805421,
+        "displayVersion": 3,
+        "committed": true
+      }
+    },
+    {
+      "type": "input.released",
+      "at": 1796364805527,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "revision": 1,
+        "final": true
+      }
+    },
+    {
+      "type": "utterance.ended",
+      "at": 1796364805527,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "utteranceEndAt": 1796364805527
+      }
+    },
+    {
+      "type": "transcript.usable",
+      "at": 1796364805529,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "final": true
+      }
+    },
+    {
+      "type": "decision.started",
+      "at": 1796364805530,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "requestId": "8e4070e5-3944-4edd-9770-8ddcdfc0e6c6",
+        "revisionAtStart": 1
+      }
+    },
+    {
+      "type": "generation.started",
+      "at": 1796364805530,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "requestId": "8e4070e5-3944-4edd-9770-8ddcdfc0e6c6",
+        "startAt": 1796364805529,
+        "transcriptFinalAt": 1796364805529
+      }
+    },
+    {
+      "type": "generation.call",
+      "at": 1796364807842,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "requestId": "8e4070e5-3944-4edd-9770-8ddcdfc0e6c6",
+        "attempt": 1,
+        "tokenUsage": 2106,
+        "promptTokens": 1412,
+        "completionTokens": 694
+      }
+    },
+    {
+      "type": "generation.response",
+      "at": 1796364807842,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "requestId": "8e4070e5-3944-4edd-9770-8ddcdfc0e6c6",
+        "modelCallCount": 1,
+        "repairIssuePaths": [],
+        "tokenUsage": 2106,
+        "promptTokens": 1412,
+        "completionTokens": 694,
+        "durationMs": 2313
+      }
+    },
+    {
+      "type": "candidate.ready",
+      "at": 1796364807842,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "requestId": "8e4070e5-3944-4edd-9770-8ddcdfc0e6c6",
+        "readyAt": 1796364807842,
+        "tokenUsage": 2106,
+        "promptTokens": 1412,
+        "completionTokens": 694,
+        "durationMs": 2313
+      }
+    },
+    {
+      "type": "candidate.prerendered",
+      "at": 1796364808064,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "candidateId": "770b3857-982f-4f0f-b6f7-d8367d9b6649"
+      }
+    },
+    {
+      "type": "display.committed",
+      "at": 1796364808130,
+      "detail": {
+        "kind": "generated",
+        "slideId": "3f9a2c7e-6b14-4d8a-9e52-1c8b7a4d2f60"
+      }
+    },
+    {
+      "type": "candidate.committed",
+      "at": 1796364808130,
+      "segmentId": "f0cf1130-5927-4664-88d7-7185deaadca9",
+      "detail": {
+        "candidateId": "770b3857-982f-4f0f-b6f7-d8367d9b6649"
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796364808130,
+      "detail": {
+        "commandId": "c8296724-4723-4519-a99d-a15ced55c086",
+        "commandAt": 1796364808130,
+        "displayVersion": 4,
+        "committed": true
+      }
+    },
+    {
+      "type": "display.committed",
+      "at": 1796364808238,
+      "detail": {
+        "kind": "original",
+        "slideId": "723ef3de-f2f8-498c-92a8-1d5d237ccf92:3"
+      }
+    },
+    {
+      "type": "input.released",
+      "at": 1796364808346,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "revision": 1,
+        "final": true
+      }
+    },
+    {
+      "type": "utterance.ended",
+      "at": 1796364808346,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "utteranceEndAt": 1796364808346
+      }
+    },
+    {
+      "type": "transcript.usable",
+      "at": 1796364808347,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "final": true
+      }
+    },
+    {
+      "type": "decision.started",
+      "at": 1796364808348,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "requestId": "4470ff11-1748-44a1-a00e-f83720af407c",
+        "revisionAtStart": 1
+      }
+    },
+    {
+      "type": "generation.started",
+      "at": 1796364808348,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "requestId": "4470ff11-1748-44a1-a00e-f83720af407c",
+        "startAt": 1796364808347,
+        "transcriptFinalAt": 1796364808347
+      }
+    },
+    {
+      "type": "generation.call",
+      "at": 1796364809072,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "requestId": "4470ff11-1748-44a1-a00e-f83720af407c",
+        "attempt": 1,
+        "tokenUsage": 1647,
+        "promptTokens": 1546,
+        "completionTokens": 101
+      }
+    },
+    {
+      "type": "generation.response",
+      "at": 1796364809072,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "requestId": "4470ff11-1748-44a1-a00e-f83720af407c",
+        "modelCallCount": 1,
+        "repairIssuePaths": [],
+        "tokenUsage": 1647,
+        "promptTokens": 1546,
+        "completionTokens": 101,
+        "durationMs": 725
+      }
+    },
+    {
+      "type": "candidate.reused",
+      "at": 1796364809073,
+      "segmentId": "10c2e366-71bd-4370-9665-6521eb00e3fb",
+      "detail": {
+        "slideId": "723ef3de-f2f8-498c-92a8-1d5d237ccf92:2"
+      }
+    },
+    {
+      "type": "input.released",
+      "at": 1796364809361,
+      "segmentId": "4b72e879-fab5-448a-b777-5291eaa3544f",
+      "detail": {
+        "revision": 1,
+        "final": false
+      }
+    },
+    {
+      "type": "generation.canceled",
+      "at": 1796364809361,
+      "segmentId": "4b72e879-fab5-448a-b777-5291eaa3544f",
+      "detail": {
+        "count": 0,
+        "reason": "correction"
+      }
+    },
+    {
+      "type": "input.released",
+      "at": 1796364809361,
+      "segmentId": "4b72e879-fab5-448a-b777-5291eaa3544f",
+      "detail": {
+        "revision": 2,
+        "final": false
+      }
+    },
+    {
+      "type": "navigation.command",
+      "at": 1796364809425,
+      "detail": {
+        "commandId": "5f2b864a-b6e7-4c18-9b9b-a1647bbef672",
+        "commandAt": 1796364809425,
+        "displayVersion": 5,
+        "committed": false
+      }
+    },
+    {
+      "type": "session.stopped",
+      "at": 1796364809527
+    }
+  ]
+}

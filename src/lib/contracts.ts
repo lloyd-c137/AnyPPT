@@ -29,6 +29,7 @@ const layoutSchema = z.discriminatedUnion("type", [
 export const slideSchema = z.object({
   id: z.string().uuid(),
   title: text(90),
+  supportingText: text(160).optional(),
   layout: layoutSchema,
   claims: z.array(claimSchema).min(1).max(8),
   evidence: z.array(evidenceLink).max(8),

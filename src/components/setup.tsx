@@ -17,6 +17,7 @@ export function Setup() {
   const [devices, setDevices] = useState<Device[]>([]);
   const [deviceId, setDeviceId] = useState("");
   const [micStatus, setMicStatus] = useState("Microphone not checked");
+  const [theme, setTheme] = useState("light");
   const [inputSource, setInputSource] = useState<"simulator" | "microphone">("simulator");
   const [consent, setConsent] = useState(false);
   const [providers, setProviders] = useState<{ speech: boolean; generation: boolean; model: string } | null>(null);
@@ -58,6 +59,7 @@ export function Setup() {
       }
       const audienceUrl = `${location.origin}/audience/${session.id}?token=${encodeURIComponent(session.audienceToken)}`;
       if (audience) audience.location.replace(audienceUrl);
+      sessionStorage.setItem(`anyppt:${session.id}:theme`, theme);
       sessionStorage.setItem(`anyppt:${session.id}:input`, inputSource);
       sessionStorage.setItem(`anyppt:${session.id}:presenter`, session.presenterToken);
       sessionStorage.setItem(`anyppt:${session.id}:audience`, session.audienceToken);
@@ -86,10 +88,11 @@ export function Setup() {
       </div>
       {files.length > 0 && <ul className="file-list">{files.map((file, index) => <li key={`${file.name}-${index}`}><span>{file.name}</span><span>{(file.size / 1024 / 1024).toFixed(1)} MB</span><button aria-label={`Remove ${file.name}`} onClick={() => setFiles((current) => current.filter((_, fileIndex) => fileIndex !== index))}>×</button></li>)}</ul>}
       <div className="input-choice" role="group" aria-label="Input source"><button aria-pressed={inputSource === "simulator"} onClick={() => setInputSource("simulator")}>Simulator</button><button aria-pressed={inputSource === "microphone"} onClick={() => setInputSource("microphone")}>Microphone</button></div>
+      <label className="theme-choice">Slide theme <select value={theme} onChange={(event) => setTheme(event.target.value)}><option value="light">Light</option><option value="dark">Dark</option></select></label>
       {inputSource === "simulator" && <p className="input-description">Type natural conversation privately during your presentation. Incremental simulated speech drives real AI decisions and slides.</p>}
       {inputSource === "microphone" && <><div className="setup-section-heading mic-heading"><div><span className="section-number">02</span><h2>Check your microphone</h2></div></div>
       <div className="mic-row"><div className="mic-state"><span className={`status-led ${micStatus.includes("available") || micStatus === "Permission granted" ? "ready" : ""}`} /><div><strong>{micStatus}</strong><p>Audio is not saved; transcript stays in session memory.</p></div></div>{devices.length > 0 ? <select value={deviceId} onChange={(event) => setDeviceId(event.target.value)} aria-label="Microphone">{devices.map((item) => <option value={item.deviceId} key={item.deviceId}>{item.label}</option>)}</select> : <button className="outline-button" onClick={checkMicrophone}>Check microphone</button>}</div>
-      </>}<div className="provider-row"><span>LIVE SERVICES</span><div className={`provider-state ${providers?.speech ? "available" : "missing"}`}><i />Speech recognition {providers ? providers.speech ? "ready" : "needs setup" : "checking"}</div><div className={`provider-state ${providers?.generation ? "available" : "missing"}`}><i />Slide generation {providers ? providers.generation ? providers.model : "needs setup" : "checking"}</div></div>
+      </>}<div className="provider-row"><span>LIVE SERVICES</span><div className={`provider-state ${providers?.speech ? "available" : "missing"}`}><i />Speech recognition {providers ? providers.speech ? "ready" : "needs setup" : "checking"}</div><div className={`provider-state ${providers?.generation ? "available" : "missing"}`}><i />Slide generation {providers ? providers.generation ? `${providers.model} configured (availability unverified)` : "needs setup" : "checking"}</div></div>
       {inputSource === "microphone" && <label className="consent-line"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>I have permission to use AI transcription in this room, and participants know the microphone is live.</span></label>}
       {error && <p className="inline-error" role="alert">{error}</p>}
       <button className="start-button" disabled={(inputSource === "microphone" && !consent) || busy} onClick={start}>{busy ? "Preparing your session…" : "Start presenting"}<span>↗</span></button>

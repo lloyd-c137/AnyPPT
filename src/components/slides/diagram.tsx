@@ -6,8 +6,8 @@ type Graph = Extract<Slide["layout"], { type: "diagram" }>;
 export function Diagram({ layout }: { layout: Graph }) {
   const marker = useId();
   const graph = useMemo(() => {
-    const g = new dagre.graphlib.Graph({ multigraph: true }).setGraph({ rankdir: layout.nodes.length > 5 ? "TB" : "LR", nodesep: 38, ranksep: 75, marginx: 18, marginy: 22 }).setDefaultEdgeLabel(() => ({}));
-    layout.nodes.forEach((node) => g.setNode(node.id, { label: node.label, width: 210, height: 100 }));
+    const g = new dagre.graphlib.Graph({ multigraph: true }).setGraph({ rankdir: layout.nodes.length > 5 ? "TB" : "LR", nodesep: 30, ranksep: 38, marginx: 18, marginy: 22 }).setDefaultEdgeLabel(() => ({}));
+    layout.nodes.forEach((node) => g.setNode(node.id, { label: node.label, width: 160, height: 96 }));
     layout.edges.forEach((edge, i) => g.setEdge(edge.from, edge.to, { label: edge.label ?? "", width: edge.label ? 110 : 0, height: edge.label ? 28 : 0 }, String(i)));
     dagre.layout(g);
     return g;

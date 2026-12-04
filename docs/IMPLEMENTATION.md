@@ -2,49 +2,38 @@
 
 ## Current milestone
 
-v0.2 M0–M1 in progress. Simulator now feeds the shared real inference pipeline in the formal application. Real model acceptance is BLOCKED: the fresh authenticated smoke returned HTTP 402. Soniox acceptance is DEFERRED.
+v0.2 M0–M4 implemented; M5 functional checks run, performance and broader visual acceptance incomplete. Real DeepSeek became available after an initial HTTP 402. Status: SIMULATED INPUT / REAL INTELLIGENCE, performance acceptance PARTIAL. Soniox physical input DEFERRED.
 
-## Key capabilities implemented
+## Key capabilities
 
-- Next.js 16 / React 19 local app with a custom Node HTTP + WebSocket server and one in-memory session state.
-- Setup, presenter and audience views; PDF deck and Markdown/TXT import; fixed React slide renderer with eight layouts.
-- Browser `getUserMedia` + AudioWorklet mono PCM16/16 kHz stream; server-side Soniox WebSocket adapter with partial/final tokens and speaker labels.
-- DeepSeek JSON decision/slide call; strict Zod schema, evidence-reference and numeric-claim checks; bounded candidate buffer; presenter-only publish.
-- Mainline/history navigation, display versioning, audience acknowledgement metrics, pause/stop cleanup.
+- Formal Setup defaults to Simulator; optional PDF/MD/TXT, Zero Deck, input source and fixed session theme. Presenter/Audience remain the same production flow; `/demo` stays a labelled fixed walkthrough.
+- Simulator arbitrary speech, roles/speaker IDs, incremental partial/final/revision events, 0.5/1/2x, pauses/resume, stop, timed JSON scenarios with overlapping speakers and corrections. Only released text reaches the model.
+- One shared transcript reducer for Simulator/Soniox; duplicate rejection, bounded context, stable partial scheduling, real structured DeepSeek decision+slide, bounded repair, concurrency/rate/token limits and authentication/billing failure circuit breaker.
+- Relevant completed-segment tasks survive normal transitions. Corrections revoke even locked candidates. Epoch/evidence-version/source-prefix validation rejects stale output; preview ack and TTL gate atomic Next. Original pages, history and Q&A branch anchors preserved, including retrieved original Q&A pages.
+- Dagre 3.1.4 replaces manual graph layout; ECharts 6.1.0 modular SVG correct line/bar/signed values; MiniSearch 7.2.0 with Intl.Segmenter replaces substring scan. Eight base layouts plus bounded supporting text, shared renderer/theme, CJK, DOM overflow rejection and paint ack.
+- Actual upstream files/commits/licenses inspected, json-render experiment run without adding a second product renderer; evidence in docs/05-research.md.
 
-## Real verification evidence
+## Real verification
 
-- `pnpm typecheck` — passed on the implementation in progress.
-- DeepSeek authenticated model request through fnox — HTTP 200; returned JSON parsed successfully (50 tokens for the small smoke prompt).
-- DeepSeek `/models` authentication check — HTTP 200.
-- Authenticated DeepSeek generation smoke — `GENERATE`, valid flow slide, 948 provider tokens, clearly marked synthetic partial input. This does not prove microphone or pre-utterance timing.
-- Eleven authenticated generation smoke samples with explicit layout objects — all `GENERATE`, one provider call each, 965–984 tokens, candidate ready in 1,511–2,019 ms (sample median 1,852 ms). Inputs were synthetic partial transcripts without project Q&A evidence; not an acceptance result for live speech.
-- Real model + synthetic materials Q&A smoke — generated a source-based flow with two sourced claims and three evidence refs. The five-run pre-prompt-tightening set was 1,647–3,506 ms (median 3,227 ms; 3/5 needed the bounded evidence repair). After adding explicit exact evidence-ID instructions, two candidates were ready in 1,676 and 1,983 ms; a third request hit the 12 s timeout. This small, changing-prompt sample does not validate the ≤2 s Q&A P50 target.
-- `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test` (4/4), and `pnpm build` — passed.
-- `pnpm replay:mockdata` — passed with a fixed slide fixture: schema/evidence valid, Next published it, the audience snapshot contained no private transcript state, the Q&A branch returned to mainline C, and a stale candidate was removed after an intent change. This is deterministic state-flow evidence only; it makes no model call and provides no mic, speculative-timing, or generation-latency evidence.
-- Added `/demo`, a visible step/play walkthrough of synthetic partial speech, correction/stale-candidate invalidation, prepared Q&A slides, presenter-controlled publishing, audience projection, and mainline recovery. Its second Q&A page explicitly marks the approver as unknown because the synthetic brief does not identify a person or role. No provider call occurs.
-- Production server on port 3101 — homepage HTTP 200, session creation HTTP 201, browser rendered Setup view. Dev server on port 3100 — Setup to Presenter/Audience flow passed.
-- Temporary three-page PDF plus Markdown uploaded through the running server; PDF.js extracted all three pages. Presenter Next committed page 1, rendered PDF canvas at 1280×720 with 6,521 non-white pixels; the Audience window showed the same frame and no transcript/control UI.
-- WebSocket/API check — audience token cannot navigate; presenter Next is idempotent for duplicate command IDs; audience snapshot omits private session data; session teardown returns 404 afterward.
-- Production navigation measurement — 30 pre-imported PDF page commands over local WebSocket; command-to-`display.committed` p50 0.17 ms, p95 0.59 ms, max 1.37 ms. This measures local state commit/broadcast, not audience paint.
-- Production browser render acknowledgment — first PDF page ack at 159 ms (PDF draw 143 ms); next page of the cached PDF at 42 ms (draw 25.7 ms). Two samples are insufficient for a P95 claim; the cold sample exceeds the 100 ms end-to-end target. The audience now acknowledges only after the shared renderer paints the generated slide or finishes drawing its PDF canvas.
-- Missing-provider fallback — a real session start without `SONIOX_API_KEY` moves to `degraded`; Stop moves it to `ended` and clears transcript state. No audio capture was started.
-- Production presenter UI without Soniox configuration — live-listening control is visibly disabled, while presentation/navigation remain available.
-- Content validation now rejects unsupported live-statement claims that omit their transcript evidence reference; covered by the core slide-contract test.
-- Candidate previews are ranked by the model's relevance/utility scores, capped at three, and locked previews survive intent changes; old ready previews are invalidated when the predicted intent changes.
-- First local PDF heading assertion expected an exact title; PDF.js correctly extracted title plus body, so the check was corrected to a prefix assertion and passed. No product defect was found.
-- Soniox WebSocket/audio requirements reviewed against the official current API reference; no authenticated stream run yet.
+- `pnpm typecheck`, `pnpm test` (7/7), `pnpm replay:mockdata`, `pnpm build` passed. Fixed mock replay is only deterministic regression evidence.
+- Browser arbitrary Chinese Zero Deck → real model flow → Next → Audience, then spontaneous Q&A → second real flow → same audience frame. No transcript/reasoning on audience.
+- 22 real model cases: 20/20 annotated visual needs returned candidates, 2/2 idle NOOP; 20/20 successful tasks started before final and 16/20 ready before final. Generation P50 1,994 ms, P95 4,049 ms. Tokens: 29,771. Four-case reactive P50 2,098.5 ms versus same four speculative 1,887 ms. No future script supplied.
+- Actual-model prepared PDF/note protocol test: B → Q1/Q2 → C, existing PDF page retrieved, locked candidate revoked on incremental correction, stale publish rejected, public snapshot redacted, Stop cleared transcripts. These protocol acks are not browser-paint evidence.
+- Browser inspected signed line/bar and cycle fixtures, plus 20 recorded real-model outputs at thumbnail size and Chinese audience pages at full size. Five-step composite density led to a full-width adjustment. No observed critical project-fact invention in this synthetic set.
+- Fresh provider failures (402), missing-environment invocation, one json-render API signature mismatch and one gallery TS inference error were observed and resolved/reported, not hidden as success. Provider now responds; 402 is historical evidence, not a current blocker.
+- Styled production browser navigation-to-paint acknowledgment: 30 cached PDF/history commands, P50 28 ms, P95 50 ms, max 128 ms; this is not physical keyboard timing. First run was invalidated for stale CSS after a rebuild; restarted service and repeated successfully.
+- Full methods, commands, raw artifacts, actual outcomes and measurement limitations: docs/PERFORMANCE-v0.2.md.
 
-## Remaining critical tasks
+## Remaining critical tasks / limits
 
-- Finish source-based reuse comparisons and composite renderer experiment.
-- Browser-check simulator pause/resume/correction/stop, graph topology, signed charts, preview readiness and publication.
-- Real DeepSeek end-to-end acceptance, pre-final timing and performance metrics remain unverified while HTTP 402 persists. No fixed-output walkthrough counts toward intelligence acceptance.
+- Physical-keyboard-to-paint timing, independent usefulness/adoption scoring, broader grounded Q&A latency and real network-disconnect test remain unverified. No complete performance acceptance claim.
+- json-render actual-model comparative quality/cost/latency has not been established; one React contract retained. Limited composite layouts and lexical evidence validation have known ceilings.
+- Inspect all layout families on mobile/full audience size; current generated sample is mostly flow/comparison/diagram. Long graph labels and dense composite text may require compression.
 
 ## Current blocker
 
-Authenticated `fnox` model smoke returned HTTP 402 on 2026-12-04. The key exists in macOS Keychain; the cause has not been independently determined. No repeated calls planned until availability changes. Soniox is deferred and does not block v0.2 implementation.
+No credential blocker after provider recovered. Remaining acceptance gaps are listed above. Do not mark the entire long-horizon goal complete from raw candidate counts. Soniox is deferred by v0.2 scope.
 
 ## Next action
 
-Complete independent runtime and visual work, run the simulator against the real failure path, and record the remaining acceptance gaps.
+Finish broader interaction/visual acceptance and independent usefulness scoring, then reassess functional/performance status using actual evidence. Keep README and Draft PR #1 aligned.

@@ -1,0 +1,3641 @@
+{
+  "inputMode": "simulator",
+  "provider": "real DeepSeek",
+  "results": [
+    {
+      "index": 0,
+      "input": {
+        "need": true,
+        "text": "Explain how a community seed library tracks loans, harvest returns, and inventory. Show the process as a concept, without claiming it is already implemented."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "seed-library-loan-return-inventory-process",
+          "reason": "A simple concept flow clarifies the loan, harvest-return, and inventory loop.",
+          "relevance": 0.82,
+          "utility": 0.7,
+          "grounding": 0.2,
+          "evidenceIds": [
+            "live-cf2cbcbd-76c6-4d5d-b594-8b57c713310c"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a2e-7b4d-4c8a-9e21-5a6b0d7c4e18",
+          "title": "Community Seed Library: Concept Process",
+          "supportingText": "Concept only: actual tools, fields, and return rules vary by library and are unconfirmed.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Member requests seeds"
+              },
+              {
+                "label": "Loan recorded (borrower, variety, amount)"
+              },
+              {
+                "label": "Member grows and harvests"
+              },
+              {
+                "label": "Harvest return offered"
+              },
+              {
+                "label": "Inventory updated"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asks to explain how a community seed library tracks loans, harvest returns, and inventory as a concept.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-cf2cbcbd-76c6-4d5d-b594-8b57c713310c"
+              ]
+            },
+            {
+              "text": "This flow is a general concept model, not a description of any specific library's actual system.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "Specific tracking tools, record fields, and return policies are unknown and would need to be confirmed.",
+              "kind": "unknown",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Explain how a community seed library tracks loans, harvest returns, and inventory. Show the process as a concept, wit"
+            }
+          ],
+          "intentKey": "seed-library-loan-return-inventory-process",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364553171,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364553599,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364553600,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "requestId": "28f80480-5cbb-4837-b389-3eae789f18ae",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364553600,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "requestId": "28f80480-5cbb-4837-b389-3eae789f18ae",
+            "startAt": 1796364553600,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364555860,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "requestId": "28f80480-5cbb-4837-b389-3eae789f18ae",
+            "attempt": 1,
+            "tokenUsage": 1234,
+            "promptTokens": 792,
+            "completionTokens": 442
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364555860,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "requestId": "28f80480-5cbb-4837-b389-3eae789f18ae",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1234,
+            "promptTokens": 792,
+            "completionTokens": 442,
+            "durationMs": 2260
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364555860,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "requestId": "28f80480-5cbb-4837-b389-3eae789f18ae",
+            "readyAt": 1796364555860,
+            "tokenUsage": 1234,
+            "promptTokens": 792,
+            "completionTokens": 442,
+            "durationMs": 2260
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364556172,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364556172,
+          "segmentId": "cf2cbcbd-76c6-4d5d-b594-8b57c713310c",
+          "detail": {
+            "utteranceEndAt": 1796364556172
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "input": {
+        "need": true,
+        "text": "Compare keeping both conflicting copies of an offline note with last-write-wins. Explain the trade-offs without inventing performance measurements."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "offline-conflict-keep-both-vs-lww",
+          "reason": "Clear comparison request; a side-by-side trade-off slide helps.",
+          "relevance": 0.9,
+          "utility": 0.8,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-009d926e-d166-49e6-8478-8125679ab53a"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a2e-7b4d-4e8a-9c1f-2a6b5d8e0f13",
+          "title": "Offline Conflict: Keep Both vs Last-Write-Wins",
+          "supportingText": "General trade-offs; no project-specific data cited.",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "Keep both copies",
+                "items": [
+                  "No data silently lost",
+                  "User resolves conflicts later",
+                  "More storage and UI complexity"
+                ]
+              },
+              {
+                "label": "Last-write-wins",
+                "items": [
+                  "Simple, automatic resolution",
+                  "Possible silent data loss",
+                  "No user prompt needed"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "Presenter asked to compare keeping both conflicting offline copies with last-write-wins and explain trade-offs.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-009d926e-d166-49e6-8478-8125679ab53a"
+              ]
+            },
+            {
+              "text": "Trade-off items are general conflict-resolution concepts, not project-specific facts.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-009d926e-d166-49e6-8478-8125679ab53a",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Compare keeping both conflicting copies of an offline note with last-write-wins. Explain the trade-offs withou"
+            }
+          ],
+          "intentKey": "offline-conflict-keep-both-vs-lww",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364560786,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364561188,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364561189,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "requestId": "184b88aa-3604-4e83-9448-0a23a1b2bde3",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364561189,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "requestId": "184b88aa-3604-4e83-9448-0a23a1b2bde3",
+            "startAt": 1796364561188,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364563139,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "requestId": "184b88aa-3604-4e83-9448-0a23a1b2bde3",
+            "attempt": 1,
+            "tokenUsage": 1188,
+            "promptTokens": 786,
+            "completionTokens": 402
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364563139,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "requestId": "184b88aa-3604-4e83-9448-0a23a1b2bde3",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1188,
+            "promptTokens": 786,
+            "completionTokens": 402,
+            "durationMs": 1951
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364563139,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "requestId": "184b88aa-3604-4e83-9448-0a23a1b2bde3",
+            "readyAt": 1796364563139,
+            "tokenUsage": 1188,
+            "promptTokens": 786,
+            "completionTokens": 402,
+            "durationMs": 1951
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364563787,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364563787,
+          "segmentId": "009d926e-d166-49e6-8478-8125679ab53a",
+          "detail": {
+            "utteranceEndAt": 1796364563787
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "input": {
+        "need": true,
+        "text": "请用架构图解释离线笔记应用的编辑器、本地数据库、同步队列与服务器之间的关系，不要编造项目指标。"
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "offline-notes-architecture",
+          "reason": "现场请求用架构图说明离线笔记应用的组件关系",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-f8dacccd-6710-42ca-98f6-35937599908e"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c2a9e-7b4d-4e21-9a6f-1d2c8b5e4a70",
+          "title": "离线笔记应用架构（通用示意）",
+          "supportingText": "通用离线优先示意：编辑先落本地库，经同步队列与服务器双向同步；非项目事实。",
+          "layout": {
+            "type": "diagram",
+            "nodes": [
+              {
+                "id": "editor",
+                "label": "编辑器"
+              },
+              {
+                "id": "localdb",
+                "label": "本地数据库"
+              },
+              {
+                "id": "queue",
+                "label": "同步队列"
+              },
+              {
+                "id": "server",
+                "label": "服务器"
+              }
+            ],
+            "edges": [
+              {
+                "from": "editor",
+                "to": "localdb"
+              },
+              {
+                "from": "localdb",
+                "to": "queue"
+              },
+              {
+                "from": "queue",
+                "to": "server"
+              },
+              {
+                "from": "server",
+                "to": "queue"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "现场请求用架构图解释编辑器、本地数据库、同步队列与服务器之间的关系",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-f8dacccd-6710-42ca-98f6-35937599908e"
+              ]
+            },
+            {
+              "text": "以下为通用离线优先架构示意，非项目实测或文档结论",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-f8dacccd-6710-42ca-98f6-35937599908e",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "请用架构图解释离线笔记应用的编辑器、本地数据库、同步队列与服务器之间的"
+            }
+          ],
+          "intentKey": "offline-notes-architecture",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364568363,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364568765,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364568771,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "requestId": "bbb1883f-eba2-440d-8c08-5bed5b40cd2e",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364568771,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "requestId": "bbb1883f-eba2-440d-8c08-5bed5b40cd2e",
+            "startAt": 1796364568765,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364570588,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "requestId": "bbb1883f-eba2-440d-8c08-5bed5b40cd2e",
+            "attempt": 1,
+            "tokenUsage": 1197,
+            "promptTokens": 779,
+            "completionTokens": 418
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364570588,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "requestId": "bbb1883f-eba2-440d-8c08-5bed5b40cd2e",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1197,
+            "promptTokens": 779,
+            "completionTokens": 418,
+            "durationMs": 1823
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364570588,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "requestId": "bbb1883f-eba2-440d-8c08-5bed5b40cd2e",
+            "readyAt": 1796364570588,
+            "tokenUsage": 1197,
+            "promptTokens": 779,
+            "completionTokens": 418,
+            "durationMs": 1823
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364571364,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364571364,
+          "segmentId": "f8dacccd-6710-42ca-98f6-35937599908e",
+          "detail": {
+            "utteranceEndAt": 1796364571364
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "input": {
+        "need": true,
+        "text": "For a community garden, explain the water flow from roof collection through storage to drip irrigation. This is a hypothetical design, not a verified installation."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "roof-to-drip-water-flow",
+          "reason": "A clear process explanation benefits from a simple flow diagram.",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-30c66741-7e3d-4f0d-8cc4-700eab479c2b"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "b3f1c2a4-7d9e-4c1a-9f2b-6a8e5d4c3b21",
+          "title": "Hypothetical Roof-to-Drip Water Flow",
+          "supportingText": "Hypothetical stages only; no site-specific sizing or measurements provided.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Roof collection"
+              },
+              {
+                "label": "Filtration"
+              },
+              {
+                "label": "Storage tank"
+              },
+              {
+                "label": "Drip irrigation"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "Presenter asked to explain water flow from roof collection through storage to drip irrigation.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-30c66741-7e3d-4f0d-8cc4-700eab479c2b"
+              ]
+            },
+            {
+              "text": "The four-stage flow shown is a hypothetical illustration, not a verified system design.",
+              "kind": "inference",
+              "evidenceIds": [
+                "live-30c66741-7e3d-4f0d-8cc4-700eab479c2b"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "For a community garden, explain the water flow from roof collection through storage to drip irrigation. This is a hypothet"
+            }
+          ],
+          "intentKey": "roof-to-drip-water-flow",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364575935,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364576336,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364576338,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "requestId": "6f8119d7-c514-46c1-b325-87cb1cf06ba6",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364576338,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "requestId": "6f8119d7-c514-46c1-b325-87cb1cf06ba6",
+            "startAt": 1796364576338,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364578146,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "requestId": "6f8119d7-c514-46c1-b325-87cb1cf06ba6",
+            "attempt": 1,
+            "tokenUsage": 1202,
+            "promptTokens": 794,
+            "completionTokens": 408
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364578146,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "requestId": "6f8119d7-c514-46c1-b325-87cb1cf06ba6",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1202,
+            "promptTokens": 794,
+            "completionTokens": 408,
+            "durationMs": 1808
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364578146,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "requestId": "6f8119d7-c514-46c1-b325-87cb1cf06ba6",
+            "readyAt": 1796364578146,
+            "tokenUsage": 1202,
+            "promptTokens": 794,
+            "completionTokens": 408,
+            "durationMs": 1808
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364578936,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364578936,
+          "segmentId": "30c66741-7e3d-4f0d-8cc4-700eab479c2b",
+          "detail": {
+            "utteranceEndAt": 1796364578936
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 4,
+      "input": {
+        "need": true,
+        "text": "Compare centralized and distributed task scheduling for a small research lab. Keep it a general conceptual comparison, not a claim about any existing project."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "centralized-vs-distributed-scheduling",
+          "reason": "Clear comparison request; a general conceptual side-by-side helps the audience.",
+          "relevance": 0.9,
+          "utility": 0.8,
+          "grounding": 0.2,
+          "evidenceIds": [
+            "live-1e02c1a9-c0bd-494f-a77f-caabe5c9df5b"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f6b2c1a-9d4e-4a7b-8c2d-1e5f7a9b0c3d",
+          "title": "Centralized vs. Distributed Task Scheduling",
+          "supportingText": "General conceptual trade-offs only; no lab-specific data or measurements are asserted.",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "Centralized",
+                "items": [
+                  "Single coordinator assigns tasks",
+                  "Easier to reason about and audit",
+                  "Coordinator is a single point of failure",
+                  "Can become a bottleneck as load grows"
+                ]
+              },
+              {
+                "label": "Distributed",
+                "items": [
+                  "Multiple nodes coordinate or self-assign",
+                  "More resilient to node failures",
+                  "Harder to keep consistent and debug",
+                  "Overhead from coordination and messaging"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asked for a general conceptual comparison of centralized and distributed task scheduling for a small research lab.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-1e02c1a9-c0bd-494f-a77f-caabe5c9df5b"
+              ]
+            },
+            {
+              "text": "Centralized scheduling uses one coordinator to assign tasks, which is simpler to reason about but introduces a single point of failure and a potential bottleneck.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "Distributed scheduling spreads coordination across nodes, improving resilience but adding consistency and debugging overhead.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Compare centralized and distributed task scheduling for a small research lab. Keep it a general conceptual comparison,"
+            }
+          ],
+          "intentKey": "centralized-vs-distributed-scheduling",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364583647,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364584052,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364584053,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "requestId": "c2338e07-b7a7-43e9-bf1e-8c9f8bbc677b",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364584053,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "requestId": "c2338e07-b7a7-43e9-bf1e-8c9f8bbc677b",
+            "startAt": 1796364584053,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364586633,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "requestId": "c2338e07-b7a7-43e9-bf1e-8c9f8bbc677b",
+            "attempt": 1,
+            "tokenUsage": 1263,
+            "promptTokens": 785,
+            "completionTokens": 478
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364586633,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "requestId": "c2338e07-b7a7-43e9-bf1e-8c9f8bbc677b",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1263,
+            "promptTokens": 785,
+            "completionTokens": 478,
+            "durationMs": 2580
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364586633,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "requestId": "c2338e07-b7a7-43e9-bf1e-8c9f8bbc677b",
+            "readyAt": 1796364586633,
+            "tokenUsage": 1263,
+            "promptTokens": 785,
+            "completionTokens": 478,
+            "durationMs": 2580
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364586648,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364586648,
+          "segmentId": "1e02c1a9-c0bd-494f-a77f-caabe5c9df5b",
+          "detail": {
+            "utteranceEndAt": 1796364586648
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 5,
+      "input": {
+        "need": true,
+        "text": "Explain the stages of checking a dataset for missing values, duplicates, and leakage before training. Show the dependencies without made-up statistics."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "data-quality-preflight-stages",
+          "reason": "Presenter asks for a staged pre-training data check; a flow visual makes the sequence clear.",
+          "relevance": 0.92,
+          "utility": 0.85,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-dd4b6e46-df0f-474e-a3f6-84f450fe8cda"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a2e-7b64-4d18-9a05-2c6e8f4b1d73",
+          "title": "Pre-Training Data Check: Stages",
+          "supportingText": "General workflow convention; no project-specific data or results are asserted.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Missing values"
+              },
+              {
+                "label": "Duplicates"
+              },
+              {
+                "label": "Leakage"
+              },
+              {
+                "label": "Train/validation split"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asks to explain the stages of checking a dataset for missing values, duplicates, and leakage before training.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-dd4b6e46-df0f-474e-a3f6-84f450fe8cda"
+              ]
+            },
+            {
+              "text": "The stage order shown is a general workflow convention, not a project-specific procedure.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Explain the stages of checking a dataset for missing values, duplicates, and leakage before training."
+            }
+          ],
+          "intentKey": "data-quality-preflight-stages",
+          "disclosure": "live_analysis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364591221,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364591622,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364591623,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "requestId": "bc0c3038-d82b-4e92-97a9-064be319a172",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364591623,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "requestId": "bc0c3038-d82b-4e92-97a9-064be319a172",
+            "startAt": 1796364591623,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364593511,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "requestId": "bc0c3038-d82b-4e92-97a9-064be319a172",
+            "attempt": 1,
+            "tokenUsage": 1165,
+            "promptTokens": 788,
+            "completionTokens": 377
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364593511,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "requestId": "bc0c3038-d82b-4e92-97a9-064be319a172",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1165,
+            "promptTokens": 788,
+            "completionTokens": 377,
+            "durationMs": 1888
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364593512,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "requestId": "bc0c3038-d82b-4e92-97a9-064be319a172",
+            "readyAt": 1796364593512,
+            "tokenUsage": 1165,
+            "promptTokens": 788,
+            "completionTokens": 377,
+            "durationMs": 1889
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364594223,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364594223,
+          "segmentId": "dd4b6e46-df0f-474e-a3f6-84f450fe8cda",
+          "detail": {
+            "utteranceEndAt": 1796364594223
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 6,
+      "input": {
+        "need": true,
+        "text": "请解释志愿者活动的报名、资格核实、排班和现场签到流程。它只是一个待验证方案，不代表已经上线。"
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "volunteer-flow",
+          "reason": "观众要求解释志愿者流程，适合用流程图呈现。",
+          "relevance": 0.9,
+          "utility": 0.8,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-62af4e6e-8062-4a34-a149-9575ea86f0b6"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a52-7b4e-4d1a-9c2e-8a6b5d0f1e23",
+          "title": "志愿者活动流程（待验证）",
+          "supportingText": "仅为待验证的流程框架，具体步骤与规则需以项目材料为准。",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "报名"
+              },
+              {
+                "label": "资格核实"
+              },
+              {
+                "label": "排班"
+              },
+              {
+                "label": "现场签到"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "观众要求解释志愿者活动的报名、资格核实、排班和现场签到流程。",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-62af4e6e-8062-4a34-a149-9575ea86f0b6"
+              ]
+            },
+            {
+              "text": "该流程目前仅为待验证的假设框架，尚未经项目材料核实。",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-62af4e6e-8062-4a34-a149-9575ea86f0b6",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "请解释志愿者活动的报名、资格核实、排班和现场签到流程。它只是一个待验证"
+            }
+          ],
+          "intentKey": "volunteer-flow",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364598797,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364599198,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364599201,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "requestId": "166c8a91-6432-4184-87d0-8e94f555aea8",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364599201,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "requestId": "166c8a91-6432-4184-87d0-8e94f555aea8",
+            "startAt": 1796364599199,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364600879,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "requestId": "166c8a91-6432-4184-87d0-8e94f555aea8",
+            "attempt": 1,
+            "tokenUsage": 1149,
+            "promptTokens": 786,
+            "completionTokens": 363
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364600879,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "requestId": "166c8a91-6432-4184-87d0-8e94f555aea8",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1149,
+            "promptTokens": 786,
+            "completionTokens": 363,
+            "durationMs": 1680
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364600879,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "requestId": "166c8a91-6432-4184-87d0-8e94f555aea8",
+            "readyAt": 1796364600879,
+            "tokenUsage": 1149,
+            "promptTokens": 786,
+            "completionTokens": 363,
+            "durationMs": 1680
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364601799,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364601800,
+          "segmentId": "62af4e6e-8062-4a34-a149-9575ea86f0b6",
+          "detail": {
+            "utteranceEndAt": 1796364601800
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 7,
+      "input": {
+        "need": true,
+        "text": "Show how a local-first shopping list could merge offline edits from two devices. Explain where conflict review happens; do not invent a tested implementation."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "local_first_merge_conflict_review",
+          "reason": "Clear process/explanation request: show offline merge and where conflict review happens.",
+          "relevance": 0.92,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-22b28c30-5052-4141-969b-eefc908cbf6b"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a52-7d4e-4b8a-9c1e-2a6b5d8e0f31",
+          "title": "Local-First Shopping List: Offline Merge & Conflict Review",
+          "supportingText": "Hypothesis flow: conflict review sits between auto-merge and commit, so users resolve only true conflicts.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Device A & B edit offline"
+              },
+              {
+                "label": "Sync: exchange changes"
+              },
+              {
+                "label": "Auto-merge non-conflicting items"
+              },
+              {
+                "label": "Conflict review (user resolves)"
+              },
+              {
+                "label": "Merged list committed"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "Presenter asked to show how a local-first shopping list could merge offline edits from two devices and where conflict review happens.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-22b28c30-5052-4141-969b-eefc908cbf6b"
+              ]
+            },
+            {
+              "text": "Proposed design (hypothesis, not a project fact): each device edits locally, then sync exchanges changes and auto-merges non-conflicting items.",
+              "kind": "inference",
+              "evidenceIds": []
+            },
+            {
+              "text": "Proposed design (hypothesis): conflict review is a user-facing step placed after auto-merge and before the merged list is committed.",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-22b28c30-5052-4141-969b-eefc908cbf6b",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Show how a local-first shopping list could merge offline edits from two devices. Explain where conflict review happens"
+            }
+          ],
+          "intentKey": "local_first_merge_conflict_review",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364606381,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364606783,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364606783,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "requestId": "ec3d9db2-00c5-48dd-b4af-23d65894a1f4",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364606783,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "requestId": "ec3d9db2-00c5-48dd-b4af-23d65894a1f4",
+            "startAt": 1796364606783,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364609381,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364609381,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "utteranceEndAt": 1796364609381
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364609452,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "requestId": "ec3d9db2-00c5-48dd-b4af-23d65894a1f4",
+            "attempt": 1,
+            "tokenUsage": 1253,
+            "promptTokens": 784,
+            "completionTokens": 469
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364610831,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "requestId": "ec3d9db2-00c5-48dd-b4af-23d65894a1f4",
+            "attempt": 2,
+            "tokenUsage": 1887,
+            "promptTokens": 1424,
+            "completionTokens": 463
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364610832,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "requestId": "ec3d9db2-00c5-48dd-b4af-23d65894a1f4",
+            "modelCallCount": 2,
+            "repairIssuePaths": [
+              "slide.layout.steps"
+            ],
+            "tokenUsage": 3140,
+            "promptTokens": 2208,
+            "completionTokens": 932,
+            "durationMs": 4049
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364610832,
+          "segmentId": "22b28c30-5052-4141-969b-eefc908cbf6b",
+          "detail": {
+            "requestId": "ec3d9db2-00c5-48dd-b4af-23d65894a1f4",
+            "readyAt": 1796364610832,
+            "tokenUsage": 3140,
+            "promptTokens": 2208,
+            "completionTokens": 932,
+            "durationMs": 4049
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 8,
+      "input": {
+        "need": true,
+        "text": "Explain the distinction between authentication and authorization with a simple comparison. Use general knowledge and do not invent project facts or metrics."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "authn-vs-authz-comparison",
+          "reason": "Presenter asked for a simple comparison of authentication vs authorization; a side-by-side slide helps.",
+          "relevance": 0.92,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-779157f7-c0ba-4ff2-ad4a-015b51d228e1"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c2a9e-7b4d-4e2a-9c1f-2a6b8d5e4c10",
+          "title": "Authentication vs Authorization",
+          "supportingText": "Authentication = who you are; Authorization = what you may do.",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "Authentication",
+                "items": [
+                  "Verifies who you are",
+                  "Checks identity (e.g., password, biometrics)",
+                  "Happens first"
+                ]
+              },
+              {
+                "label": "Authorization",
+                "items": [
+                  "Determines what you can do",
+                  "Checks permissions/access rights",
+                  "Happens after authentication"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "Presenter asked to explain the distinction between authentication and authorization with a simple comparison.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-779157f7-c0ba-4ff2-ad4a-015b51d228e1"
+              ]
+            },
+            {
+              "text": "Authentication verifies identity; authorization determines permitted actions.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Explain the distinction between authentication and authorization with a simple comparison."
+            }
+          ],
+          "intentKey": "authn-vs-authz-comparison",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364613967,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364614369,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364614370,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "requestId": "9fcf19bd-2f74-4d59-9d1f-b15e1a8f59d0",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364614370,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "requestId": "9fcf19bd-2f74-4d59-9d1f-b15e1a8f59d0",
+            "startAt": 1796364614370,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364616037,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "requestId": "9fcf19bd-2f74-4d59-9d1f-b15e1a8f59d0",
+            "attempt": 1,
+            "tokenUsage": 1165,
+            "promptTokens": 776,
+            "completionTokens": 389
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364616038,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "requestId": "9fcf19bd-2f74-4d59-9d1f-b15e1a8f59d0",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1165,
+            "promptTokens": 776,
+            "completionTokens": 389,
+            "durationMs": 1668
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364616038,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "requestId": "9fcf19bd-2f74-4d59-9d1f-b15e1a8f59d0",
+            "readyAt": 1796364616038,
+            "tokenUsage": 1165,
+            "promptTokens": 776,
+            "completionTokens": 389,
+            "durationMs": 1668
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364616969,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364616969,
+          "segmentId": "779157f7-c0ba-4ff2-ad4a-015b51d228e1",
+          "detail": {
+            "utteranceEndAt": 1796364616969
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 9,
+      "input": {
+        "need": true,
+        "text": "请用流程说明图书馆预约设备从申请到领取再到归还的概念过程，并标注它是一般流程示意。"
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "library-equipment-loan-flow",
+          "reason": "用流程图说明申请→领取→归还的概念过程",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-f28c69d9-d6c8-4781-8d9b-16af16b6c6ca"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a52-7b4e-4d1a-9c2e-8a6d5b0e4f71",
+          "title": "图书馆设备预约：概念流程",
+          "supportingText": "概念流程示意，具体规则以各馆规定为准",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "申请（提出预约需求）"
+              },
+              {
+                "label": "领取（到馆取用设备）"
+              },
+              {
+                "label": "归还（用毕交回）"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "需要说明图书馆预约设备从申请到领取再到归还的概念过程",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-f28c69d9-d6c8-4781-8d9b-16af16b6c6ca"
+              ]
+            },
+            {
+              "text": "以下三步为概念性流程示意，非具体馆方规则",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "请用流程说明图书馆预约设备从申请到领取再到归还的概念过程"
+            }
+          ],
+          "intentKey": "library-equipment-loan-flow",
+          "disclosure": "live_analysis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364621538,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364621940,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364621945,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "requestId": "1b6a2efc-9c00-41cd-9265-b3d15f80bec6",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364621945,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "requestId": "1b6a2efc-9c00-41cd-9265-b3d15f80bec6",
+            "startAt": 1796364621944,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364623904,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "requestId": "1b6a2efc-9c00-41cd-9265-b3d15f80bec6",
+            "attempt": 1,
+            "tokenUsage": 1153,
+            "promptTokens": 788,
+            "completionTokens": 365
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364623904,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "requestId": "1b6a2efc-9c00-41cd-9265-b3d15f80bec6",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1153,
+            "promptTokens": 788,
+            "completionTokens": 365,
+            "durationMs": 1960
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364623904,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "requestId": "1b6a2efc-9c00-41cd-9265-b3d15f80bec6",
+            "readyAt": 1796364623904,
+            "tokenUsage": 1153,
+            "promptTokens": 788,
+            "completionTokens": 365,
+            "durationMs": 1960
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364624541,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364624541,
+          "segmentId": "f28c69d9-d6c8-4781-8d9b-16af16b6c6ca",
+          "detail": {
+            "utteranceEndAt": 1796364624541
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 10,
+      "input": {
+        "need": true,
+        "text": "Outline a hypothesis for tracing a slow request across browser, API, database and response rendering. Show which component depends on which, without latency numbers."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "slow-request-trace-hypothesis",
+          "reason": "Presenter asks for a hypothesis tracing a slow request across four components; a flow diagram makes the trace path explicit.",
+          "relevance": 0.92,
+          "utility": 0.85,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-722f2d4e-ed53-42c1-baa8-6fdd642cde34"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a2e-7b64-4d18-9a3c-2e5b8d0f4a71",
+          "title": "Hypothesis: Tracing a Slow Request Across the Stack",
+          "supportingText": "Hypothesis only: stage boundaries are proposed, not measured.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Browser"
+              },
+              {
+                "label": "API"
+              },
+              {
+                "label": "Database"
+              },
+              {
+                "label": "Response rendering"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "Trace a slow request across browser, API, database, and response rendering.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-722f2d4e-ed53-42c1-baa8-6fdd642cde34"
+              ]
+            },
+            {
+              "text": "Hypothesis (unverified): latency originates in one or more of these four stages; instrument each stage to localize it.",
+              "kind": "inference",
+              "evidenceIds": [
+                "live-722f2d4e-ed53-42c1-baa8-6fdd642cde34"
+              ]
+            },
+            {
+              "text": "Which component dominates the delay is unknown until measured.",
+              "kind": "unknown",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Outline a hypothesis for tracing a slow request across browser, API, database and response rendering."
+            }
+          ],
+          "intentKey": "slow-request-trace-hypothesis",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364629128,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364629530,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364629533,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "requestId": "ce71633c-209e-4326-9d1a-4cfb17cfa00c",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364629533,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "requestId": "ce71633c-209e-4326-9d1a-4cfb17cfa00c",
+            "startAt": 1796364629532,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364631589,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "requestId": "ce71633c-209e-4326-9d1a-4cfb17cfa00c",
+            "attempt": 1,
+            "tokenUsage": 1214,
+            "promptTokens": 787,
+            "completionTokens": 427
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364631589,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "requestId": "ce71633c-209e-4326-9d1a-4cfb17cfa00c",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1214,
+            "promptTokens": 787,
+            "completionTokens": 427,
+            "durationMs": 2057
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364631589,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "requestId": "ce71633c-209e-4326-9d1a-4cfb17cfa00c",
+            "readyAt": 1796364631589,
+            "tokenUsage": 1214,
+            "promptTokens": 787,
+            "completionTokens": 427,
+            "durationMs": 2057
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364632129,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364632129,
+          "segmentId": "722f2d4e-ed53-42c1-baa8-6fdd642cde34",
+          "detail": {
+            "utteranceEndAt": 1796364632129
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 11,
+      "input": {
+        "need": true,
+        "text": "Compare a queue-based retry strategy with immediate retries when a network is unreliable. Give a conceptual trade-off rather than unsupported benchmark claims."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "retry-strategy-tradeoff",
+          "reason": "A side-by-side comparison will make the queue-based vs immediate retry trade-off clear.",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-7ee3be77-35b2-455a-99cd-4b0f28b7d15b"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c2a9e-7b64-4d21-9a0e-5c8d2b1f4e6a",
+          "title": "Queue-Based vs Immediate Retries on an Unreliable Network",
+          "supportingText": "Conceptual trade-off only; no project-specific measurements are asserted.",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "Queue-based retry",
+                "items": [
+                  "Retries are deferred and paced by a queue",
+                  "Absorbs transient failures without blocking the caller",
+                  "Adds latency and queue/backlog management",
+                  "Risk of stale or duplicated work if not deduplicated"
+                ]
+              },
+              {
+                "label": "Immediate retry",
+                "items": [
+                  "Retry happens right away in the call path",
+                  "Simple to implement, low added infrastructure",
+                  "Can amplify load during an outage",
+                  "Caller latency grows with each attempt"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asked for a conceptual trade-off comparison of queue-based retry versus immediate retries on an unreliable network.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-7ee3be77-35b2-455a-99cd-4b0f28b7d15b"
+              ]
+            },
+            {
+              "text": "Queue-based retries defer and pace attempts, absorbing transient failures but adding latency and backlog management.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "Immediate retries are simpler but can amplify load during an outage and increase caller latency.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Compare a queue-based retry strategy with immediate retries when a network is unreliable."
+            }
+          ],
+          "intentKey": "retry-strategy-tradeoff",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364636705,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364637107,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364637111,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "requestId": "145d00e1-c86c-41b0-922c-82814036cd5c",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364637111,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "requestId": "145d00e1-c86c-41b0-922c-82814036cd5c",
+            "startAt": 1796364637110,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364639707,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364639707,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "utteranceEndAt": 1796364639707
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364639954,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "requestId": "145d00e1-c86c-41b0-922c-82814036cd5c",
+            "attempt": 1,
+            "tokenUsage": 1290,
+            "promptTokens": 794,
+            "completionTokens": 496
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364639954,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "requestId": "145d00e1-c86c-41b0-922c-82814036cd5c",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1290,
+            "promptTokens": 794,
+            "completionTokens": 496,
+            "durationMs": 2844
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364639954,
+          "segmentId": "7ee3be77-35b2-455a-99cd-4b0f28b7d15b",
+          "detail": {
+            "requestId": "145d00e1-c86c-41b0-922c-82814036cd5c",
+            "readyAt": 1796364639954,
+            "tokenUsage": 1290,
+            "promptTokens": 794,
+            "completionTokens": 496,
+            "durationMs": 2844
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 12,
+      "input": {
+        "need": true,
+        "text": "解释人类审核如何介入自动文档分类：接收、模型建议、人工核实、归档。用清晰的流程，不要宣称已实现。"
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "human-review-doc-classification-flow",
+          "reason": "现场请求解释人工审核介入自动分类的流程，适合用流程图呈现。",
+          "relevance": 0.92,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-42dd6f16-37ee-44d3-89cd-478c4dd523ac"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a52-7b64-4e0a-9d21-8c5e2b7a4f10",
+          "title": "人工审核介入自动文档分类的流程",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "接收文档"
+              },
+              {
+                "label": "模型给出分类建议"
+              },
+              {
+                "label": "人工核实"
+              },
+              {
+                "label": "归档"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "流程为：接收文档、模型给出分类建议、人工核实、归档。",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-42dd6f16-37ee-44d3-89cd-478c4dd523ac"
+              ]
+            },
+            {
+              "text": "各环节的具体判定标准与人工权限范围尚未说明，需进一步确认。",
+              "kind": "unknown",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "解释人类审核如何介入自动文档分类：接收、模型建议、人工核实、归档。"
+            }
+          ],
+          "intentKey": "human-review-doc-classification-flow",
+          "disclosure": "live_analysis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364644290,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364644692,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364644694,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "requestId": "fb5dd016-aad8-4c50-b1ab-e1e9be064acc",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364644694,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "requestId": "fb5dd016-aad8-4c50-b1ab-e1e9be064acc",
+            "startAt": 1796364644693,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364646492,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "requestId": "fb5dd016-aad8-4c50-b1ab-e1e9be064acc",
+            "attempt": 1,
+            "tokenUsage": 1132,
+            "promptTokens": 786,
+            "completionTokens": 346
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364646492,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "requestId": "fb5dd016-aad8-4c50-b1ab-e1e9be064acc",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1132,
+            "promptTokens": 786,
+            "completionTokens": 346,
+            "durationMs": 1799
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364646492,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "requestId": "fb5dd016-aad8-4c50-b1ab-e1e9be064acc",
+            "readyAt": 1796364646492,
+            "tokenUsage": 1132,
+            "promptTokens": 786,
+            "completionTokens": 346,
+            "durationMs": 1799
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364647291,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364647291,
+          "segmentId": "42dd6f16-37ee-44d3-89cd-478c4dd523ac",
+          "detail": {
+            "utteranceEndAt": 1796364647291
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 13,
+      "input": {
+        "need": true,
+        "text": "Show the conceptual lifecycle of an experiment: hypothesis, protocol, observation, analysis and revision. Avoid fabricated experimental outcomes or dates."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "experiment-lifecycle",
+          "reason": "Presenter asks for a conceptual experiment lifecycle; a flow diagram makes the stages clear.",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-5b2c3b48-cd65-49b4-b11d-71b741a414f4"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "8f3c2a1e-4b6d-4e2a-9c7f-1a2b3c4d5e6f",
+          "title": "Conceptual Experiment Lifecycle",
+          "supportingText": "A generic cycle: each revision can seed a new hypothesis.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Hypothesis"
+              },
+              {
+                "label": "Protocol"
+              },
+              {
+                "label": "Observation"
+              },
+              {
+                "label": "Analysis"
+              },
+              {
+                "label": "Revision"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter outlines a conceptual experiment lifecycle: hypothesis, protocol, observation, analysis, and revision.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-5b2c3b48-cd65-49b4-b11d-71b741a414f4"
+              ]
+            },
+            {
+              "text": "This is a general conceptual model, not a specific documented experiment.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Show the conceptual lifecycle of an experiment: hypothesis, protocol, observation, analysis and revision."
+            }
+          ],
+          "intentKey": "experiment-lifecycle",
+          "disclosure": "live_analysis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364651870,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364652271,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364652271,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "requestId": "5544d930-84f9-42ac-9474-476328178f80",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364652271,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "requestId": "5544d930-84f9-42ac-9474-476328178f80",
+            "startAt": 1796364652271,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364654209,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "requestId": "5544d930-84f9-42ac-9474-476328178f80",
+            "attempt": 1,
+            "tokenUsage": 1155,
+            "promptTokens": 787,
+            "completionTokens": 368
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364654209,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "requestId": "5544d930-84f9-42ac-9474-476328178f80",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1155,
+            "promptTokens": 787,
+            "completionTokens": 368,
+            "durationMs": 1938
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364654209,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "requestId": "5544d930-84f9-42ac-9474-476328178f80",
+            "readyAt": 1796364654209,
+            "tokenUsage": 1155,
+            "promptTokens": 787,
+            "completionTokens": 368,
+            "durationMs": 1938
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364654871,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364654871,
+          "segmentId": "5b2c3b48-cd65-49b4-b11d-71b741a414f4",
+          "detail": {
+            "utteranceEndAt": 1796364654871
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 14,
+      "input": {
+        "need": true,
+        "text": "Compare a shared spreadsheet with a purpose-built equipment lending application. Discuss capabilities, without pretending any business results were measured."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "spreadsheet-vs-lending-app",
+          "reason": "Presenter is asking for a capability comparison; a side-by-side slide helps the audience follow.",
+          "relevance": 0.9,
+          "utility": 0.8,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-751acd3e-6355-4e5b-a987-40ee4b389ab6"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "b3f1c2a4-7d8e-4f1a-9c2b-5e6d7a8b9c0d",
+          "title": "Shared Spreadsheet vs. Purpose-Built Lending App",
+          "supportingText": "Capability comparison; app-side items are inferences pending project specifics.",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "Shared Spreadsheet",
+                "items": [
+                  "General-purpose grid, not designed for lending workflows",
+                  "Access and edit control depends on file permissions",
+                  "No built-in lending-specific structure (inference)"
+                ]
+              },
+              {
+                "label": "Purpose-Built Lending App",
+                "items": [
+                  "Designed around equipment lending workflows (inference)",
+                  "Role-based access and audit trails typical (inference)",
+                  "Structured records instead of free-form cells (inference)"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter wants to compare a shared spreadsheet with a purpose-built equipment lending application on capabilities.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-751acd3e-6355-4e5b-a987-40ee4b389ab6"
+              ]
+            },
+            {
+              "text": "Spreadsheet access control depends on file permissions rather than lending-specific roles.",
+              "kind": "inference",
+              "evidenceIds": []
+            },
+            {
+              "text": "A purpose-built app typically structures records and workflows around lending rather than free-form cells.",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-751acd3e-6355-4e5b-a987-40ee4b389ab6",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Compare a shared spreadsheet with a purpose-built equipment lending application."
+            }
+          ],
+          "intentKey": "spreadsheet-vs-lending-app",
+          "disclosure": "live_analysis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364659440,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364659840,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364659841,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "requestId": "b09e328e-6bad-4c17-8b53-f248dde51ae8",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364659841,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "requestId": "b09e328e-6bad-4c17-8b53-f248dde51ae8",
+            "startAt": 1796364659841,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364661869,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "requestId": "b09e328e-6bad-4c17-8b53-f248dde51ae8",
+            "attempt": 1,
+            "tokenUsage": 1247,
+            "promptTokens": 781,
+            "completionTokens": 466
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364661869,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "requestId": "b09e328e-6bad-4c17-8b53-f248dde51ae8",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1247,
+            "promptTokens": 781,
+            "completionTokens": 466,
+            "durationMs": 2028
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364661869,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "requestId": "b09e328e-6bad-4c17-8b53-f248dde51ae8",
+            "readyAt": 1796364661869,
+            "tokenUsage": 1247,
+            "promptTokens": 781,
+            "completionTokens": 466,
+            "durationMs": 2028
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364662443,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364662444,
+          "segmentId": "751acd3e-6355-4e5b-a987-40ee4b389ab6",
+          "detail": {
+            "utteranceEndAt": 1796364662444
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 15,
+      "input": {
+        "need": true,
+        "text": "请画出社区食物分享站的捐赠者、食品检查、库存登记和领取者之间的概念关系，不填入虚构数据。"
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "food-share-station-concept-map",
+          "reason": "现场请求画出捐赠者、食品检查、库存登记与领取者的概念关系，适合用关系图说明。",
+          "relevance": 0.95,
+          "utility": 0.9,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-de16eb47-fe81-486a-b465-1d13a769f8be"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "b3f1c2a4-7d5e-4c9a-9f21-6a8e0d4b1c77",
+          "title": "社区食物分享站：概念关系图",
+          "supportingText": "流程顺序为概念示意，实际环节与责任方需按项目确认。",
+          "layout": {
+            "type": "diagram",
+            "nodes": [
+              {
+                "id": "donor",
+                "label": "捐赠者"
+              },
+              {
+                "id": "inspection",
+                "label": "食品检查"
+              },
+              {
+                "id": "inventory",
+                "label": "库存登记"
+              },
+              {
+                "id": "recipient",
+                "label": "领取者"
+              }
+            ],
+            "edges": [
+              {
+                "from": "donor",
+                "to": "inspection"
+              },
+              {
+                "from": "inspection",
+                "to": "inventory"
+              },
+              {
+                "from": "inventory",
+                "to": "recipient"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "现场请求画出捐赠者、食品检查、库存登记和领取者之间的概念关系。",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-de16eb47-fe81-486a-b465-1d13a769f8be"
+              ]
+            },
+            {
+              "text": "图中顺序（捐赠→检查→登记→领取）为概念性假设，非项目已确认流程。",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-de16eb47-fe81-486a-b465-1d13a769f8be",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "请画出社区食物分享站的捐赠者、食品检查、库存登记和领取者之间的概念关系"
+            }
+          ],
+          "intentKey": "food-share-station-concept-map",
+          "disclosure": "live_analysis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364667019,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364667420,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364667422,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "requestId": "3067f542-09e5-4919-9f72-2da0187bb77d",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364667422,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "requestId": "3067f542-09e5-4919-9f72-2da0187bb77d",
+            "startAt": 1796364667420,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364669306,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "requestId": "3067f542-09e5-4919-9f72-2da0187bb77d",
+            "attempt": 1,
+            "tokenUsage": 1213,
+            "promptTokens": 781,
+            "completionTokens": 432
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364669306,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "requestId": "3067f542-09e5-4919-9f72-2da0187bb77d",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1213,
+            "promptTokens": 781,
+            "completionTokens": 432,
+            "durationMs": 1886
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364669306,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "requestId": "3067f542-09e5-4919-9f72-2da0187bb77d",
+            "readyAt": 1796364669306,
+            "tokenUsage": 1213,
+            "promptTokens": 781,
+            "completionTokens": 432,
+            "durationMs": 1886
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364670020,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364670020,
+          "segmentId": "de16eb47-fe81-486a-b465-1d13a769f8be",
+          "detail": {
+            "utteranceEndAt": 1796364670020
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 16,
+      "input": {
+        "need": true,
+        "text": "Explain how caching can create stale data and how version checks help. A simple flow diagram would clarify the general mechanism; no project claims are available."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "cache-stale-version-check-flow",
+          "reason": "A simple flow diagram will clarify the general caching/version-check mechanism.",
+          "relevance": 0.9,
+          "utility": 0.8,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-57750138-d030-4e47-b5d3-2460a2b11f6f"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f2b9c1e-7a4d-4e2a-9c6b-1d8e5f0a2b3c",
+          "title": "Caching, Stale Data, and Version Checks",
+          "supportingText": "Generic mechanism illustration; no project-specific cache or versioning details were provided.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Client requests data"
+              },
+              {
+                "label": "Cache returns stored copy"
+              },
+              {
+                "label": "Source data changes → cached copy is now stale"
+              },
+              {
+                "label": "Version check compares cached vs current version"
+              },
+              {
+                "label": "Mismatch → refresh from source"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asked to explain how caching can create stale data and how version checks help, using a simple flow diagram.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-57750138-d030-4e47-b5d3-2460a2b11f6f"
+              ]
+            },
+            {
+              "text": "General concept: a cache serves a stored copy, which can diverge from the source and become stale.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "General concept: a version check compares the cached version against the current version and triggers a refresh on mismatch.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-57750138-d030-4e47-b5d3-2460a2b11f6f",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Explain how caching can create stale data and how version checks help. A simple flow diagram would clarify the general me"
+            }
+          ],
+          "intentKey": "cache-stale-version-check-flow",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364674598,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364675000,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364675000,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "requestId": "fad4cfe7-f5d8-403d-80e6-01c93fc04d44",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364675000,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "requestId": "fad4cfe7-f5d8-403d-80e6-01c93fc04d44",
+            "startAt": 1796364675000,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364677439,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "requestId": "fad4cfe7-f5d8-403d-80e6-01c93fc04d44",
+            "attempt": 1,
+            "tokenUsage": 1236,
+            "promptTokens": 789,
+            "completionTokens": 447
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364677439,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "requestId": "fad4cfe7-f5d8-403d-80e6-01c93fc04d44",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1236,
+            "promptTokens": 789,
+            "completionTokens": 447,
+            "durationMs": 2439
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364677439,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "requestId": "fad4cfe7-f5d8-403d-80e6-01c93fc04d44",
+            "readyAt": 1796364677439,
+            "tokenUsage": 1236,
+            "promptTokens": 789,
+            "completionTokens": 447,
+            "durationMs": 2439
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364677599,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364677599,
+          "segmentId": "57750138-d030-4e47-b5d3-2460a2b11f6f",
+          "detail": {
+            "utteranceEndAt": 1796364677599
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 17,
+      "input": {
+        "need": true,
+        "text": "Explain the difference between a sourced fact, a live statement and an inference in a research presentation. Compare them without claiming unverified evidence."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "evidence-types-comparison",
+          "reason": "Presenter is asking for a clear comparison of three evidence types; a comparison slide aids understanding.",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-c0b3f01a-8102-47b9-a548-7cbe1252881c"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f2b9c1e-7a4d-4e8b-9c2f-1a6d5e8b0c47",
+          "title": "Sourced Fact vs. Live Statement vs. Inference",
+          "supportingText": "Three evidence kinds: cited source, live transcript, and labelled inference.",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "Sourced fact",
+                "items": [
+                  "Backed by a cited project source",
+                  "Quoted verbatim from evidence",
+                  "Carries an evidence ID"
+                ]
+              },
+              {
+                "label": "Live statement / Inference",
+                "items": [
+                  "Live statement: tied to the live transcript, not externally verified",
+                  "Inference: reasoned conclusion, must be labelled as such",
+                  "Neither asserts a sourced fact"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asks to explain the difference between a sourced fact, a live statement and an inference.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-c0b3f01a-8102-47b9-a548-7cbe1252881c"
+              ]
+            },
+            {
+              "text": "A sourced fact is backed by a cited project source and quoted verbatim with an evidence ID.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "A live statement is tied to the live transcript and is not externally verified.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "An inference is a reasoned conclusion that must be labelled as such, not asserted as fact.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-c0b3f01a-8102-47b9-a548-7cbe1252881c",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Explain the difference between a sourced fact, a live statement and an inference in a research presentation. Compare th"
+            }
+          ],
+          "intentKey": "evidence-types-comparison",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364682180,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364682581,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364682582,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "requestId": "59ec72e4-28c1-4370-8956-ed704610fbc2",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364682582,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "requestId": "59ec72e4-28c1-4370-8956-ed704610fbc2",
+            "startAt": 1796364682582,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364684927,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "requestId": "59ec72e4-28c1-4370-8956-ed704610fbc2",
+            "attempt": 1,
+            "tokenUsage": 1289,
+            "promptTokens": 787,
+            "completionTokens": 502
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364685182,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364685182,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "utteranceEndAt": 1796364685182
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364686917,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "requestId": "59ec72e4-28c1-4370-8956-ed704610fbc2",
+            "attempt": 2,
+            "tokenUsage": 1948,
+            "promptTokens": 1460,
+            "completionTokens": 488
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364686917,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "requestId": "59ec72e4-28c1-4370-8956-ed704610fbc2",
+            "modelCallCount": 2,
+            "repairIssuePaths": [
+              "slide.layout.columns"
+            ],
+            "tokenUsage": 3237,
+            "promptTokens": 2247,
+            "completionTokens": 990,
+            "durationMs": 4335
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364686917,
+          "segmentId": "c0b3f01a-8102-47b9-a548-7cbe1252881c",
+          "detail": {
+            "requestId": "59ec72e4-28c1-4370-8956-ed704610fbc2",
+            "readyAt": 1796364686917,
+            "tokenUsage": 3237,
+            "promptTokens": 2247,
+            "completionTokens": 990,
+            "durationMs": 4335
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 18,
+      "input": {
+        "need": true,
+        "text": "请比较一次性发布与分阶段发布的取舍，只讨论一般概念，不编造用户数、成功率或实施成果。"
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "release-strategy-tradeoff",
+          "reason": "现场请求比较两种发布策略的一般取舍，适合用对比图呈现。",
+          "relevance": 0.9,
+          "utility": 0.8,
+          "grounding": 0.3,
+          "evidenceIds": [
+            "live-35040a93-2042-4d5b-bbad-5f53ef4c894a"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "b3f1c2a4-7d6e-4f1a-9c2b-5e8d0a1f6c37",
+          "title": "一次性发布 vs 分阶段发布：一般取舍",
+          "supportingText": "一般概念对比，未包含任何具体数据或项目事实。",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "一次性发布",
+                "items": [
+                  "变更集中，协调成本相对集中",
+                  "上线节奏简单，版本状态单一",
+                  "问题暴露可能集中，回滚范围较大"
+                ]
+              },
+              {
+                "label": "分阶段发布",
+                "items": [
+                  "逐步放量，问题影响面可控",
+                  "需要更多监控与发布协调",
+                  "反馈更早，但周期更长"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "现场请求比较一次性发布与分阶段发布的取舍，并限定只讨论一般概念。",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-35040a93-2042-4d5b-bbad-5f53ef4c894a"
+              ]
+            },
+            {
+              "text": "一次性发布把变更集中上线，协调与版本状态较简单，但问题暴露和回滚范围可能更大（一般概念）。",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "分阶段发布逐步放量，可限制问题影响面并更早获得反馈，但需要更多监控与协调、周期更长（一般概念）。",
+              "kind": "general_concept",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-35040a93-2042-4d5b-bbad-5f53ef4c894a",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "请比较一次性发布与分阶段发布的取舍，只讨论一般概念，不编造用户数、成功"
+            }
+          ],
+          "intentKey": "release-strategy-tradeoff",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364689756,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364690158,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364690159,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "requestId": "ed316f20-9fa7-4b40-bce4-f302b60044ce",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364690159,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "requestId": "ed316f20-9fa7-4b40-bce4-f302b60044ce",
+            "startAt": 1796364690158,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364692758,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364692758,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "utteranceEndAt": 1796364692758
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364692833,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "requestId": "ed316f20-9fa7-4b40-bce4-f302b60044ce",
+            "attempt": 1,
+            "tokenUsage": 1263,
+            "promptTokens": 789,
+            "completionTokens": 474
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364692833,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "requestId": "ed316f20-9fa7-4b40-bce4-f302b60044ce",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1263,
+            "promptTokens": 789,
+            "completionTokens": 474,
+            "durationMs": 2675
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364692833,
+          "segmentId": "35040a93-2042-4d5b-bbad-5f53ef4c894a",
+          "detail": {
+            "requestId": "ed316f20-9fa7-4b40-bce4-f302b60044ce",
+            "readyAt": 1796364692833,
+            "tokenUsage": 1263,
+            "promptTokens": 789,
+            "completionTokens": 474,
+            "durationMs": 2675
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 19,
+      "input": {
+        "need": true,
+        "text": "Describe a hypothetical museum audio guide system linking exhibits, local content storage, playback and sync. Use an architecture diagram without invented measurements."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "museum-audio-guide-architecture",
+          "reason": "Presenter asks for a hypothetical system architecture; a diagram clarifies the exhibit-to-playback-to-sync flow.",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.2,
+          "evidenceIds": [
+            "live-a418b1c9-0fb2-4ee1-8f34-1102bb0d9039"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c2a7e-9b4d-4c8a-8e21-6d5f0a2b7c13",
+          "title": "Hypothetical Museum Audio Guide Architecture",
+          "supportingText": "Hypothetical design only — no real system or vendor details asserted.",
+          "layout": {
+            "type": "diagram",
+            "nodes": [
+              {
+                "id": "exhibit",
+                "label": "Exhibit / Beacon"
+              },
+              {
+                "id": "app",
+                "label": "Guide App"
+              },
+              {
+                "id": "local",
+                "label": "Local Content Store"
+              },
+              {
+                "id": "playback",
+                "label": "Playback Engine"
+              },
+              {
+                "id": "sync",
+                "label": "Sync Service"
+              }
+            ],
+            "edges": [
+              {
+                "from": "exhibit",
+                "to": "app"
+              },
+              {
+                "from": "app",
+                "to": "local"
+              },
+              {
+                "from": "local",
+                "to": "playback"
+              },
+              {
+                "from": "app",
+                "to": "sync"
+              },
+              {
+                "from": "sync",
+                "to": "local"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "Presenter requested a hypothetical museum audio guide system linking exhibits, local content storage, playback, and sync.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-a418b1c9-0fb2-4ee1-8f34-1102bb0d9039"
+              ]
+            },
+            {
+              "text": "Proposed flow: exhibit/beacon identifies location to the app, which reads from a local content store and drives playback, while a sync service updates local content.",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Describe a hypothetical museum audio guide system linking exhibits, local content storage, playback and sync."
+            }
+          ],
+          "intentKey": "museum-audio-guide-architecture",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364697333,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364697734,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364697734,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "requestId": "fbff459d-e100-4f94-85fb-de7ec29f0fa3",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364697734,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "requestId": "fbff459d-e100-4f94-85fb-de7ec29f0fa3",
+            "startAt": 1796364697734,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364700172,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "requestId": "fbff459d-e100-4f94-85fb-de7ec29f0fa3",
+            "attempt": 1,
+            "tokenUsage": 1270,
+            "promptTokens": 789,
+            "completionTokens": 481
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364700172,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "requestId": "fbff459d-e100-4f94-85fb-de7ec29f0fa3",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1270,
+            "promptTokens": 789,
+            "completionTokens": 481,
+            "durationMs": 2438
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364700172,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "requestId": "fbff459d-e100-4f94-85fb-de7ec29f0fa3",
+            "readyAt": 1796364700172,
+            "tokenUsage": 1270,
+            "promptTokens": 789,
+            "completionTokens": 481,
+            "durationMs": 2438
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364700334,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364700334,
+          "segmentId": "a418b1c9-0fb2-4ee1-8f34-1102bb0d9039",
+          "detail": {
+            "utteranceEndAt": 1796364700334
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 20,
+      "input": {
+        "need": false,
+        "text": "Thank you. Let's pause for a moment, and then continue when everyone is ready."
+      },
+      "decisions": [
+        {
+          "action": "NOOP",
+          "intentKey": "pause-transition",
+          "reason": "Presenter is pausing; no visual aid needed.",
+          "relevance": 0,
+          "utility": 0,
+          "grounding": 0,
+          "evidenceIds": []
+        }
+      ],
+      "slides": [],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364704925,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364705326,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364705326,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "requestId": "f86f1f0f-e287-4fc5-bf74-3adafdd9db72",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364705326,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "requestId": "f86f1f0f-e287-4fc5-bf74-3adafdd9db72",
+            "startAt": 1796364705326,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364706214,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "requestId": "f86f1f0f-e287-4fc5-bf74-3adafdd9db72",
+            "attempt": 1,
+            "tokenUsage": 822,
+            "promptTokens": 768,
+            "completionTokens": 54
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364706214,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "requestId": "f86f1f0f-e287-4fc5-bf74-3adafdd9db72",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 822,
+            "promptTokens": 768,
+            "completionTokens": 54,
+            "durationMs": 888
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364707927,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364707927,
+          "segmentId": "fcf397db-c805-4d4b-a355-14056019dc75",
+          "detail": {
+            "utteranceEndAt": 1796364707927
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 21,
+      "input": {
+        "need": false,
+        "text": "好的，谢谢大家。我们稍微等一下，等现场安静以后再继续。"
+      },
+      "decisions": [
+        {
+          "action": "NOOP",
+          "intentKey": "audience_settle_wait",
+          "reason": "Presenter is only waiting for the room to quiet down; no visual aid needed.",
+          "relevance": 0,
+          "utility": 0,
+          "grounding": 0,
+          "evidenceIds": []
+        }
+      ],
+      "slides": [],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364712509,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "revision": 1,
+            "final": false
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364712909,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "final": false
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364712911,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "requestId": "9238a9c6-0c0a-4928-a01d-4828d15beb67",
+            "revisionAtStart": 1
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364712911,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "requestId": "9238a9c6-0c0a-4928-a01d-4828d15beb67",
+            "startAt": 1796364712910,
+            "transcriptFinalAt": null
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364713510,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "requestId": "9238a9c6-0c0a-4928-a01d-4828d15beb67",
+            "attempt": 1,
+            "tokenUsage": 836,
+            "promptTokens": 772,
+            "completionTokens": 64
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364713510,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "requestId": "9238a9c6-0c0a-4928-a01d-4828d15beb67",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 836,
+            "promptTokens": 772,
+            "completionTokens": 64,
+            "durationMs": 600
+          }
+        },
+        {
+          "type": "input.released",
+          "at": 1796364715509,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364715509,
+          "segmentId": "c260fd6b-aab5-40c9-b27b-234a941213cd",
+          "detail": {
+            "utteranceEndAt": 1796364715509
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "mode": "speculative"
+}

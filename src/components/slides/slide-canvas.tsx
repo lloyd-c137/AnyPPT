@@ -8,17 +8,27 @@ import type { OriginalSlide, Slide } from "@/lib/contracts";
 
 const pdfCache = new Map<string, Promise<import("pdfjs-dist").PDFDocumentProxy>>();
 
-export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVersion, onRendered }: { slide: Slide | OriginalSlide | null; sessionId?: string; token?: string; tone?: "light" | "dark"; renderVersion?: number; onRendered?: (version: number, renderMs: number) => void }) {
+export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVersion, onRendered, onRenderError }: { slide: Slide | OriginalSlide | null; sessionId?: string; token?: string; tone?: "light" | "dark"; renderVersion?: number; onRendered?: (version: number, renderMs: number) => void; onRenderError?: () => void }) {
   const [size, setSize] = useState({ width: 1280, height: 720 });
   const [pdfError, setPdfError] = useState("");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const holderRef = useRef<HTMLDivElement>(null);
   const renderStartRef = useRef(0);
   const onRenderedRef = useRef(onRendered);
+  const onRenderErrorRef = useRef(onRenderError);
+  onRenderErrorRef.current = onRenderError;
 
+  const validateRender = useCallback(() => {
+    const holder = holderRef.current;
+    if (!holder) return false;
+    const overflow = [...holder.querySelectorAll<HTMLElement>("h1,h2,p,li,.graph-label,.slide-supporting-text")].some((node) => node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 2);
+    if (overflow) onRenderErrorRef.current?.();
+    return !overflow;
+  }, []);
   const chartReady = useCallback(() => {
+    if (!validateRender()) return;
     if (renderVersion !== undefined) onRenderedRef.current?.(renderVersion, performance.now() - renderStartRef.current);
-  }, [renderVersion]);
+  }, [renderVersion, validateRender]);
   useEffect(() => { onRenderedRef.current = onRendered; }, [onRendered]);
 
   useEffect(() => {
@@ -75,7 +85,7 @@ export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVer
     renderStartRef.current = performance.now();
     if (!("kind" in slide) && slide.layout.type === "chart") return;
     const first = requestAnimationFrame(() => {
-      requestAnimationFrame(() => onRenderedRef.current?.(renderVersion, performance.now() - renderStartRef.current));
+      requestAnimationFrame(() => { if (validateRender()) onRenderedRef.current?.(renderVersion, performance.now() - renderStartRef.current); });
     });
     return () => cancelAnimationFrame(first);
   }, [slide, renderVersion]);
@@ -87,7 +97,7 @@ export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVer
   const scale = Math.min(size.width / 1280, size.height / 720);
   return (
     <div className={`slide-frame ${tone}`} ref={holderRef}>
-      <article className="slide-content" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+      <article className={`slide-content ${generated.supportingText ? "has-supporting-text" : ""}`} style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         <header className="slide-heading"><span className="slide-mark">A.</span><h1>{generated.title}</h1></header>
         {layout.type === "statement" && <section className="statement-layout"><h2>{layout.headline}</h2>{layout.subline && <p>{layout.subline}</p>}</section>}
         {layout.type === "comparison" && <section className="comparison-layout">{layout.columns.map((column) => <div className="compare-column" key={column.label}><h2>{column.label}</h2><ul>{column.items.map((item) => <li key={item}>{item}</li>)}</ul></div>)}</section>}
@@ -97,6 +107,7 @@ export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVer
         {layout.type === "chart" && <Chart layout={layout} dark={tone === "dark"} onReady={chartReady} />}
         {layout.type === "timeline" && <section className="timeline-layout">{layout.events.map((event, index) => <div className="timeline-event" key={`${event.date}-${index}`}><span>{event.date}</span><strong>{event.label}</strong>{event.detail && <p>{event.detail}</p>}</div>)}</section>}
         {layout.type === "evidence" && <section className="evidence-layout"><blockquote>“{layout.quote}”</blockquote><span>Source verified in session materials</span></section>}
+        {generated.supportingText && <aside className="slide-supporting-text">{generated.supportingText}</aside>}
         <footer className="slide-footer"><span>{generated.disclosure === "source_based" ? "SOURCE-BASED" : generated.disclosure === "live_analysis" ? "LIVE ANALYSIS" : generated.disclosure === "hypothesis" ? "HYPOTHESIS" : "GENERAL CONCEPT"}</span><span>{generated.evidence.length ? `${generated.evidence.length} SOURCE${generated.evidence.length === 1 ? "" : "S"}` : "NO PROJECT SOURCE"}</span></footer>
       </article>
     </div>

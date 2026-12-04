@@ -11,11 +11,13 @@
     "test": "tsx --test tests/*.test.ts",
     "smoke:model": "tsx scripts/smoke-deepseek.ts",
     "smoke:materials": "tsx scripts/smoke-materials.ts",
-    "replay:mockdata": "tsx scripts/replay-mockdata.ts"
+    "replay:mockdata": "tsx scripts/replay-mockdata.ts",
+    "replay:real": "tsx scripts/replay-real.ts"
   },
   "dependencies": {
     "@dagrejs/dagre": "^3.1.4",
     "echarts": "^6.1.0",
+    "minisearch": "^7.2.0",
     "next": "^16.4.6",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",

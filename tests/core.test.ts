@@ -93,3 +93,26 @@ test("shared transcript reducer deduplicates revisions, preserves relevant compl
   assert.equal(ingestTranscript(session, { ...segment, id: "paused" }), false);
   session.timers.forEach(clearTimeout); session.timers.clear();
 });
+
+test("retrieving an original page for Q&A preserves the mainline recovery anchor", () => {
+  const session = createSession();
+  session.mainline = ["A", "B", "C"].map((title, index) => ({ id: title, title, text: title, index, documentId: "doc", pageNumber: index + 1 }));
+  advanceSession(session); advanceSession(session);
+  session.candidates.push({ id: "reused-a", slide: { ...session.mainline[0], kind: "original" }, kind: "original", status: "ready", reason: "Q&A reference", createdAt: Date.now(), sourceSegmentId: "question" });
+  advanceSession(session, "reused-a");
+  assert.equal(session.visibleSlide?.id, "A");
+  assert.equal(session.mainCursor, 1);
+  returnToMainline(session);
+  assert.equal(session.visibleSlide?.id, "C");
+});
+
+test("correction markers invalidate locked candidates even when released incrementally", async () => {
+  const { ingestTranscript } = await import("../src/server/transcripts");
+  const session = createSession(); session.status = "listening";
+  session.candidates.push({ id: "locked", slide: slide("old"), status: "locked", kind: "generated", createdAt: Date.now(), reason: "old", sourceSegmentId: "old" });
+  const event = { id: "new", revision: 1, startMs: 0, endMs: 50, text: "更", final: false, speakerId: "presenter" };
+  ingestTranscript(session, event);
+  ingestTranscript(session, { ...event, revision: 2, text: "更正，我们换个话题" });
+  assert.equal(session.candidates.length, 0);
+  session.timers.forEach(clearTimeout); session.timers.clear();
+});

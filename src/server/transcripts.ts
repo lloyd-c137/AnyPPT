@@ -8,7 +8,8 @@ export function ingestTranscript(session: Session, input: unknown) {
   if (session.status !== "listening") return false;
   const prior = session.segments.get(segment.id);
   if (prior && (prior.final || prior.revision >= segment.revision)) return false;
-  const correction = prior ? !segment.text.startsWith(prior.text) : /\b(actually|correction|new topic|i mean)\b|更正|不对|换个话题|我是说/i.test(segment.text);
+  const correctionMarker = /\b(actually|correction|new topic|i mean)\b|更正|不对|换个话题|我是说/i;
+  const correction = (prior && !segment.text.startsWith(prior.text)) || (correctionMarker.test(segment.text) && !correctionMarker.test(prior?.text ?? ""));
   if (correction) {
     session.topicEpoch++;
     session.jobs.forEach((job) => job.abort());
@@ -46,6 +47,7 @@ function startPrediction(session: Session, segment: TranscriptSegment) {
   const last = session.lastInference.get(segment.id);
   if (last && (Date.now() - last.at < 800 || segment.text.length - last.text.length < 30)) return;
   session.lastInference.set(segment.id, { at: Date.now(), text: segment.text });
+  addMetric(session, "generation.lifecycle", segment.id, { state: "planned", snapshotRevision: session.revision, topicEpoch: session.topicEpoch, evidenceVersion: session.evidenceVersion });
   const controller = new AbortController();
   session.jobs.set(segment.id, controller);
   addMetric(session, "transcript.usable", segment.id, { final: segment.final });

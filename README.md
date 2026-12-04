@@ -32,11 +32,7 @@ AnyPPT 是面向现场表达的预测式演示引擎，而非另一个演讲前�
 - [Implementation & evaluation](docs/04-roadmap.md)
 - [Research & reuse decisions](docs/05-research.md)
 
-Status: **MVP implementation in progress — v0.2 simulator-first plan approved for implementation**. The active implementation contract is [MVP v0.2](docs/MVP-v0.2.md); follow [Codex execution contract](docs/CODEX-v0.2.md). Simulator-first work must not wait for Soniox credentials; the microphone acceptance remains deferred. The following describes the existing v0.1 implementation, not completed v0.2 work.
-
- The local application shell, session server, structured slide renderer, PDF/notes ingestion path, dual-window sync, and live speech/model adapters are implemented. Real Soniox microphone-to-slide verification remains blocked until a Soniox API key is entered and a live microphone run is completed. See [implementation log](docs/IMPLEMENTATION.md).
-
-Default target: a single presenter with a laptop, one audience display and an authorized room microphone. Classroom and defense use must comply with the relevant AI and recording rules.
+Status: **v0.2 SIMULATED INPUT / REAL INTELLIGENCE · performance acceptance PARTIAL**. Simulator is integrated into the formal application, with actual DeepSeek decisions and slides. Real Zero Deck, Q&A, partial-triggered generation, PDF retrieval and mainline recovery have been exercised. Provider availability recovered after an initial HTTP 402. Physical Soniox acceptance is deferred. See [active specification](docs/MVP-v0.2.md), [implementation evidence](docs/IMPLEMENTATION.md) and [measured results](docs/PERFORMANCE-v0.2.md).
 
 ## Run locally
 
@@ -44,14 +40,17 @@ Requirements: Node.js 22.13+ and pnpm 12+.
 
 ```sh
 pnpm install
-fnox set SONIOX_API_KEY
 fnox set DEEPSEEK_API_KEY
 fnox exec -- pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). API keys stay on the Node server. If you use another local secret manager, provide `SONIOX_API_KEY`, `DEEPSEEK_API_KEY`, and optionally `DEEPSEEK_MODEL` as server environment variables. `.env.example` lists those names; never commit the values.
 
-Setup supports PDF decks plus Markdown/TXT project material. A session can also start without a deck. Check and select the microphone, confirm that participants know transcription is live, then start. The presenter opens the audience window; Space/Right/PageDown advances a ready candidate or the original deck, and Left/PageUp reviews history. Up returns to the original mainline. Pause and Stop release microphone tracks and cancel pending model work.
+Setup supports optional PDF decks plus Markdown/TXT material, Simulator (default) or Microphone, and a slide theme. Start without a deck for Zero Deck. Open the private Conversation simulator in Presenter, click **Start simulator**, type arbitrary natural speech, choose a role/speaker/speed, then **Speak incrementally**. Timed scenarios contain only human speech; custom JSON supports overlapping speakers and revisions. No future scenario text is sent to the model.
+
+A real model prepares candidates automatically. Wait for a rendered private preview, then Space/Right/PageDown publishes it. Left/PageUp reviews history; Up returns to mainline, L locks and S skips. Pause freezes simulator time and cancels pending requests; resume continues input. Stop clears input and jobs. A model failure keeps existing slides navigable. A configured key is not proof of provider availability.
+
+Microphone mode additionally needs server-side `SONIOX_API_KEY` and participant consent. It uses getUserMedia/AudioWorklet through the same transcript reducer; physical microphone acceptance is deferred.
 
 AnyPPT keeps session text and imported material in process memory only and discards them when the session ends. Audio is not persisted by AnyPPT. Soniox processes audio under the selected account's terms and retention settings; review those settings before use.
 
@@ -65,7 +64,7 @@ AnyPPT keeps session text and imported material in process memory only and disca
 
 Soniox's WebSocket adapter sends mono signed 16-bit PCM at 16 kHz, enables endpoint detection and speaker labels, and hints English and Chinese. The browser captures through `getUserMedia` and an `AudioWorklet`; pausing/stopping closes its tracks. A missing speech key disables live listening while keeping imported slides navigable.
 
-For a repeatable local demo: import a text-based PDF and a short project note, open the presenter and audience windows, begin speaking about an explanation or question that benefits from a visual, wait for the private candidate, then press Space to publish it. Use “Return to mainline” to resume the PDF. Without a deck, the same flow is Zero Deck mode. Do not use live attendee audio without permission.
+For a repeatable live-microphone demo (deferred): import a text-based PDF and a short project note, open the presenter and audience windows, begin speaking about an explanation or question that benefits from a visual, wait for the private candidate, then press Space to publish it. Use “Return to mainline” to resume the PDF. Without a deck, the same flow is Zero Deck mode. Do not use live attendee audio without permission.
 
 ## Development checks
 
@@ -82,3 +81,7 @@ With a configured `DEEPSEEK_API_KEY`, `fnox exec -- pnpm smoke:model` sends one 
 `pnpm replay:mockdata` runs a deterministic, provider-free session replay with a fixed slide fixture. It checks schema/evidence validation, Next publishing, audience privacy, mainline recovery, and stale-candidate invalidation. It does not simulate microphone capture, call an LLM, or measure predictive latency.
 
 Open [http://localhost:3101/demo](http://localhost:3101/demo) (or `/demo` on your dev server) to watch the mock walkthrough. Use **Play full replay** or step with **Next**. It shows the synthetic transcript, a corrected intent that invalidates the stale candidate, two presenter-approved Q&A pages, the audience projection, and recovery to mainline C. The UI is explicitly labelled as mockdata and does not call a speech or model provider.
+
+`pnpm replay:real` sends incremental synthetic speech through the formal session WebSocket on `http://localhost:3102` (override `ANYPPT_URL`, optional `REPLAY_TEXT`). Start the app with fnox first. It records actual request/utterance/candidate timestamps and exits nonzero on provider failure. It does not automatically publish or substitute fixtures. `/demo/visuals` contains explicitly labelled renderer regression fixtures, including signed line/bar and Dagre cycles.
+
+For the measured evaluation, run `pnpm exec tsx scripts/evaluate-real.ts` against the fnox-injected app. It sends 22 sequential synthetic inputs (20 visual-need annotations stay local to evaluation; two idle lines) and records real provider results. Use `EVALUATION_MODE=reactive EVALUATION_LIMIT=4` for the final-only comparison. These commands incur provider usage. `ANYPPT_URL=http://localhost:3104 pnpm exec tsx scripts/check-prepared.ts` generates a temporary PDF in memory and validates real Q&A, original-page retrieval, correction and mainline recovery at protocol level.

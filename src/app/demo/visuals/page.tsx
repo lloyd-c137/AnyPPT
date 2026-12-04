@@ -1,0 +1,15 @@
+"use client";
+import { useState } from "react";
+import type { Slide } from "@/lib/contracts";
+import evaluation from "../../../../docs/evaluation-v02-speculative.json";
+import { slideSchema } from "@/lib/contracts";
+import { SlideCanvas } from "@/components/slides/slide-canvas";
+const base = { id: "876dba27-16c7-4293-9855-104c1ef90777", title: "Signed values retain their meaning", intentKey: "visual-regression", claims: [{ text: "Synthetic values for renderer checks only.", kind: "unknown" as const, evidenceIds: [] }], evidence: [{ id: "test", label: "Synthetic test data", excerpt: "Q1 -20, Q2 0, Q3 35, Q4 -10 units" }], disclosure: "hypothesis" as const };
+const evaluatedSlides = evaluation.results.flatMap<unknown>((result) => result.slides).map((slide) => slideSchema.parse(slide));
+const slides: Slide[] = [
+ { ...base, layout: { type: "chart", chart: "line", labels: ["Q1","Q2","Q3","Q4"], values: [-20,0,35,-10], unit: "units", evidenceId: "test" }, supportingText: "The series crosses zero. Negative values must remain below the baseline." },
+ { ...base, layout: { type: "chart", chart: "bar", labels: ["Q1","Q2","Q3","Q4"], values: [-20,0,35,-10], unit: "units", evidenceId: "test" } },
+ { ...base, title: "离线同步架构 / Offline synchronization", layout: { type: "diagram", nodes: [{ id:"a",label:"本地编辑器" },{ id:"b",label:"同步队列" },{ id:"c",label:"服务器" },{ id:"d",label:"冲突副本" }], edges: [{from:"a",to:"b"},{from:"b",to:"c",label:"重试"},{from:"c",to:"d"},{from:"d",to:"a"}] }, supportingText: "Dagre determines topology and edge routing, including the return cycle." },
+ { ...base, title: "Comparison with supporting evidence", layout: { type: "comparison", columns: [{label:"Last write wins",items:["Simple ordering","May overwrite concurrent edits"]},{label:"Keep both copies",items:["Preserves conflict evidence","Requires resolution"]}] }, supportingText: "Illustrative analysis only. No project performance or implementation is asserted." },
+];
+export default function Visuals() { const [index,setIndex]=useState(0); const [batch,setBatch]=useState(-1); return <main style={{background:"#111811",color:"white",minHeight:"100vh",padding:24}}><p>Renderer regression fixtures · synthetic data · no model call</p><nav style={{display:"flex",gap:12,marginBottom:20}}>{slides.map((slide,i)=><button key={i} onClick={()=>{setIndex(i);setBatch(-1);}} style={{padding:12}}>{["Line + headline","Signed bar","Diagram + explanation","Comparison + evidence"][i]}</button>)}</nav><nav style={{display:"flex",gap:12,marginBottom:20}}>{[0,1,2,3,4].map((item)=><button key={item} onClick={()=>setBatch(item)}>Recorded real-model batch {item+1}</button>)}</nav>{batch >= 0 ? <><p>Actual DeepSeek outputs from sequential simulator evaluation, not live generation.</p><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>{evaluatedSlides.slice(batch*4,batch*4+4).map((slide,i)=><div key={i} style={{aspectRatio:"16/9"}}><SlideCanvas slide={slide}/></div>)}</div></> : <div style={{maxWidth:1280,aspectRatio:"16/9"}}><SlideCanvas slide={slides[index]} /></div>}</main>; }
