@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-v0.2 M0–M4 implemented; M5 functional checks run, performance and broader visual acceptance incomplete. Real DeepSeek became available after an initial HTTP 402. Status: SIMULATED INPUT / REAL INTELLIGENCE, performance acceptance PARTIAL. Soniox physical input DEFERRED.
+v0.2 M0–M5 functional acceptance is substantially exercised; broader visual and performance acceptance remain partial. Real DeepSeek became available after an initial HTTP 402. Status: SIMULATED INPUT / REAL INTELLIGENCE, performance acceptance PARTIAL. Soniox physical input DEFERRED.
 
 ## Key capabilities
 
@@ -26,11 +26,13 @@ v0.2 M0–M4 implemented; M5 functional checks run, performance and broader visu
 - Fresh provider failures (402), missing-environment invocation, one json-render API signature mismatch and one gallery TS inference error were observed and resolved/reported, not hidden as success. Provider now responds; 402 is historical evidence, not a current blocker.
 - Styled production browser navigation-to-paint acknowledgment: 30 cached PDF/history commands, P50 28 ms, P95 50 ms, max 128 ms; this is not physical keyboard timing. First run was invalidated for stale CSS after a rebuild; restarted service and repeated successfully.
 - Latest console follow-up: production browser verified real DeepSeek generation started before utterance final, candidate lock and Next publication, audience paint ACK (34 ms), audience disconnect/reconnect and frame re-ACK, plus pause, resume and stop. A real generated comparison was visually inspected in the isolated 16:9 Audience view. Fixed TTL-driven lock-button refresh; in the rebuilt browser an expired candidate showed a disabled `Expired` action, while a fresh locked candidate published and painted correctly. Rechecked correction event semantics in the browser: a completed candidate was invalidated and logged as `Speech corrected` / `Candidate invalidated`, without claiming an idle request was canceled. Core test confirms a genuinely active job is aborted and counted. `pnpm typecheck`, `pnpm test` (8/8), and `pnpm build` pass. Exact evidence and remaining unverified cases are in `docs/CONSOLE-STATUS.md`.
+- Latest production-browser acceptance after synchronization: imported a temporary, synthetic three-page PDF, rapidly paged A→B→C and back, with no browser console errors. From B, a real audience-role question caused an initial NOOP, then retrieval of existing page B for a matching question, and a separate real GENERATE produced a hypothesis-labeled triage flow. With a locked Q&A candidate prepared while B was current, Next first completed history to C as designed, then published Q; Return to mainline returned to C and the Audience acknowledged the restored page. This reproduced a recovery bug where history browsing left `mainCursor` stale. Candidates now retain the mainline anchor from request start and history restoration updates the cursor. A focused regression test covers the full sequence.
+- A second live run exercised expiry and recovery: an expired preview could not be locked; attempting Next showed the recovery message. After a subsequent real candidate arrived and was published, the stale expiry message cleared. The final production build and browser session also rendered an actual generated 16:9 Audience flow with a hypothetical disclosure and no transcript/private console. Presenter top viewport and Setup were captured and visually inspected. Final gate: `pnpm typecheck`, `pnpm test` (9/9), `git diff --check`, `pnpm build`; server was stopped before build, restarted via fnox, `/api/status` reported generation available and speech unavailable, and `/` returned HTTP 200. Session was stopped and the formal root reopened.
 - Full methods, commands, raw artifacts, actual outcomes and measurement limitations: docs/PERFORMANCE-v0.2.md.
 
 ## Remaining critical tasks / limits
 
-- Physical-keyboard-to-paint timing, independent usefulness/adoption scoring, browser correction during an active model request, a fresh provider failure, PDF rapid paging and a populated PDF Q&A branch return remain unverified. Historical provider HTTP 402 behavior is documented. No complete performance acceptance claim.
+- Physical-keyboard-to-paint timing, independent usefulness/adoption scoring, browser correction during an active model request and a fresh provider failure remain unverified. PDF rapid paging and a populated PDF Q&A branch return passed in the latest production-browser session. Historical provider HTTP 402 behavior is documented. No complete performance acceptance claim.
 - json-render actual-model comparative quality/cost/latency has not been established; one React contract retained. Limited composite layouts and lexical evidence validation have known ceilings.
 - Inspect all layout families on mobile/full audience size; current generated sample is mostly flow/comparison/diagram. Long graph labels and dense composite text may require compression. The user Chrome tab was not accessible through CUA in this chat; Playwright production browser acceptance passed.
 
@@ -40,4 +42,4 @@ No credential blocker after provider recovered. Remaining acceptance gaps are li
 
 ## Next action
 
-Finish broader interaction/visual acceptance and independent usefulness scoring, then reassess functional/performance status using actual evidence. Keep README and Draft PR #1 aligned.
+Finish remaining independent usefulness, active-request correction and failure-path checks where practical; keep README and Draft PR #1 aligned. Do not mark the long-horizon goal complete while any required external or acceptance evidence remains missing.

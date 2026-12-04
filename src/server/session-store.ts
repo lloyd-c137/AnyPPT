@@ -142,6 +142,10 @@ export function restoreHistory(session: Session, cursor: number) {
   if (!entry) return false;
   session.displayHistoryCursor = cursor;
   session.visibleSlide = entry.slide;
+  if (entry.kind === "original") {
+    session.mainCursor = (entry.slide as { index: number }).index;
+    if (session.branchAnchor !== null && session.mainCursor > session.branchAnchor) session.branchAnchor = null;
+  }
   session.displayVersion++;
   session.revision++;
   broadcast(session, "display.committed", { slide: entry.slide, kind: entry.kind, replay: true });
@@ -153,6 +157,7 @@ export function advanceSession(session: Session, candidateId?: string) {
   if (session.displayHistoryCursor < session.displayHistory.length - 1) return restoreHistory(session, session.displayHistoryCursor + 1);
   const candidate = session.candidates.find((item) => item.id === candidateId && ["ready", "locked"].includes(item.status));
   if (candidate) {
+    if (candidate.mainlineAnchor !== undefined) session.branchAnchor = candidate.mainlineAnchor;
     commitSlide(session, candidate.slide, candidate.kind === "original" ? "original" : "generated", true);
     session.candidates = session.candidates.filter((item) => item.id !== candidate.id);
     addMetric(session, "candidate.committed", candidate.sourceSegmentId, { candidateId: candidate.id });

@@ -95,6 +95,7 @@ export function Presenter({ id }: { id: string }) {
           const candidate = message.candidate as Candidate;
           setSnapshot((current) => current ? { ...current, candidates: [...current.candidates.filter((item) => item.id !== candidate.id), candidate].slice(-3) } : current);
           if (!candidateIdRef.current) setSelectedCandidate(candidate.id);
+          setError("");
         } else if (message.type === "candidate.skipped") {
           const candidateId = String(message.candidateId || "");
           setSnapshot((current) => current ? { ...current, candidates: current.candidates.filter((item) => item.id !== candidateId) } : current);
@@ -102,6 +103,7 @@ export function Presenter({ id }: { id: string }) {
         } else if (message.type === "display.committed") {
           const slide = message.slide as DisplaySlide;
           setSnapshot((current) => current ? { ...current, candidates: current.candidates.filter((candidate) => candidate.slide.id !== slide?.id), visibleSlide: slide, displayVersion: Number(message.displayVersion), mainCursor: typeof message.mainCursor === "number" ? message.mainCursor : current.mainCursor } : current);
+          setError("");
           if (message.kind === "generated") setSelectedCandidate("");
         } else if (message.type === "generation.status") {
           setGenerating(message.active === true);

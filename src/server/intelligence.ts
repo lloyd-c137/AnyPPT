@@ -85,6 +85,7 @@ function contentIssues(result: ReturnType<typeof modelResultSchema.parse>, permi
 export async function predictAndGenerate(session: Session, text: string, segmentId: string, revisionAtStart: number, controller: AbortController) {
   if (!process.env.DEEPSEEK_API_KEY) throw new Error("DeepSeek API key is not configured.");
   if (!allowed(session)) throw new Error("Generation is at its current session limit.");
+  const mainlineAnchorAtStart = session.branchAnchor ?? session.mainCursor;
   const evidenceVersionAtStart = session.evidenceVersion;
   const epochAtStart = session.topicEpoch;
   const usedTokens = session.metrics.filter((metric) => metric.type === "generation.call").reduce((sum, metric) => sum + Number(metric.detail?.tokenUsage || 0), 0);
@@ -197,7 +198,7 @@ export async function predictAndGenerate(session: Session, text: string, segment
         const generated = session.history.find((item) => item.id === result.decision.existingSlideId);
         if (original || generated) {
           if (session.candidates.some((item) => item.slide.id === result.decision.existingSlideId)) return { decision: result.decision, candidate: null };
-          const base = { id: randomUUID(), status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId, intentKey: result.decision.intentKey, relevance: result.decision.relevance, utility: result.decision.utility };
+          const base = { id: randomUUID(), status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId, intentKey: result.decision.intentKey, relevance: result.decision.relevance, utility: result.decision.utility, mainlineAnchor: mainlineAnchorAtStart };
           const candidate: Candidate = original
             ? { ...base, slide: { ...original, kind: "original" }, kind: "original" }
             : { ...base, slide: generated!, kind: "generated" };
@@ -215,7 +216,7 @@ export async function predictAndGenerate(session: Session, text: string, segment
     const finalIssues = contentIssues(result, permitted);
     if (finalIssues.length) throw new Error(`Generated slide did not pass evidence checks (${finalIssues.join("; ")}).`);
     if (session.candidates.some((candidate) => candidate.kind === "generated" && candidate.slide.intentKey === result.slide?.intentKey)) return null;
-    const candidate = { id: randomUUID(), slide: result.slide, kind: "generated" as const, status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId, intentKey: result.decision.intentKey, relevance: result.decision.relevance, utility: result.decision.utility };
+    const candidate = { id: randomUUID(), slide: result.slide, kind: "generated" as const, status: "ready" as const, reason: result.decision.reason, createdAt: Date.now(), sourceSegmentId: segmentId, intentKey: result.decision.intentKey, relevance: result.decision.relevance, utility: result.decision.utility, mainlineAnchor: mainlineAnchorAtStart };
     if (!offerCandidate(session, candidate)) {
       addMetric(session, "candidate.rejected", segmentId, { requestId, reason: "candidate_buffer_full_or_ranked_out", intentKey: result.decision.intentKey });
       return { decision: result.decision, candidate: null };

@@ -115,6 +115,22 @@ test("retrieving an original page for Q&A preserves the mainline recovery anchor
   assert.equal(session.visibleSlide?.id, "C");
 });
 
+test("returning from a generated Q&A page after reviewing an earlier slide resumes the next mainline page", () => {
+  const session = createSession();
+  session.mainline = ["A", "B", "C"].map((title, index) => ({ id: title, title, text: title, index, documentId: "doc", pageNumber: index + 1 }));
+  advanceSession(session); advanceSession(session); advanceSession(session);
+  assert.equal(restoreHistory(session, session.displayHistoryCursor - 1), true);
+  assert.equal(session.visibleSlide?.id, "B");
+  assert.equal(advanceSession(session), true);
+  assert.equal(session.visibleSlide?.id, "C");
+  const q1 = slide("Q1");
+  session.candidates.push({ id: "q1", slide: q1, kind: "generated", status: "locked", reason: "Audience question", createdAt: Date.now(), sourceSegmentId: "question", mainlineAnchor: 1 });
+  assert.equal(advanceSession(session, "q1"), true);
+  assert.equal(session.visibleSlide?.id, q1.id);
+  assert.equal(returnToMainline(session), true);
+  assert.equal(session.visibleSlide?.id, "C");
+});
+
 test("correction markers invalidate locked candidates even when released incrementally", async () => {
   const { ingestTranscript } = await import("../src/server/transcripts");
   const session = createSession(); session.status = "listening";

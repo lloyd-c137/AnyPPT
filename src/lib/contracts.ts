@@ -52,7 +52,7 @@ export const modelResultSchema = z.object({ decision: decisionSchema, slide: sli
 export type Slide = z.infer<typeof slideSchema>;
 export type Decision = z.infer<typeof decisionSchema>;
 export type OriginalSlide = { id: string; kind: "original"; title: string; text: string; index: number; pageNumber: number; documentId: string };
-type CandidateBase = { previewed?: boolean; id: string; status: "ready" | "locked"; reason: string; createdAt: number; sourceSegmentId: string; intentKey?: string; relevance?: number; utility?: number };
+type CandidateBase = { previewed?: boolean; id: string; status: "ready" | "locked"; reason: string; createdAt: number; sourceSegmentId: string; intentKey?: string; relevance?: number; utility?: number; mainlineAnchor?: number };
 export type Candidate = (CandidateBase & { slide: Slide; kind: "generated" }) | (CandidateBase & { slide: OriginalSlide; kind: "original" });
 export const transcriptSchema = z.object({
   id: text(160), revision: z.number().int().positive(), startMs: z.number().nonnegative(), endMs: z.number().nonnegative(), text: text(4000), final: z.boolean(), speakerId: z.string().max(80).nullable(), role: z.enum(["presenter", "audience", "unknown"]).optional(), source: z.enum(["simulator", "microphone"]).optional(),
