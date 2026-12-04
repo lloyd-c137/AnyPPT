@@ -21,7 +21,7 @@ export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVer
   const validateRender = useCallback(() => {
     const holder = holderRef.current;
     if (!holder) return false;
-    const overflow = [...holder.querySelectorAll<HTMLElement>("h1,h2,p,li,.graph-label,.slide-supporting-text")].some((node) => node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 2);
+    const overflow = [...holder.querySelectorAll<HTMLElement>("h1,h2,p,li,.graph-label,.slide-supporting-text")].some((node) => node.scrollHeight > node.clientHeight + 4 || node.scrollWidth > node.clientWidth + 2);
     if (overflow) onRenderErrorRef.current?.();
     return !overflow;
   }, []);
