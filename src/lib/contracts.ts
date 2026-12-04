@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const UNLOCKED_CANDIDATE_TTL_MS = 120_000;
+
 const text = (max = 180) => z.string().trim().min(1).max(max);
 const evidenceId = z.string().min(1).max(100);
 

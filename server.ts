@@ -3,7 +3,7 @@ import next from "next";
 import { WebSocket, WebSocketServer } from "ws";
 import { randomUUID } from "node:crypto";
 import { URL } from "node:url";
-import type { TranscriptSegment } from "./src/lib/contracts";
+import { UNLOCKED_CANDIDATE_TTL_MS, type TranscriptSegment } from "./src/lib/contracts";
 import { addMetric, advanceSession, broadcast, getSession, restoreHistory, returnToMainline, snapshot, teardown, queueConsoleUpdate, type Session } from "./src/server/session-store";
 import { ingestTranscript } from "./src/server/transcripts";
 import { createSession } from "./src/server/session-store";
@@ -244,8 +244,8 @@ function navigate(session: Session, message: Record<string, unknown>) {
     return;
   }
   const selected = session.candidates.find((candidate) => candidate.id === message.candidateId);
-  if (selected && (!selected.previewed || selected.status !== "locked" && Date.now() - selected.createdAt > 20000)) {
-    if (selected.status !== "locked" && Date.now() - selected.createdAt > 20000) { session.candidates = session.candidates.filter((candidate) => candidate.id !== selected.id); addMetric(session, "candidate.expired", undefined, { reason: "ttl", candidateId: selected.id }); broadcast(session, "error.recoverable", { message: "This preview expired before it was published. Review the current candidate before advancing." }, ["presenter"]); }
+  if (selected && (!selected.previewed || selected.status !== "locked" && Date.now() - selected.createdAt > UNLOCKED_CANDIDATE_TTL_MS)) {
+    if (selected.status !== "locked" && Date.now() - selected.createdAt > UNLOCKED_CANDIDATE_TTL_MS) { session.candidates = session.candidates.filter((candidate) => candidate.id !== selected.id); addMetric(session, "candidate.expired", undefined, { reason: "ttl", candidateId: selected.id }); broadcast(session, "error.recoverable", { message: "This preview expired before it was published. Review the current candidate before advancing." }, ["presenter"]); }
     else addMetric(session, "navigation.ignored", undefined, { reason: "preview_not_ready" });
     sendSnapshotToPresenters(session);
     return;
@@ -371,7 +371,7 @@ app.prepare().then(() => {
             broadcast(session, "error.recoverable", { message: "This preview is still rendering and cannot be locked yet." }, ["presenter"]);
             return;
           }
-          if (candidate.status !== "locked" && Date.now() - candidate.createdAt > 20000) {
+          if (candidate.status !== "locked" && Date.now() - candidate.createdAt > UNLOCKED_CANDIDATE_TTL_MS) {
             session.candidates = session.candidates.filter((item) => item.id !== candidate.id);
             addMetric(session, "candidate.expired", candidate.sourceSegmentId, { reason: "lock_after_ttl", candidateId: candidate.id });
             sendSnapshotToPresenters(session);

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { randomUUID } from "node:crypto";
 import { candidateExpired } from "../src/components/console-status";
-import { slideSchema, validateSlideFacts, type Slide } from "../src/lib/contracts";
+import { slideSchema, UNLOCKED_CANDIDATE_TTL_MS, validateSlideFacts, type Slide } from "../src/lib/contracts";
 import { advanceSession, createSession, returnToMainline, restoreHistory, snapshot } from "../src/server/session-store";
 import { generationSnapshotStillRelevant, offerCandidate, retainCurrentIntent } from "../src/server/intelligence";
 
@@ -78,12 +78,13 @@ test("candidate buffer ranks ready slides, caps at three, and preserves locked p
   assert.deepEqual(session.candidates.map((item) => item.id), ["low", "top"]);
 });
 
-test("candidate TTL expires unlocked previews while a previously locked candidate remains publishable", () => {
-  const createdAt = Date.now() - 21_000;
+test("shared candidate TTL expires unlocked previews while a locked candidate remains publishable", () => {
+  const now = Date.now();
+  const createdAt = now - UNLOCKED_CANDIDATE_TTL_MS - 1;
   const base = { id: "candidate", kind: "generated" as const, slide: slide("Candidate"), reason: "Relevant", createdAt, sourceSegmentId: "0:segment" };
-  assert.equal(candidateExpired({ ...base, status: "ready", previewed: true }, Date.now()), true);
-  assert.equal(candidateExpired({ ...base, status: "locked", previewed: true }, Date.now()), false);
-  assert.equal(candidateExpired({ ...base, status: "ready", previewed: true, createdAt: Date.now() - 19_000 }, Date.now()), false);
+  assert.equal(candidateExpired({ ...base, status: "ready", previewed: true }, now), true);
+  assert.equal(candidateExpired({ ...base, status: "locked", previewed: true }, now), false);
+  assert.equal(candidateExpired({ ...base, status: "ready", previewed: true, createdAt: now - UNLOCKED_CANDIDATE_TTL_MS + 1 }, now), false);
 });
 
 test("shared transcript reducer deduplicates revisions, preserves relevant completed segments, and revokes locked corrected candidates", async () => {

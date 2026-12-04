@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Candidate, TranscriptSegment } from "@/lib/contracts";
+import { UNLOCKED_CANDIDATE_TTL_MS, type Candidate, type TranscriptSegment } from "@/lib/contracts";
 
 export type ConsoleMetric = { type: string; at: number; segmentId?: string; detail?: Record<string, unknown> };
 export type ConsoleStatus = {
@@ -14,7 +14,7 @@ export type ConsoleStatus = {
   displayVersion: number; audienceCount: number; audienceAckAt: number | null;
   lastInputAt: number | null; recent: ConsoleMetric[];
 };
-export const candidateExpired = (candidate: Candidate, now = Date.now()) => candidate.status !== "locked" && now - candidate.createdAt > 20000;
+export const candidateExpired = (candidate: Candidate, now = Date.now()) => candidate.status !== "locked" && now - candidate.createdAt > UNLOCKED_CANDIDATE_TTL_MS;
 const phaseNames: Record<string, string> = { planned: "Preparing context", requesting: "Model processing", validating: "Validating output", repairing: "Repairing output" };
 const decisionNames: Record<string, string> = { NOOP: "No new slide needed", RETRIEVE: "Reuse existing slide", GENERATE: "Generate slide", PREFETCH: "Prepare ahead" };
 const eventNames: Record<string, string> = {
