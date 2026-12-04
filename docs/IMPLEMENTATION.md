@@ -21,6 +21,7 @@ M0 · real microphone-to-slide vertical slice — application and authenticated 
 - Eleven authenticated generation smoke samples with explicit layout objects — all `GENERATE`, one provider call each, 965–984 tokens, candidate ready in 1,511–2,019 ms (sample median 1,852 ms). Inputs were synthetic partial transcripts without project Q&A evidence; not an acceptance result for live speech.
 - Real model + synthetic materials Q&A smoke — generated a source-based flow with two sourced claims and three evidence refs. The five-run pre-prompt-tightening set was 1,647–3,506 ms (median 3,227 ms; 3/5 needed the bounded evidence repair). After adding explicit exact evidence-ID instructions, two candidates were ready in 1,676 and 1,983 ms; a third request hit the 12 s timeout. This small, changing-prompt sample does not validate the ≤2 s Q&A P50 target.
 - `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm test` (4/4), and `pnpm build` — passed.
+- `pnpm replay:mockdata` — passed with a fixed slide fixture: schema/evidence valid, Next published it, the audience snapshot contained no private transcript state, the Q&A branch returned to mainline C, and a stale candidate was removed after an intent change. This is deterministic state-flow evidence only; it makes no model call and provides no mic, speculative-timing, or generation-latency evidence.
 - Production server on port 3101 — homepage HTTP 200, session creation HTTP 201, browser rendered Setup view. Dev server on port 3100 — Setup to Presenter/Audience flow passed.
 - Temporary three-page PDF plus Markdown uploaded through the running server; PDF.js extracted all three pages. Presenter Next committed page 1, rendered PDF canvas at 1280×720 with 6,521 non-white pixels; the Audience window showed the same frame and no transcript/control UI.
 - WebSocket/API check — audience token cannot navigate; presenter Next is idempotent for duplicate command IDs; audience snapshot omits private session data; session teardown returns 404 afterward.
@@ -37,6 +38,7 @@ M0 · real microphone-to-slide vertical slice — application and authenticated 
 
 - The user will add `SONIOX_API_KEY` later using `fnox set SONIOX_API_KEY`; the fnox MCP cannot open its secure input page in this client.
 - After key entry, restart with `fnox exec -- pnpm dev`; verify actual mic partial/final transcription, DeepSeek-generated page, pre-end speculative timing, Next publish, audience sync, and stop cleanup.
+- The most recent live DeepSeek replay attempt returned HTTP 402; provider availability must be rechecked before the next real generation run. The deterministic mock replay does not replace that check.
 - Measure audience-render acknowledgment and actual live generation/cancellation metrics. No live audio timing has been measured.
 - Exercise live Q&A generation, correction cancellation, stale result rejection, and network/model failure recovery with real session events.
 

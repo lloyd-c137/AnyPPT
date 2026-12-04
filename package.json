@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "smoke:model": "tsx scripts/smoke-deepseek.ts",
-    "smoke:materials": "tsx scripts/smoke-materials.ts"
+    "smoke:materials": "tsx scripts/smoke-materials.ts",
+    "replay:mockdata": "tsx scripts/replay-mockdata.ts"
   },
   "dependencies": {
     "next": "^16.4.6",
