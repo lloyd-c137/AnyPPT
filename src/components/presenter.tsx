@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Simulator } from "@/components/simulator";
 import { SlideCanvas } from "@/components/slides/slide-canvas";
 import type { Candidate, Slide, TranscriptSegment } from "@/lib/contracts";
 
@@ -14,6 +15,8 @@ export function Presenter({ id }: { id: string }) {
   const [selectedCandidate, setSelectedCandidate] = useState("");
   const [connection, setConnection] = useState("connecting");
   const [error, setError] = useState("");
+  const [inputSource, setInputSource] = useState("simulator");
+  const [generating, setGenerating] = useState(false);
   const [speechReady, setSpeechReady] = useState(false);
   const [micReady, setMicReady] = useState(false);
   const [showTranscript, setShowTranscript] = useState(true);
@@ -31,6 +34,7 @@ export function Presenter({ id }: { id: string }) {
 
   useEffect(() => {
     const access = sessionStorage.getItem(`anyppt:${id}:presenter`) ?? "";
+    setInputSource(sessionStorage.getItem(`anyppt:${id}:input`) || "simulator");
     setToken(access);
     setAudienceToken(sessionStorage.getItem(`anyppt:${id}:audience`) ?? "");
     if (!access) { setError("This presenter link expired. Start a new session from setup."); setConnection("offline"); return; }
@@ -76,11 +80,13 @@ export function Presenter({ id }: { id: string }) {
           const slide = message.slide as DisplaySlide;
           setSnapshot((current) => current ? { ...current, visibleSlide: slide, displayVersion: Number(message.displayVersion), mainCursor: slide && "kind" in slide && slide.kind === "original" ? slide.index : current.mainCursor } : current);
           if (message.kind === "generated") setSelectedCandidate("");
+        } else if (message.type === "generation.status") {
+          setGenerating(message.active === true);
         } else if (message.type === "decision") {
           setError("");
         } else if (message.type === "candidate.invalidated") {
           setSelectedCandidate("");
-          setSnapshot((current) => current ? { ...current, candidates: current.candidates.filter((candidate) => candidate.status === "locked") } : current);
+          setSnapshot((current) => current ? { ...current, candidates: message.all ? [] : current.candidates.filter((candidate) => candidate.status === "locked") } : current);
         } else if (message.type === "error.recoverable") {
           setError(String(message.message || "Slide generation failed."));
         }
@@ -95,7 +101,9 @@ export function Presenter({ id }: { id: string }) {
     };
     connect();
     const onKey = (event: KeyboardEvent) => {
+      if (event.repeat) return;
       const target = event.target as HTMLElement | null;
+      if (target?.isContentEditable) return;
       if (target && /INPUT|TEXTAREA|SELECT|BUTTON/.test(target.tagName)) return;
       if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); advance(); }
       else if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); send({ type: "navigation.prev" }); }
@@ -128,6 +136,7 @@ export function Presenter({ id }: { id: string }) {
 
   async function startListening() {
     setError("");
+    if (inputSource === "simulator") { send({ type: snapshotRef.current?.status === "paused" ? "session.resume" : "session.start", source: "simulator" }); return; }
     try {
       const chosenDevice = localStorage.getItem(`anyppt:${id}:microphone`) || "";
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, ...(chosenDevice ? { deviceId: { exact: chosenDevice } } : {}) } });
@@ -161,22 +170,24 @@ export function Presenter({ id }: { id: string }) {
   const current = snapshot?.visibleSlide ?? null;
   const candidates = snapshot?.candidates ?? [];
   const selected = candidates.find((candidate) => candidate.id === selectedCandidate) ?? candidates[0];
+  useEffect(() => { candidateIdRef.current = selected?.id ?? ""; }, [selected?.id]);
   const latestTranscript = snapshot?.transcripts.slice(-1)[0];
 
   return <main className="presenter-shell">
-    <header className="presenter-topbar"><a className="wordmark light" href="/">anyppt<span>.</span></a><div className="topbar-center"><span className={`status-led ${snapshot?.status === "listening" ? "live" : ""}`} />{snapshot?.status === "listening" ? "LISTENING" : snapshot?.status === "paused" ? "PAUSED" : snapshot?.status === "degraded" ? "DEGRADED" : snapshot?.status === "ended" ? "STOPPED" : connection.toUpperCase()}</div><div className="topbar-actions"><a className="audience-link" href={`/audience/${id}?token=${encodeURIComponent(audienceToken)}`} target="anyppt-audience">Open audience ↗</a><span className="session-label">SESSION · LOCAL ONLY</span></div></header>
+    <header className="presenter-topbar"><a className="wordmark light" href="/">anyppt<span>.</span></a><div className="topbar-center"><span className={`status-led ${snapshot?.status === "listening" ? "live" : ""}`} />{snapshot?.status === "listening" ? inputSource === "simulator" ? "SIMULATOR" : "LISTENING" : snapshot?.status === "paused" ? "PAUSED" : snapshot?.status === "degraded" ? "DEGRADED" : snapshot?.status === "ended" ? "STOPPED" : connection.toUpperCase()}</div><div className="topbar-actions"><a className="audience-link" href={`/audience/${id}?token=${encodeURIComponent(audienceToken)}`} target="anyppt-audience">Open audience ↗</a><span className="session-label">SESSION · LOCAL ONLY</span></div></header>
     <section className="presenter-workspace">
       <div className="stage-column"><div className="stage-caption"><span>ON SCREEN</span><span>{current ? "kind" in current && current.kind === "original" ? `PAGE ${current.index + 1} / ${snapshot?.mainline.length ?? 0}` : "GENERATED PAGE" : "NO PAGE YET"}</span></div><div className="stage-current"><SlideCanvas slide={current} sessionId={id} token={token} /></div><div className="stage-controls"><button onClick={() => send({ type: "navigation.prev" })} aria-label="Previous slide">←</button><button className="next-control" onClick={advance}>Next <span>→</span></button><span className="key-hint">SPACE / →</span><button className="return-control" onClick={() => send({ type: "navigation.return" })}>Return to mainline <span>↑</span></button></div>
-        <div className="live-transcript"><div className="transcript-heading"><span><i className={`status-led ${snapshot?.status === "listening" ? "live" : ""}`} /> LIVE TRANSCRIPT</span><button onClick={() => setShowTranscript(!showTranscript)}>{showTranscript ? "Hide" : "Show"}</button></div>{showTranscript && <p>{latestTranscript?.text || "Your live speech will appear here. AnyPPT listens only after you start the microphone."}</p>}</div>
+        <div className="live-transcript"><div className="transcript-heading"><span><i className={`status-led ${snapshot?.status === "listening" ? "live" : ""}`} /> LIVE TRANSCRIPT</span><button onClick={() => setShowTranscript(!showTranscript)}>{showTranscript ? "Hide" : "Show"}</button></div>{showTranscript && <p>{latestTranscript?.text || "Conversation appears here after you start the selected input."}</p>}</div>
+        {inputSource === "simulator" && <Simulator active={snapshot?.status === "listening"} paused={snapshot?.status === "paused"} send={send} />}
       </div>
       <aside className="candidate-column"><div className="candidate-heading"><div><span className="eyebrow-small">PREPARED AHEAD</span><h2>Next up</h2></div><span className="candidate-count">{candidates.length}/3</span></div>
-        {selected ? <button className={`candidate-preview ${selectedCandidate === selected.id ? "selected" : ""}`} onClick={() => setSelectedCandidate(selected.id)} aria-label="Select next candidate"><div className="candidate-topline"><span>{selected.status === "locked" ? "LOCKED" : "READY"}</span><span>{selected.kind === "original" ? "REUSED PAGE" : "PRIVATE PREVIEW"}</span></div><div className="candidate-canvas"><SlideCanvas slide={selected.slide} sessionId={id} token={token} tone="dark" /></div><div className="candidate-info"><h3>{selected.slide.title}</h3><p>{selected.reason}</p><div className="candidate-meta"><span>{selected.kind === "original" ? "prepared presentation" : selected.slide.disclosure.replaceAll("_", " ")}</span><span>{selected.kind === "original" ? "original page" : `${selected.slide.evidence.length} source${selected.slide.evidence.length === 1 ? "" : "s"}`}</span></div></div></button> : <div className="candidate-empty"><div className="empty-orbit"><span>✳</span></div><strong>Reading the room</strong><p>Useful visual support will appear here. Nothing is published without your next key press.</p></div>}
+        {selected ? <button className={`candidate-preview ${selectedCandidate === selected.id ? "selected" : ""}`} onClick={() => setSelectedCandidate(selected.id)} aria-label="Select next candidate"><div className="candidate-topline"><span>{selected.status === "locked" ? "LOCKED" : "READY"}</span><span>{selected.kind === "original" ? "REUSED PAGE" : "PRIVATE PREVIEW"}</span></div><div className="candidate-canvas"><SlideCanvas slide={selected.slide} sessionId={id} token={token} tone="dark" renderVersion={0} onRendered={() => send({ type: "candidate.previewed", candidateId: selected.id, slideId: selected.slide.id })} /></div><div className="candidate-info"><h3>{selected.slide.title}</h3><p>{selected.reason}</p><div className="candidate-meta"><span>{selected.kind === "original" ? "prepared presentation" : selected.slide.disclosure.replaceAll("_", " ")}</span><span>{selected.kind === "original" ? "original page" : `${selected.slide.evidence.length} source${selected.slide.evidence.length === 1 ? "" : "s"}`}</span></div></div></button> : <div className="candidate-empty"><div className="empty-orbit"><span>✳</span></div><strong>{generating ? "Preparing a visual…" : "Reading the room"}</strong><p>Useful visual support will appear here. Nothing is published without your next key press.</p></div>}
         {candidates.filter((candidate) => candidate.id !== selected?.id).map((candidate) => <button key={candidate.id} className="alternative-row" onClick={() => setSelectedCandidate(candidate.id)}><span className="alternative-mark">↗</span><span><strong>{candidate.slide.title}</strong><small>{candidate.reason}</small></span><span className="alternative-status">{candidate.status}</span></button>)}
         {selected && <div className="candidate-actions"><button onClick={() => toggleLock(selected)}>{selected.status === "locked" ? "Unlock" : "Lock candidate"}</button><button onClick={() => skip(selected)}>Skip</button></div>}
         {selected && <div className="evidence-panel"><span className="eyebrow-small">WHY THIS PAGE</span><p>{selected.reason}</p>{selected.kind === "generated" && selected.slide.evidence.map((item) => <div className="evidence-item" key={item.id}><strong>{item.label}</strong><p>{item.excerpt}</p></div>)}{selected.kind === "original" && <div className="evidence-item"><strong>{selected.slide.title}</strong><p>Reused from the imported presentation, page {selected.slide.index + 1}.</p></div>}</div>}
-        <div className="operator-panel"><span className="eyebrow-small">SESSION CONTROL</span>{error && <p className="presenter-error" role="status">{error}</p>}{snapshot?.status === "listening" ? <div className="listener-actions"><span className="mic-indicator"><i /> Microphone active</span><button onClick={pause}>Pause listening</button><button className="stop-button" onClick={stop}>Stop session</button></div> : <div className="listener-actions"><button className="listen-button" disabled={connection !== "connected" || !speechReady} onClick={startListening}>{!speechReady ? "Speech setup required" : snapshot?.status === "paused" ? "Resume listening" : snapshot?.status === "degraded" ? "Retry microphone" : "Start live listening"}<span>↗</span></button><button className="stop-button" onClick={stop}>Stop session</button></div>}{!micReady && snapshot?.status !== "listening" && <small>{speechReady ? "Live speech is off. Mainline slides remain available." : "Configure SONIOX_API_KEY on the Node server to enable live speech."}</small>}</div>
+        <div className="operator-panel"><span className="eyebrow-small">SESSION CONTROL</span>{error && <p className="presenter-error" role="status">{error}</p>}{snapshot?.status === "listening" ? <div className="listener-actions"><span className="mic-indicator"><i /> {inputSource === "simulator" ? "Simulator active" : "Microphone active"}</span><button onClick={pause}>Pause listening</button><button className="stop-button" onClick={stop}>Stop session</button></div> : <div className="listener-actions"><button className="listen-button" disabled={connection !== "connected" || (inputSource === "microphone" && !speechReady)} onClick={startListening}>{inputSource === "simulator" ? snapshot?.status === "paused" ? "Resume simulator" : "Start simulator" : !speechReady ? "Speech setup required" : snapshot?.status === "paused" ? "Resume listening" : snapshot?.status === "degraded" ? "Retry microphone" : "Start live listening"}<span>↗</span></button><button className="stop-button" onClick={stop}>Stop session</button></div>}{inputSource === "microphone" && !micReady && snapshot?.status !== "listening" && <small>{speechReady ? "Live speech is off. Mainline slides remain available." : "Configure SONIOX_API_KEY on the Node server to enable live speech."}</small>}</div>
       </aside>
     </section>
-    <footer className="presenter-footer"><span>YOU CONTROL WHAT APPEARS ON SCREEN</span><span>{snapshot?.status === "listening" ? "Audio is processed by Soniox; no audio or full transcript is stored by AnyPPT." : "Presenter and audience views stay in sync over your local session."}</span></footer>
+    <footer className="presenter-footer"><span>YOU CONTROL WHAT APPEARS ON SCREEN</span><span>{snapshot?.status === "listening" && inputSource === "microphone" ? "Audio is processed by Soniox; no audio or full transcript is stored by AnyPPT." : "Presenter and audience views stay in sync over your local session."}</span></footer>
   </main>;
 }

@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-M0 · real microphone-to-slide vertical slice — application and authenticated model path work; live speech acceptance is blocked on Soniox credentials and microphone run.
+v0.2 M0–M1 in progress. Simulator now feeds the shared real inference pipeline in the formal application. Real model acceptance is BLOCKED: the fresh authenticated smoke returned HTTP 402. Soniox acceptance is DEFERRED.
 
 ## Key capabilities implemented
 
@@ -37,16 +37,14 @@ M0 · real microphone-to-slide vertical slice — application and authenticated 
 
 ## Remaining critical tasks
 
-- The user will add `SONIOX_API_KEY` later using `fnox set SONIOX_API_KEY`; the fnox MCP cannot open its secure input page in this client.
-- After key entry, restart with `fnox exec -- pnpm dev`; verify actual mic partial/final transcription, DeepSeek-generated page, pre-end speculative timing, Next publish, audience sync, and stop cleanup.
-- The most recent live DeepSeek replay attempt returned HTTP 402; provider availability must be rechecked before the next real generation run. The deterministic mock replay does not replace that check.
-- Measure audience-render acknowledgment and actual live generation/cancellation metrics. No live audio timing has been measured.
-- Exercise live Q&A generation, correction cancellation, stale result rejection, and network/model failure recovery with real session events.
+- Finish source-based reuse comparisons and composite renderer experiment.
+- Browser-check simulator pause/resume/correction/stop, graph topology, signed charts, preview readiness and publication.
+- Real DeepSeek end-to-end acceptance, pre-final timing and performance metrics remain unverified while HTTP 402 persists. No fixed-output walkthrough counts toward intelligence acceptance.
 
 ## Current blocker
 
-No Soniox key exists in fnox or the local configuration document, so live streaming speech cannot be authenticated. DeepSeek credentials are available and were individually tested. Browser and production-build verification have started; microphone acceptance remains untested.
+Authenticated `fnox` model smoke returned HTTP 402 on 2026-12-04. The key exists in macOS Keychain; the cause has not been independently determined. No repeated calls planned until availability changes. Soniox is deferred and does not block v0.2 implementation.
 
 ## Next action
 
-When the user adds the Soniox key, restart the service and run the authorized real microphone-to-slide acceptance without synthetic speech; then record live transcript, speculative timing, audience acknowledgment, and stop cleanup evidence.
+Complete independent runtime and visual work, run the simulator against the real failure path, and record the remaining acceptance gaps.

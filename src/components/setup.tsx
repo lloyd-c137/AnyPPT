@@ -17,6 +17,7 @@ export function Setup() {
   const [devices, setDevices] = useState<Device[]>([]);
   const [deviceId, setDeviceId] = useState("");
   const [micStatus, setMicStatus] = useState("Microphone not checked");
+  const [inputSource, setInputSource] = useState<"simulator" | "microphone">("simulator");
   const [consent, setConsent] = useState(false);
   const [providers, setProviders] = useState<{ speech: boolean; generation: boolean; model: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -40,7 +41,7 @@ export function Setup() {
   }
 
   async function start() {
-    if (!consent) return;
+    if (inputSource === "microphone" && !consent) return;
     setBusy(true);
     setError("");
     const audience = window.open("about:blank", "anyppt-audience");
@@ -57,6 +58,7 @@ export function Setup() {
       }
       const audienceUrl = `${location.origin}/audience/${session.id}?token=${encodeURIComponent(session.audienceToken)}`;
       if (audience) audience.location.replace(audienceUrl);
+      sessionStorage.setItem(`anyppt:${session.id}:input`, inputSource);
       sessionStorage.setItem(`anyppt:${session.id}:presenter`, session.presenterToken);
       sessionStorage.setItem(`anyppt:${session.id}:audience`, session.audienceToken);
       if (deviceId) localStorage.setItem(`anyppt:${session.id}:microphone`, deviceId);
@@ -83,13 +85,15 @@ export function Setup() {
         <div className="upload-symbol">↑</div><div><strong>{files.length ? `${files.length} file${files.length === 1 ? "" : "s"} selected` : "Drop a PDF or project notes here"}</strong><p>PDF · Markdown · TXT · up to 20 MB each</p></div><button type="button" className="text-button" onClick={(event) => { event.stopPropagation(); fileRef.current?.click(); }}>Browse files</button>
       </div>
       {files.length > 0 && <ul className="file-list">{files.map((file, index) => <li key={`${file.name}-${index}`}><span>{file.name}</span><span>{(file.size / 1024 / 1024).toFixed(1)} MB</span><button aria-label={`Remove ${file.name}`} onClick={() => setFiles((current) => current.filter((_, fileIndex) => fileIndex !== index))}>×</button></li>)}</ul>}
-      <div className="setup-section-heading mic-heading"><div><span className="section-number">02</span><h2>Check your microphone</h2></div></div>
+      <div className="input-choice" role="group" aria-label="Input source"><button aria-pressed={inputSource === "simulator"} onClick={() => setInputSource("simulator")}>Simulator</button><button aria-pressed={inputSource === "microphone"} onClick={() => setInputSource("microphone")}>Microphone</button></div>
+      {inputSource === "simulator" && <p className="input-description">Type natural conversation privately during your presentation. Incremental simulated speech drives real AI decisions and slides.</p>}
+      {inputSource === "microphone" && <><div className="setup-section-heading mic-heading"><div><span className="section-number">02</span><h2>Check your microphone</h2></div></div>
       <div className="mic-row"><div className="mic-state"><span className={`status-led ${micStatus.includes("available") || micStatus === "Permission granted" ? "ready" : ""}`} /><div><strong>{micStatus}</strong><p>Audio is not saved; transcript stays in session memory.</p></div></div>{devices.length > 0 ? <select value={deviceId} onChange={(event) => setDeviceId(event.target.value)} aria-label="Microphone">{devices.map((item) => <option value={item.deviceId} key={item.deviceId}>{item.label}</option>)}</select> : <button className="outline-button" onClick={checkMicrophone}>Check microphone</button>}</div>
-      <div className="provider-row"><span>LIVE SERVICES</span><div className={`provider-state ${providers?.speech ? "available" : "missing"}`}><i />Speech recognition {providers ? providers.speech ? "ready" : "needs setup" : "checking"}</div><div className={`provider-state ${providers?.generation ? "available" : "missing"}`}><i />Slide generation {providers ? providers.generation ? providers.model : "needs setup" : "checking"}</div></div>
-      <label className="consent-line"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>I have permission to use AI transcription in this room, and participants know the microphone is live.</span></label>
+      </>}<div className="provider-row"><span>LIVE SERVICES</span><div className={`provider-state ${providers?.speech ? "available" : "missing"}`}><i />Speech recognition {providers ? providers.speech ? "ready" : "needs setup" : "checking"}</div><div className={`provider-state ${providers?.generation ? "available" : "missing"}`}><i />Slide generation {providers ? providers.generation ? providers.model : "needs setup" : "checking"}</div></div>
+      {inputSource === "microphone" && <label className="consent-line"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>I have permission to use AI transcription in this room, and participants know the microphone is live.</span></label>}
       {error && <p className="inline-error" role="alert">{error}</p>}
-      <button className="start-button" disabled={!consent || busy} onClick={start}>{busy ? "Preparing your session…" : "Start presenting"}<span>↗</span></button>
-      {!providers?.speech && providers && <p className="configuration-note">Speech is unavailable until SONIOX_API_KEY is configured with fnox. You can still browse imported slides.</p>}
+      <button className="start-button" disabled={(inputSource === "microphone" && !consent) || busy} onClick={start}>{busy ? "Preparing your session…" : "Start presenting"}<span>↗</span></button>
+      {inputSource === "microphone" && !providers?.speech && providers && <p className="configuration-note">Speech is unavailable until SONIOX_API_KEY is configured with fnox. You can still browse imported slides.</p>}
     </section>
     <footer className="setup-footer"><span>PERCEIVE · UNDERSTAND · PREDICT · PREPARE · PRESENT</span><span>Audio processing follows your provider&apos;s terms and retention settings.</span></footer>
   </main>;

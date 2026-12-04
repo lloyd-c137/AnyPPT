@@ -1,0 +1,65 @@
+import { transcriptSchema, type TranscriptSegment } from "@/lib/contracts";
+import { addMetric, broadcast, type Session } from "@/server/session-store";
+import { predictAndGenerate } from "@/server/intelligence";
+
+// Both input adapters release only observed text through this reducer.
+export function ingestTranscript(session: Session, input: unknown) {
+  const segment = transcriptSchema.parse(input);
+  if (session.status !== "listening") return false;
+  const prior = session.segments.get(segment.id);
+  if (prior && (prior.final || prior.revision >= segment.revision)) return false;
+  const correction = prior ? !segment.text.startsWith(prior.text) : /\b(actually|correction|new topic|i mean)\b|更正|不对|换个话题|我是说/i.test(segment.text);
+  if (correction) {
+    session.topicEpoch++;
+    session.jobs.forEach((job) => job.abort());
+    addMetric(session, "generation.canceled", segment.id, { count: session.jobs.size, reason: "correction" });
+    session.jobs.clear();
+    session.candidates = [];
+    broadcast(session, "candidate.invalidated", { reason: "The speaker corrected the context.", all: true }, ["presenter"]);
+  }
+  session.segments.set(segment.id, segment);
+  if (session.segments.size > 100) session.segments.delete(session.segments.keys().next().value!);
+  session.currentPartial = segment;
+  session.revision++;
+  addMetric(session, "input.released", segment.id, { revision: segment.revision, final: segment.final });
+  if (segment.final) {
+    session.transcripts = session.transcripts.filter((item) => item.id !== segment.id).concat(segment).slice(-30);
+    addMetric(session, "utterance.ended", segment.id, { utteranceEndAt: Date.now() });
+  }
+  broadcast(session, segment.final ? "transcript.final" : "transcript.partial", { segment }, ["presenter"]);
+  // Coalesce without postponing indefinitely during continuous prefix updates.
+  if (!session.jobs.has(segment.id) && !session.lastInference.has(`timer:${segment.id}`)) {
+    session.lastInference.set(`timer:${segment.id}`, { at: Date.now(), text: "" });
+    const timer = setTimeout(() => {
+      session.timers.delete(timer);
+      session.lastInference.delete(`timer:${segment.id}`);
+      const latest = session.segments.get(segment.id);
+      if (latest) startPrediction(session, latest);
+    }, segment.final ? 0 : 400);
+    session.timers.add(timer);
+  }
+  return true;
+}
+
+function startPrediction(session: Session, segment: TranscriptSegment) {
+  if (session.modelUnavailable || session.status !== "listening" || segment.text.length < 16 || session.jobs.size >= 2 || session.candidates.some((c) => c.sourceSegmentId === segment.id)) return;
+  const last = session.lastInference.get(segment.id);
+  if (last && (Date.now() - last.at < 800 || segment.text.length - last.text.length < 30)) return;
+  session.lastInference.set(segment.id, { at: Date.now(), text: segment.text });
+  const controller = new AbortController();
+  session.jobs.set(segment.id, controller);
+  addMetric(session, "transcript.usable", segment.id, { final: segment.final });
+  broadcast(session, "generation.status", { active: true }, ["presenter"]);
+  void predictAndGenerate(session, segment.text, segment.id, segment.revision, controller).then((result) => {
+    if (!result || session.status !== "listening") return;
+    broadcast(session, result.candidate ? "candidate.updated" : "decision", result.candidate ? { candidate: result.candidate, decision: result.decision } : { decision: result.decision }, ["presenter"]);
+  }).catch((error) => {
+    if (controller.signal.aborted) return;
+    if (/HTTP (402|401|403)/.test(String(error))) session.modelUnavailable = true;
+    addMetric(session, "generation.failed", segment.id, { message: String(error) });
+    broadcast(session, "error.recoverable", { message: error instanceof Error ? error.message : "Generation unavailable." }, ["presenter"]);
+  }).finally(() => {
+    if (session.jobs.get(segment.id) === controller) session.jobs.delete(segment.id);
+    broadcast(session, "generation.status", { active: session.jobs.size > 0 }, ["presenter"]);
+  });
+}

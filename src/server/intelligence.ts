@@ -8,9 +8,10 @@ const clip = (value: string, max: number) => value.length > max ? `${value.slice
 
 export function generationSnapshotStillRelevant(session: Session, segmentId: string, sourceText: string) {
   const sourceEpoch = Number(segmentId.split(":")[0]);
-  const currentText = session.currentPartial?.text.replace(/\s+/g, " ").trim().toLowerCase() ?? "";
+  const observed = session.segments.get(segmentId) ?? (session.currentPartial?.id === segmentId ? session.currentPartial : null);
+  const currentText = observed?.text.replace(/\s+/g, " ").trim().toLowerCase() ?? "";
   const normalizedSource = sourceText.replace(/\s+/g, " ").trim().toLowerCase();
-  return session.status === "listening" && session.topicEpoch === sourceEpoch && session.currentPartial?.id === segmentId && currentText.startsWith(normalizedSource);
+  return session.status === "listening" && (Number.isNaN(sourceEpoch) || session.topicEpoch === sourceEpoch) && !!observed && currentText.startsWith(normalizedSource);
 }
 
 function topMaterials(materials: Material[], query: string) {
@@ -88,6 +89,7 @@ function contentIssues(result: ReturnType<typeof modelResultSchema.parse>, permi
 export async function predictAndGenerate(session: Session, text: string, segmentId: string, revisionAtStart: number, controller: AbortController) {
   if (!process.env.DEEPSEEK_API_KEY) throw new Error("DeepSeek API key is not configured.");
   if (!allowed(session)) throw new Error("Generation is at its current session limit.");
+  const epochAtStart = session.topicEpoch;
   const requestId = randomUUID();
   const startedAt = Date.now();
   const sourceId = `live-${segmentId}`;
@@ -96,10 +98,10 @@ export async function predictAndGenerate(session: Session, text: string, segment
   const permitted = new Map<string, { text: string; type: "live_statement" | "project_source" }>();
   evidence.forEach((item) => permitted.set(item.id, { text: item.excerpt, type: "live_statement" }));
   materials.forEach((item) => permitted.set(item.id, { text: item.excerpt, type: "project_source" }));
-  const pages = session.mainline.map((slide) => ({ id: slide.id, title: slide.title, text: clip(slide.text, 220) })).slice(-16);
+  const pages = [...session.mainline, ...session.history.map((slide) => ({ ...slide, text: slide.claims.map((c) => c.text).join(" ") }))].map((slide) => ({ id: slide.id, title: slide.title, text: clip(slide.text, 220) })).slice(-16);
   const prompt = {
     liveTranscript: clip(text, 1400),
-    recentTranscript: session.transcripts.slice(-8).map(({ text: line, speakerId }) => ({ text: clip(line, 220), speaker: speakerId ?? "unknown" })),
+    recentTranscript: session.transcripts.slice(-8).map(({ text: line, speakerId, role }) => ({ text: clip(line, 220), role: role ?? "unknown", speaker: speakerId ?? "unknown" })),
     projectEvidence: materials,
     existingSlides: pages,
     currentSlide: session.visibleSlide ? { title: session.visibleSlide.title, text: "text" in session.visibleSlide ? session.visibleSlide.text : "" } : null,
@@ -185,7 +187,7 @@ export async function predictAndGenerate(session: Session, text: string, segment
     if (!parsed.success) throw new Error("DeepSeek output did not pass the slide schema.");
     const result = parsed.data;
     addMetric(session, "generation.response", segmentId, { requestId, modelCallCount, repairIssuePaths: modelCallCount > 1 ? issues.map((issue) => issue.split(":")[0]) : [], tokenUsage: totalTokens, promptTokens, completionTokens, durationMs: Date.now() - startedAt });
-    if (!generationSnapshotStillRelevant(session, segmentId, text) || controller.signal.aborted) return null;
+    if (session.topicEpoch !== epochAtStart || !generationSnapshotStillRelevant(session, segmentId, text) || controller.signal.aborted) return null;
     retainCurrentIntent(session, result.decision.intentKey);
     if (result.decision.action === "NOOP" || result.decision.action === "RETRIEVE") {
       if (result.decision.action === "RETRIEVE" && result.decision.existingSlideId) {

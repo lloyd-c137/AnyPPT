@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { Diagram } from "./diagram";
+const Chart = dynamic(() => import("./chart").then((module) => module.Chart), { ssr: false });
 import type { OriginalSlide, Slide } from "@/lib/contracts";
 
 const pdfCache = new Map<string, Promise<import("pdfjs-dist").PDFDocumentProxy>>();
@@ -13,6 +16,9 @@ export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVer
   const renderStartRef = useRef(0);
   const onRenderedRef = useRef(onRendered);
 
+  const chartReady = useCallback(() => {
+    if (renderVersion !== undefined) onRenderedRef.current?.(renderVersion, performance.now() - renderStartRef.current);
+  }, [renderVersion]);
   useEffect(() => { onRenderedRef.current = onRendered; }, [onRendered]);
 
   useEffect(() => {
@@ -67,6 +73,7 @@ export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVer
   useEffect(() => {
     if (!slide || ("kind" in slide && slide.kind === "original") || renderVersion === undefined) return;
     renderStartRef.current = performance.now();
+    if (!("kind" in slide) && slide.layout.type === "chart") return;
     const first = requestAnimationFrame(() => {
       requestAnimationFrame(() => onRenderedRef.current?.(renderVersion, performance.now() - renderStartRef.current));
     });
@@ -85,17 +92,9 @@ export function SlideCanvas({ slide, sessionId, token, tone = "light", renderVer
         {layout.type === "statement" && <section className="statement-layout"><h2>{layout.headline}</h2>{layout.subline && <p>{layout.subline}</p>}</section>}
         {layout.type === "comparison" && <section className="comparison-layout">{layout.columns.map((column) => <div className="compare-column" key={column.label}><h2>{column.label}</h2><ul>{column.items.map((item) => <li key={item}>{item}</li>)}</ul></div>)}</section>}
         {layout.type === "flow" && <section className="flow-layout">{layout.steps.map((step, index) => <div className="flow-step" key={`${step.label}-${index}`}><span className="step-no">0{index + 1}</span><strong>{step.label}</strong>{step.detail && <p>{step.detail}</p>}{index < layout.steps.length - 1 && <span className="step-arrow">→</span>}</div>)}</section>}
-        {layout.type === "diagram" && (() => {
-          const columns = Math.min(4, Math.max(2, Math.ceil(Math.sqrt(layout.nodes.length))));
-          const rows = Math.ceil(layout.nodes.length / columns);
-          const positions = new Map(layout.nodes.map((node, index) => [node.id, { x: ((index % columns) + 0.5) * 1000 / columns, y: (Math.floor(index / columns) + 0.5) * 420 / rows }]));
-          return <section className="diagram-layout" style={{ "--diagram-columns": columns, "--diagram-rows": rows } as React.CSSProperties}>
-            <svg className="diagram-edges" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="diagram-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" /></marker></defs>{layout.edges.map((edge, index) => { const from = positions.get(edge.from); const to = positions.get(edge.to); if (!from || !to) return null; const dx = to.x - from.x; const dy = to.y - from.y; const halfWidth = (1000 - 20 * (columns - 1)) / columns / 2 - 8; const halfHeight = (420 - 20 * (rows - 1)) / rows / 2 - 8; const scale = Math.min(dx ? halfWidth / Math.abs(dx) : Infinity, dy ? halfHeight / Math.abs(dy) : Infinity); const start = { x: from.x + dx * scale, y: from.y + dy * scale }; const end = { x: to.x - dx * scale, y: to.y - dy * scale }; return <g key={`${edge.from}-${edge.to}-${index}`}><line x1={start.x} y1={start.y} x2={end.x} y2={end.y} markerEnd="url(#diagram-arrow)" />{edge.label && <text x={(start.x + end.x) / 2} y={(start.y + end.y) / 2 - 8}>{edge.label}</text>}</g>; })}</svg>
-            {layout.nodes.map((node, index) => <div className="diagram-node" key={node.id} style={{ gridColumn: index % columns + 1, gridRow: Math.floor(index / columns) + 1 }}><span>0{index + 1}</span><strong>{node.label}</strong></div>)}
-          </section>;
-        })()}
+        {layout.type === "diagram" && <Diagram layout={layout} />}
         {layout.type === "metric" && <section className="metric-layout"><strong>{layout.value.toLocaleString()}<small>{layout.unit}</small></strong><p>{layout.label}</p></section>}
-        {layout.type === "chart" && <section className="chart-layout">{layout.values.map((value, index) => { const max = Math.max(...layout.values.map(Math.abs), 1); return <div className="chart-bar" key={`${layout.labels[index]}-${index}`}><div className="chart-bar-value" style={{ height: `${Math.max(7, Math.abs(value) / max * 100)}%` }} /><span>{layout.labels[index]}</span><b>{value}{layout.unit}</b></div>; })}</section>}
+        {layout.type === "chart" && <Chart layout={layout} dark={tone === "dark"} onReady={chartReady} />}
         {layout.type === "timeline" && <section className="timeline-layout">{layout.events.map((event, index) => <div className="timeline-event" key={`${event.date}-${index}`}><span>{event.date}</span><strong>{event.label}</strong>{event.detail && <p>{event.detail}</p>}</div>)}</section>}
         {layout.type === "evidence" && <section className="evidence-layout"><blockquote>“{layout.quote}”</blockquote><span>Source verified in session materials</span></section>}
         <footer className="slide-footer"><span>{generated.disclosure === "source_based" ? "SOURCE-BASED" : generated.disclosure === "live_analysis" ? "LIVE ANALYSIS" : generated.disclosure === "hypothesis" ? "HYPOTHESIS" : "GENERAL CONCEPT"}</span><span>{generated.evidence.length ? `${generated.evidence.length} SOURCE${generated.evidence.length === 1 ? "" : "S"}` : "NO PROJECT SOURCE"}</span></footer>

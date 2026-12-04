@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { URL } from "node:url";
 import type { TranscriptSegment } from "./src/lib/contracts";
 import { addMetric, advanceSession, broadcast, getSession, restoreHistory, returnToMainline, snapshot, teardown, type Session } from "./src/server/session-store";
-import { predictAndGenerate } from "./src/server/intelligence";
+import { ingestTranscript } from "./src/server/transcripts";
 import { createSession } from "./src/server/session-store";
 
 const dev = process.env.NODE_ENV !== "production";
@@ -21,7 +21,7 @@ function send(socket: WebSocket, type: string, data: object = {}) {
 }
 
 function sessionBroadcast(session: Session, type: string, data: object = {}) {
-  broadcast(session, type, data);
+  broadcast(session, type, data, type.startsWith("display.") || type.startsWith("session.") ? ["presenter", "audience"] : ["presenter"]);
 }
 
 function sendSnapshot(socket: WebSocket, session: Session, role: "presenter" | "audience") {
@@ -40,34 +40,6 @@ function stopSpeech(socket: WebSocket, session: Session) {
   session.jobs.clear();
   session.timers.forEach(clearTimeout);
   session.timers.clear();
-}
-
-function intentWorthVisual(text: string) {
-  return text.length >= 88 || /\b(why|how|compare|difference|architecture|process|roadmap|question|because|therefore|for example|strategy|trade-?off)\b|为什么|怎么|如何|区别|对比|架构|流程|路线|问题|因为|因此|例如|方案|取舍|扩展/i.test(text) && text.length >= 24;
-}
-
-function startPrediction(session: Session, text: string, segment: TranscriptSegment) {
-  if (session.status !== "listening" || !intentWorthVisual(text) || session.candidates.some((candidate) => candidate.sourceSegmentId === segment.id)) return;
-  const previous = session.jobs.get(segment.id);
-  if (previous) return;
-  const last = session.lastInference.get(segment.id);
-  if (last && (Date.now() - last.at < 1500 || text.length - last.text.length < 40)) return;
-  session.lastInference.set(segment.id, { at: Date.now(), text });
-  const controller = new AbortController();
-  session.jobs.set(segment.id, controller);
-  const revisionAtStart = segment.revision;
-  addMetric(session, "transcript.usable", segment.id, { textLength: text.length, final: segment.final });
-  void predictAndGenerate(session, text, segment.id, revisionAtStart, controller).then((result) => {
-    if (!result || session.status !== "listening") return;
-    if (result.candidate) sessionBroadcast(session, "candidate.updated", { candidate: result.candidate, decision: result.decision });
-    else sessionBroadcast(session, "decision", { decision: result.decision });
-  }).catch((error) => {
-    if (controller.signal.aborted) return;
-    addMetric(session, "generation.failed", segment.id, { reason: error instanceof Error ? error.message : "request_failed" });
-    sessionBroadcast(session, "error.recoverable", { message: error instanceof Error ? error.message : "Slide generation failed. Existing slides remain available." });
-  }).finally(() => {
-    if (session.jobs.get(segment.id) === controller) session.jobs.delete(segment.id);
-  });
 }
 
 function attachSoniox(socket: WebSocket, session: Session) {
@@ -100,49 +72,13 @@ function attachSoniox(socket: WebSocket, session: Session) {
   const replaceTranscript = (final: boolean) => {
     const text = `${stableText}${partialText}`.replace(/\s+/g, " ").trim();
     if (!text) return;
-    if (/\b(actually|wait|sorry|i mean|correction)\b|其实|等一下|不对|我是说|更正/i.test(text) && session.priorStableText && !segmentId.includes("corrected")) {
-      session.topicEpoch++;
-      for (const job of session.jobs.values()) job.abort(new Error("The speaker corrected their direction."));
-      if (session.jobs.size) addMetric(session, "generation.canceled", segmentId, { count: session.jobs.size, reason: "correction" });
-      session.jobs.clear();
-      session.candidates = session.candidates.filter((candidate) => candidate.status === "locked");
-      segmentId = `${session.topicEpoch}:corrected-${randomUUID()}`;
-      revision = 0;
-      sessionBroadcast(session, "candidate.invalidated", { reason: "The live direction changed." });
-    }
     revision++;
-    const segment: TranscriptSegment = { id: segmentId, revision, startMs, endMs, text, final, speakerId: speakerIds.size === 1 ? `speaker-${[...speakerIds][0]}` : null };
-    const obsoleteJobs = [...session.jobs.entries()].filter(([jobSegmentId]) => jobSegmentId !== segment.id);
-    for (const [jobSegmentId, controller] of obsoleteJobs) {
-      controller.abort(new Error("A newer transcript segment superseded this prediction."));
-      session.jobs.delete(jobSegmentId);
-    }
-    if (obsoleteJobs.length) addMetric(session, "generation.canceled", segment.id, { count: obsoleteJobs.length, reason: "new_transcript_segment" });
-    session.currentPartial = segment;
+    const segment: TranscriptSegment = { id: segmentId, revision, startMs, endMs, text, final, speakerId: speakerIds.size === 1 ? `speaker-${[...speakerIds][0]}` : null, source: "microphone", role: "unknown" };
+    ingestTranscript(session, segment);
     if (final) {
-      session.transcripts.push(segment);
-      session.transcripts = session.transcripts.slice(-100);
-      addMetric(session, "utterance.ended", segmentId, { utteranceEndAt: Date.now(), segmentEndMs: endMs });
-      sessionBroadcast(session, "transcript.final", { segment });
-      clearDebounce();
-      if (!session.candidates.some(({ sourceSegmentId }) => sourceSegmentId === segmentId) && !session.jobs.has(segmentId)) startPrediction(session, text, segment);
       segmentId = `${session.topicEpoch}:${randomUUID()}`;
-      stableText = "";
-      partialText = "";
-      speakerIds = new Set();
-      seenTokens = new Set();
-      session.priorStableText = text;
-      return;
+      stableText = ""; partialText = ""; speakerIds = new Set(); seenTokens = new Set();
     }
-    sessionBroadcast(session, "transcript.partial", { segment });
-    clearDebounce();
-    const scheduled = setTimeout(() => {
-      session.timers.delete(scheduled);
-      if (session.currentPartial?.id !== segmentId || session.currentPartial.revision !== revision || session.currentPartial.final) return;
-      startPrediction(session, session.currentPartial.text, session.currentPartial);
-    }, 650);
-    debounce = scheduled;
-    session.timers.add(scheduled);
   };
 
   upstream.on("open", () => {
@@ -287,6 +223,9 @@ function apiRequest(request: import("node:http").IncomingMessage, response: impo
   return json(response, 404, { error: "Not found." });
 }
 
+function sendSnapshotToPresenters(session: Session) {
+  for (const peer of session.peers) if ((peer as WebSocket & { anypptRole?: string }).anypptRole === "presenter") sendSnapshot(peer, session, "presenter");
+}
 function navigate(session: Session, message: Record<string, unknown>) {
   const commandAt = Date.now();
   const commandId = typeof message.commandId === "string" ? message.commandId : "";
@@ -298,6 +237,11 @@ function navigate(session: Session, message: Record<string, unknown>) {
   if (session.commandIds.size > 500) session.commandIds.delete(session.commandIds.values().next().value!);
   if (message.expectedDisplayVersion !== undefined && message.expectedDisplayVersion !== session.displayVersion) {
     addMetric(session, "navigation.ignored", undefined, { reason: "stale_display_version", commandAt, displayVersion: session.displayVersion });
+    return;
+  }
+  const selected = session.candidates.find((candidate) => candidate.id === message.candidateId);
+  if (selected && (!selected.previewed || Date.now() - selected.createdAt > 20000)) {
+    sendSnapshotToPresenters(session);
     return;
   }
   const committed = advanceSession(session, typeof message.candidateId === "string" ? message.candidateId : undefined);
@@ -355,7 +299,21 @@ app.prepare().then(() => {
       }
       let message: Record<string, unknown>;
       try { message = JSON.parse(payload.toString()); } catch { return; }
-      if (message.type === "session.start" || message.type === "session.resume") {
+      if (message.type === "transcript.simulator") {
+        if (session.inputSource === "simulator") {
+          try { ingestTranscript(session, { ...(message.segment as object), source: "simulator" }); }
+          catch { send(socket, "error.recoverable", { message: "Invalid simulator event." }); }
+        }
+      } else if (message.type === "session.start" || message.type === "session.resume") {
+        if (session.status === "ended" || session.status === "listening") return;
+        if (message.source === "simulator" || session.inputSource === "simulator" && message.type === "session.resume") {
+          session.modelUnavailable = false;
+          session.inputSource = "simulator";
+          session.status = "listening";
+          sessionBroadcast(session, "session.status", { status: session.status });
+          return;
+        }
+        session.inputSource = "microphone";
         if (!process.env.SONIOX_API_KEY) {
           session.status = "degraded";
           send(socket, "session.status", { status: session.status, message: "SONIOX_API_KEY is not configured. Add it with fnox before starting live speech." });
@@ -374,6 +332,7 @@ app.prepare().then(() => {
         session.candidates = [];
         session.transcripts = [];
         session.currentPartial = null;
+        session.segments.clear();
         addMetric(session, "session.stopped");
         sessionBroadcast(session, "session.status", { status: session.status });
       } else if (message.type === "navigation.next") navigate(session, message);
@@ -381,6 +340,9 @@ app.prepare().then(() => {
         if (session.displayHistoryCursor > 0) restoreHistory(session, session.displayHistoryCursor - 1);
       } else if (message.type === "navigation.return") {
         returnToMainline(session);
+      } else if (message.type === "candidate.previewed") {
+        const candidate = session.candidates.find((item) => item.id === message.candidateId && item.slide.id === message.slideId);
+        if (candidate) { candidate.previewed = true; addMetric(session, "candidate.prerendered", candidate.sourceSegmentId, { candidateId: candidate.id }); }
       } else if (message.type === "candidate.lock") {
         const candidate = session.candidates.find((item) => item.id === message.candidateId);
         if (candidate) {

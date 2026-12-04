@@ -76,3 +76,20 @@ test("candidate buffer ranks ready slides, caps at three, and preserves locked p
   retainCurrentIntent(session, "top");
   assert.deepEqual(session.candidates.map((item) => item.id), ["low", "top"]);
 });
+
+test("shared transcript reducer deduplicates revisions, preserves relevant completed segments, and revokes locked corrected candidates", async () => {
+  const { ingestTranscript } = await import("../src/server/transcripts");
+  const session = createSession(); session.status = "listening";
+  const segment = { id: "utterance", revision: 1, startMs: 0, endMs: 1000, text: "Explain offline synchronization", final: false, speakerId: "a", role: "audience" as const, source: "simulator" as const };
+  assert.equal(ingestTranscript(session, segment), true);
+  assert.equal(ingestTranscript(session, segment), false);
+  ingestTranscript(session, { ...segment, revision: 2, final: true });
+  ingestTranscript(session, { ...segment, id: "following", text: "Continue", final: true });
+  assert.equal(generationSnapshotStillRelevant(session, segment.id, segment.text), true);
+  session.candidates.push({ id: "locked", slide: slide("old"), status: "locked", kind: "generated", createdAt: Date.now(), reason: "old", sourceSegmentId: "utterance" });
+  ingestTranscript(session, { ...segment, id: "correction", text: "Actually discuss conflict resolution", final: true });
+  assert.equal(session.candidates.length, 0);
+  session.status = "paused";
+  assert.equal(ingestTranscript(session, { ...segment, id: "paused" }), false);
+  session.timers.forEach(clearTimeout); session.timers.clear();
+});

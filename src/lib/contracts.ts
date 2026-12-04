@@ -51,9 +51,12 @@ export const modelResultSchema = z.object({ decision: decisionSchema, slide: sli
 export type Slide = z.infer<typeof slideSchema>;
 export type Decision = z.infer<typeof decisionSchema>;
 export type OriginalSlide = { id: string; kind: "original"; title: string; text: string; index: number; pageNumber: number; documentId: string };
-type CandidateBase = { id: string; status: "ready" | "locked"; reason: string; createdAt: number; sourceSegmentId: string; intentKey?: string; relevance?: number; utility?: number };
+type CandidateBase = { previewed?: boolean; id: string; status: "ready" | "locked"; reason: string; createdAt: number; sourceSegmentId: string; intentKey?: string; relevance?: number; utility?: number };
 export type Candidate = (CandidateBase & { slide: Slide; kind: "generated" }) | (CandidateBase & { slide: OriginalSlide; kind: "original" });
-export type TranscriptSegment = { id: string; revision: number; startMs: number; endMs: number; text: string; final: boolean; speakerId: string | null };
+export const transcriptSchema = z.object({
+  id: text(160), revision: z.number().int().positive(), startMs: z.number().nonnegative(), endMs: z.number().nonnegative(), text: text(4000), final: z.boolean(), speakerId: z.string().max(80).nullable(), role: z.enum(["presenter", "audience", "unknown"]).optional(), source: z.enum(["simulator", "microphone"]).optional(),
+}).strict().refine((segment) => segment.endMs >= segment.startMs, "Invalid transcript interval");
+export type TranscriptSegment = z.infer<typeof transcriptSchema>;
 
 export function validateSlideFacts(slide: Slide) {
   const evidence = new Map(slide.evidence.map((item) => [item.id, item.excerpt]));
