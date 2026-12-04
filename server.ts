@@ -323,6 +323,7 @@ app.prepare().then(() => {
           session.modelUnavailable = false;
           session.inputSource = "simulator";
           session.status = "listening";
+          addMetric(session, "session.listening", undefined, { source: "simulator" });
           sessionBroadcast(session, "session.status", { status: session.status });
           return;
         }
@@ -365,6 +366,7 @@ app.prepare().then(() => {
         const candidate = session.candidates.find((item) => item.id === message.candidateId);
         if (candidate) {
           candidate.status = "locked";
+          addMetric(session, "candidate.locked", candidate.sourceSegmentId, { candidateId: candidate.id });
           session.revision++;
           sessionBroadcast(session, "candidate.updated", { candidate });
         }
@@ -372,23 +374,30 @@ app.prepare().then(() => {
         const candidate = session.candidates.find((item) => item.id === message.candidateId);
         if (candidate?.status === "locked") {
           candidate.status = "ready";
+          addMetric(session, "candidate.unlocked", candidate.sourceSegmentId, { candidateId: candidate.id });
           session.revision++;
           sessionBroadcast(session, "candidate.updated", { candidate });
         }
       } else if (message.type === "candidate.skip") {
         const id = String(message.candidateId ?? "");
-        session.candidates = session.candidates.filter((item) => item.id !== id || item.status === "locked");
-        session.revision++;
-        sessionBroadcast(session, "candidate.skipped", { candidateId: id });
+        const candidate = session.candidates.find((item) => item.id === id);
+        if (candidate && candidate.status !== "locked") {
+          session.candidates = session.candidates.filter((item) => item.id !== id);
+          addMetric(session, "candidate.skipped", candidate.sourceSegmentId, { candidateId: id });
+          session.revision++;
+          sessionBroadcast(session, "candidate.skipped", { candidateId: id });
+        } else queueConsoleUpdate(session);
       } else if (message.type === "snapshot.get") sendSnapshot(socket, session, "presenter");
     });
     socket.on("close", () => {
       session.peers.delete(socket);
+      if (role === "audience" && ![...session.peers].some((peer) => (peer as WebSocket & { anypptRole?: string }).anypptRole === "audience" && peer.readyState === WebSocket.OPEN)) session.displayAck.delete(session.displayVersion);
       queueConsoleUpdate(session);
       if (role === "presenter") stopSpeech(socket, session);
     });
     socket.on("error", () => {
       session.peers.delete(socket);
+      if (role === "audience" && ![...session.peers].some((peer) => (peer as WebSocket & { anypptRole?: string }).anypptRole === "audience" && peer.readyState === WebSocket.OPEN)) session.displayAck.delete(session.displayVersion);
       queueConsoleUpdate(session);
       if (role === "presenter") stopSpeech(socket, session);
     });
