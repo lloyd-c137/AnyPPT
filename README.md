@@ -32,7 +32,7 @@ AnyPPT 是面向现场表达的预测式演示引擎，而非另一个演讲前�
 - [Implementation & evaluation](docs/04-roadmap.md)
 - [Research & reuse decisions](docs/05-research.md)
 
-Status: **v0.2 SIMULATED INPUT / REAL INTELLIGENCE · performance acceptance PARTIAL**. Simulator is integrated into the formal application, with actual DeepSeek decisions and slides. Real Zero Deck, Q&A, partial-triggered generation, PDF retrieval and mainline recovery have been exercised. Provider availability recovered after an initial HTTP 402. Physical Soniox acceptance is deferred. See [active specification](docs/MVP-v0.2.md), [implementation evidence](docs/IMPLEMENTATION.md) and [measured results](docs/PERFORMANCE-v0.2.md).
+Status: **v0.2 SIMULATED INPUT / REAL INTELLIGENCE · performance acceptance PARTIAL**. Simulator is integrated into the formal application, with actual DeepSeek decisions and slides. Real Zero Deck, Q&A, partial-triggered generation, PDF retrieval and mainline recovery have been exercised. Provider availability recovered after an initial HTTP 402. Physical Soniox acceptance is deferred. See [active specification](docs/MVP-v0.2.md), [Presenter console acceptance](docs/CONSOLE-STATUS.md), [implementation evidence](docs/IMPLEMENTATION.md) and [measured results](docs/PERFORMANCE-v0.2.md).
 
 ## Run locally
 
