@@ -1,0 +1,671 @@
+{
+  "mode": "reactive",
+  "inputMode": "simulator",
+  "provider": "real DeepSeek",
+  "results": [
+    {
+      "index": 0,
+      "input": {
+        "need": true,
+        "text": "Explain how a community seed library tracks loans, harvest returns, and inventory. Show the process as a concept, without claiming it is already implemented."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "seed-library-loan-return-inventory-concept",
+          "reason": "Presenter asks for a conceptual process view of loans, harvest returns, and inventory; a flow diagram clarifies the cycle without asserting implementation.",
+          "relevance": 0.92,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-5fbbfb3a-dd2d-4470-875e-11bbf8c54505"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "b3f1c2a4-7d6e-4f1a-9c2b-5e8d0a1f3c47",
+          "title": "Conceptual Seed Library Cycle: Loan, Harvest Return, Inventory",
+          "supportingText": "Conceptual model only — not a description of an existing implementation.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Member requests seeds"
+              },
+              {
+                "label": "Loan recorded against inventory"
+              },
+              {
+                "label": "Grower plants and harvests"
+              },
+              {
+                "label": "Harvest seed returned"
+              },
+              {
+                "label": "Inventory updated"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asks to explain how a community seed library tracks loans, harvest returns, and inventory as a concept.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-5fbbfb3a-dd2d-4470-875e-11bbf8c54505"
+              ]
+            },
+            {
+              "text": "This five-step cycle is a proposed conceptual model, not a claim that any system is implemented.",
+              "kind": "inference",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Explain how a community seed library tracks loans, harvest returns, and inventory."
+            }
+          ],
+          "intentKey": "seed-library-loan-return-inventory-concept",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364575272,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364575272,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "utteranceEndAt": 1796364575272
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364575273,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "final": true
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364575274,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "requestId": "8d8f0173-7640-4ca4-b28c-7045354fcb79",
+            "revisionAtStart": 2
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364575274,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "requestId": "8d8f0173-7640-4ca4-b28c-7045354fcb79",
+            "startAt": 1796364575273,
+            "transcriptFinalAt": 1796364575273
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364577280,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "requestId": "8d8f0173-7640-4ca4-b28c-7045354fcb79",
+            "attempt": 1,
+            "tokenUsage": 1253,
+            "promptTokens": 846,
+            "completionTokens": 407
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364577280,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "requestId": "8d8f0173-7640-4ca4-b28c-7045354fcb79",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1253,
+            "promptTokens": 846,
+            "completionTokens": 407,
+            "durationMs": 2007
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364577280,
+          "segmentId": "5fbbfb3a-dd2d-4470-875e-11bbf8c54505",
+          "detail": {
+            "requestId": "8d8f0173-7640-4ca4-b28c-7045354fcb79",
+            "readyAt": 1796364577280,
+            "tokenUsage": 1253,
+            "promptTokens": 846,
+            "completionTokens": 407,
+            "durationMs": 2007
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "input": {
+        "need": true,
+        "text": "Compare keeping both conflicting copies of an offline note with last-write-wins. Explain the trade-offs without inventing performance measurements."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "conflict-resolution-tradeoffs",
+          "reason": "Presenter asks for a trade-off comparison; a comparison slide clarifies the two conflict-resolution strategies.",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-edeeb561-596e-492f-92a5-2fe2a626d81b"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a2e-7b4d-4e8a-9c1f-2a6b5d8e0f13",
+          "title": "Conflict Resolution: Keep Both vs. Last-Write-Wins",
+          "supportingText": "Trade-offs are conceptual; no performance numbers are claimed.",
+          "layout": {
+            "type": "comparison",
+            "columns": [
+              {
+                "label": "Keep both copies",
+                "items": [
+                  "Preserves every conflicting version",
+                  "User reconciles later",
+                  "More storage and UI complexity",
+                  "No silent data loss"
+                ]
+              },
+              {
+                "label": "Last-write-wins",
+                "items": [
+                  "Single surviving version",
+                  "Simple, automatic resolution",
+                  "Earlier edit is discarded",
+                  "No user reconciliation step"
+                ]
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter asks to compare keeping both conflicting copies of an offline note with last-write-wins.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-edeeb561-596e-492f-92a5-2fe2a626d81b"
+              ]
+            },
+            {
+              "text": "Keeping both copies preserves conflicting versions for later reconciliation, at the cost of storage and UI complexity.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "Last-write-wins keeps a single version automatically but discards the earlier edit.",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "No performance measurements are asserted; the presenter explicitly asked to avoid inventing them.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-edeeb561-596e-492f-92a5-2fe2a626d81b"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-edeeb561-596e-492f-92a5-2fe2a626d81b",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "Compare keeping both conflicting copies of an offline note with last-write-wins. Explain the trade-offs without inventing performance measurements."
+            }
+          ],
+          "intentKey": "conflict-resolution-tradeoffs",
+          "disclosure": "live_analysis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364582845,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364582845,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "utteranceEndAt": 1796364582845
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364582847,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "final": true
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364582847,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "requestId": "a886ff76-b9e7-487e-b96c-50c14987e782",
+            "revisionAtStart": 2
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364582847,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "requestId": "a886ff76-b9e7-487e-b96c-50c14987e782",
+            "startAt": 1796364582847,
+            "transcriptFinalAt": 1796364582847
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364585037,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "requestId": "a886ff76-b9e7-487e-b96c-50c14987e782",
+            "attempt": 1,
+            "tokenUsage": 1345,
+            "promptTokens": 836,
+            "completionTokens": 509
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364585037,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "requestId": "a886ff76-b9e7-487e-b96c-50c14987e782",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1345,
+            "promptTokens": 836,
+            "completionTokens": 509,
+            "durationMs": 2190
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364585037,
+          "segmentId": "edeeb561-596e-492f-92a5-2fe2a626d81b",
+          "detail": {
+            "requestId": "a886ff76-b9e7-487e-b96c-50c14987e782",
+            "readyAt": 1796364585037,
+            "tokenUsage": 1345,
+            "promptTokens": 836,
+            "completionTokens": 509,
+            "durationMs": 2190
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "input": {
+        "need": true,
+        "text": "请用架构图解释离线笔记应用的编辑器、本地数据库、同步队列与服务器之间的关系，不要编造项目指标。"
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "offline-notes-architecture",
+          "reason": "现场请求用架构图说明四个组件的关系；无项目证据，因此按通用概念绘制并明确标注。",
+          "relevance": 0.95,
+          "utility": 0.9,
+          "grounding": 0.2,
+          "evidenceIds": [
+            "live-a3722056-00a8-4354-a79d-9530f0a2e5cd"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c9a52-7b4e-4d1a-9c2e-8a6b5d0f1e23",
+          "title": "离线笔记应用：组件关系架构（通用概念示意）",
+          "supportingText": "通用离线优先模式示意，非项目实测架构；箭头表示数据流向，不含任何指标数值。",
+          "layout": {
+            "type": "diagram",
+            "nodes": [
+              {
+                "id": "editor",
+                "label": "编辑器（本地写入）"
+              },
+              {
+                "id": "db",
+                "label": "本地数据库"
+              },
+              {
+                "id": "queue",
+                "label": "同步队列"
+              },
+              {
+                "id": "server",
+                "label": "服务器"
+              }
+            ],
+            "edges": [
+              {
+                "from": "editor",
+                "to": "db"
+              },
+              {
+                "from": "db",
+                "to": "queue"
+              },
+              {
+                "from": "queue",
+                "to": "server"
+              },
+              {
+                "from": "server",
+                "to": "db"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "请求是用架构图解释编辑器、本地数据库、同步队列与服务器之间的关系。",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-a3722056-00a8-4354-a79d-9530f0a2e5cd"
+              ]
+            },
+            {
+              "text": "通用模式：编辑器写入本地数据库，本地数据库向同步队列投递待同步变更，同步队列与服务器通信，服务器结果再回写本地数据库。",
+              "kind": "general_concept",
+              "evidenceIds": []
+            },
+            {
+              "text": "图中未包含任何项目指标、时延或吞吐数值；具体实现细节未知。",
+              "kind": "unknown",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-a3722056-00a8-4354-a79d-9530f0a2e5cd",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "请用架构图解释离线笔记应用的编辑器、本地数据库、同步队列与服务器之间的关系，不要编造项目指标。"
+            }
+          ],
+          "intentKey": "offline-notes-architecture",
+          "disclosure": "general"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364590437,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364590437,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "utteranceEndAt": 1796364590437
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364590437,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "final": true
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364590439,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "requestId": "c30b0bd2-5816-496b-a676-0f8677771967",
+            "revisionAtStart": 2
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364590439,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "requestId": "c30b0bd2-5816-496b-a676-0f8677771967",
+            "startAt": 1796364590437,
+            "transcriptFinalAt": 1796364590437
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364592936,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "requestId": "c30b0bd2-5816-496b-a676-0f8677771967",
+            "attempt": 1,
+            "tokenUsage": 1329,
+            "promptTokens": 834,
+            "completionTokens": 495
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364592936,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "requestId": "c30b0bd2-5816-496b-a676-0f8677771967",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1329,
+            "promptTokens": 834,
+            "completionTokens": 495,
+            "durationMs": 2499
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364592937,
+          "segmentId": "a3722056-00a8-4354-a79d-9530f0a2e5cd",
+          "detail": {
+            "requestId": "c30b0bd2-5816-496b-a676-0f8677771967",
+            "readyAt": 1796364592937,
+            "tokenUsage": 1329,
+            "promptTokens": 834,
+            "completionTokens": 495,
+            "durationMs": 2500
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "input": {
+        "need": true,
+        "text": "For a community garden, explain the water flow from roof collection through storage to drip irrigation. This is a hypothetical design, not a verified installation."
+      },
+      "decisions": [
+        {
+          "action": "GENERATE",
+          "intentKey": "garden-water-flow-hypothesis",
+          "reason": "Presenter asks to explain a hypothetical water flow sequence; a flow diagram clarifies the stages.",
+          "relevance": 0.9,
+          "utility": 0.85,
+          "grounding": 0.4,
+          "evidenceIds": [
+            "live-b2818830-a9b5-4e4a-8f50-203c24776e9b"
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "id": "3f1c2a7e-9b4d-4c8a-8e21-5d6f0a1b2c34",
+          "title": "Hypothetical Garden Water Flow",
+          "supportingText": "Hypothetical sequence only; component sizes and site specifics are not yet defined.",
+          "layout": {
+            "type": "flow",
+            "steps": [
+              {
+                "label": "Roof collection"
+              },
+              {
+                "label": "Storage tank"
+              },
+              {
+                "label": "Drip irrigation"
+              }
+            ]
+          },
+          "claims": [
+            {
+              "text": "The presenter requests an explanation of water flow from roof collection through storage to drip irrigation.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-b2818830-a9b5-4e4a-8f50-203c24776e9b"
+              ]
+            },
+            {
+              "text": "This is a hypothetical design, not a verified installation.",
+              "kind": "live_statement",
+              "evidenceIds": [
+                "live-b2818830-a9b5-4e4a-8f50-203c24776e9b"
+              ]
+            },
+            {
+              "text": "Specific components, capacities, and site details are not provided and would need to be determined.",
+              "kind": "unknown",
+              "evidenceIds": []
+            }
+          ],
+          "evidence": [
+            {
+              "id": "live-b2818830-a9b5-4e4a-8f50-203c24776e9b",
+              "label": "现场转录 · 未经外部核实",
+              "excerpt": "For a community garden, explain the water flow from roof collection through storage to drip irrigation. This is a hypothetical design, not a verified installation."
+            }
+          ],
+          "intentKey": "garden-water-flow-hypothesis",
+          "disclosure": "hypothesis"
+        }
+      ],
+      "metrics": [
+        {
+          "type": "input.released",
+          "at": 1796364598011,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "revision": 2,
+            "final": true
+          }
+        },
+        {
+          "type": "utterance.ended",
+          "at": 1796364598011,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "utteranceEndAt": 1796364598011
+          }
+        },
+        {
+          "type": "transcript.usable",
+          "at": 1796364598012,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "final": true
+          }
+        },
+        {
+          "type": "decision.started",
+          "at": 1796364598013,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "requestId": "e6853e80-c072-46d4-b26f-5c40094a4e5b",
+            "revisionAtStart": 2
+          }
+        },
+        {
+          "type": "generation.started",
+          "at": 1796364598013,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "requestId": "e6853e80-c072-46d4-b26f-5c40094a4e5b",
+            "startAt": 1796364598012,
+            "transcriptFinalAt": 1796364598012
+          }
+        },
+        {
+          "type": "generation.call",
+          "at": 1796364599711,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "requestId": "e6853e80-c072-46d4-b26f-5c40094a4e5b",
+            "attempt": 1,
+            "tokenUsage": 1279,
+            "promptTokens": 847,
+            "completionTokens": 432
+          }
+        },
+        {
+          "type": "generation.response",
+          "at": 1796364599711,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "requestId": "e6853e80-c072-46d4-b26f-5c40094a4e5b",
+            "modelCallCount": 1,
+            "repairIssuePaths": [],
+            "tokenUsage": 1279,
+            "promptTokens": 847,
+            "completionTokens": 432,
+            "durationMs": 1699
+          }
+        },
+        {
+          "type": "candidate.ready",
+          "at": 1796364599711,
+          "segmentId": "b2818830-a9b5-4e4a-8f50-203c24776e9b",
+          "detail": {
+            "requestId": "e6853e80-c072-46d4-b26f-5c40094a4e5b",
+            "readyAt": 1796364599711,
+            "tokenUsage": 1279,
+            "promptTokens": 847,
+            "completionTokens": 432,
+            "durationMs": 1699
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -19,20 +19,19 @@ tests/                  critical state and integration tests
 docs/
 ```
 
-## M0 · 基础演示（先完成）
-- 初始化 Next/React/TS，定义 schema，React 16:9 renderer、setup、presenter、audience。
-- PDF + TXT/MD 导入、原始页缓存；真实双窗口切换。
-- 单 session reducer、主线/历史/分支、手动注入候选仅作为显式 dev fixture。
-- 验收：原始页 10 次前后翻页正确，双窗口重连 snapshot；候选插页后主线恢复；低质量 spec 拒绝；麦克风尚未接入时 UI 不宣称监听。
+## M0 · 真实语音到页面纵向链路
+- 先完成真实麦克风 → 流式 STT → 结构化 DeepSeek 输出 → Zod/证据验证 → React 16:9 页面 → 用户 Next 发布。
+- 一个 Node 进程承载 Next.js 与同源 WebSocket；音频通过服务端代理，密钥不进入浏览器。
+- 验收：授权实体麦克风产生真实流式字幕与候选；真实模型输出通过 schema 和证据检查；按键发布；停止后音轨、连接和任务清理。测试夹具只验证逻辑，不替代此验收。
 
-## M1 · 真正的实时语音 → 页面
-- 使用同一段授权中英语音短录音对 STT 候选做最小 spike，选一个 provider。
-- 真实麦克风、partial/final reducer、稳定前缀事件、单一结构化 LLM 调用、6–8 个布局。
-- 验收：自然讲话产生真实候选，按 Next 显示；无需输入 prompt；停止后无音频与推理；密钥不进入客户端。
+## M1 · 预测智能与候选一致性
+- rolling context、partial 稳定触发、NOOP/RETRIEVE/GENERATE/PREFETCH、最多 3 个候选、最多 2 个并行任务。
+- 预测取消、超时和过期、锁定与原子发布；记录语音段结束前的生成启动与候选 ready 时间。
+- 验收：真实生成至少一次在语音结束前启动；方向改变时取消旧候选；迟到结果不能发布。
 
-## M2 · 核心差异：预测与 Q&A
+## M2 · 上下文演示与 Q&A
 - 上下文窗口、资料检索、已有页复用优先、增量推理及并发上限。
-- 预测候选缓冲、取消、过期、preview lock、atomic commit；未说完开始准备；问题改口时撤销。
+- Q&A 分支、主线恢复、双窗口权限和重连；Zero Deck 与 Prepared Presentation。
 - 实际测试 Prepared、Zero Deck、Q&A。无资料时明确标注现场假设。
 - 验收：至少一次未说完时启动真实生成；至少一次候选在按键前 ready；至少一次临时问答分支后回主线；故意制造迟到结果不能发布；已有页命中不生成重复页。
 

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.anyppt-process.json
+.playwright-cli/
+.env*
+!.env.example
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
