@@ -148,6 +148,7 @@ export async function predictAndGenerate(session: Session, text: string, segment
     const issues = schemaIssues();
     if (parsed.success) issues.push(...contentIssues(parsed.data, permitted));
     if (issues.length) {
+      addMetric(session, "generation.lifecycle", segmentId, { requestId, state: "repairing" });
       const repairResponse = await fetch("https://api.deepseek.com/chat/completions", {
         method: "POST",
         signal: controller.signal,
@@ -176,6 +177,7 @@ export async function predictAndGenerate(session: Session, text: string, segment
         prompt_tokens: promptTokens,
         completion_tokens: completionTokens,
       };
+      addMetric(session, "generation.lifecycle", segmentId, { requestId, state: "validating" });
       parsed = parseResponse(raw);
       if (!parsed.success) {
         const repairIssues = parsed.error.issues.map((issue) => `${issue.path.join(".") || "response"}: ${issue.message}`).join("; ");

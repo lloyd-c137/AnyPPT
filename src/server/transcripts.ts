@@ -1,5 +1,5 @@
 import { transcriptSchema, type TranscriptSegment } from "@/lib/contracts";
-import { addMetric, broadcast, type Session } from "@/server/session-store";
+import { addMetric, broadcast, queueConsoleUpdate, type Session } from "@/server/session-store";
 import { predictAndGenerate } from "@/server/intelligence";
 
 // Both input adapters release only observed text through this reducer.
@@ -53,15 +53,21 @@ function startPrediction(session: Session, segment: TranscriptSegment) {
   addMetric(session, "transcript.usable", segment.id, { final: segment.final });
   broadcast(session, "generation.status", { active: true }, ["presenter"]);
   void predictAndGenerate(session, segment.text, segment.id, segment.revision, controller).then((result) => {
-    if (!result || session.status !== "listening") return;
+    if (!result || session.status !== "listening") {
+      if (!controller.signal.aborted && session.status === "listening") addMetric(session, "generation.discarded", segment.id, { reason: "stale_or_duplicate_result" });
+      return;
+    }
+    session.lastDecision = { action: result.decision.action, reason: result.decision.reason, intentKey: result.decision.intentKey, at: Date.now() };
+    addMetric(session, "decision.completed", segment.id, { action: result.decision.action });
     broadcast(session, result.candidate ? "candidate.updated" : "decision", result.candidate ? { candidate: result.candidate, decision: result.decision } : { decision: result.decision }, ["presenter"]);
   }).catch((error) => {
-    if (controller.signal.aborted) return;
+    if (controller.signal.aborted && !(controller.signal.reason instanceof Error && controller.signal.reason.message === "Model request timed out")) return;
     if (/HTTP (402|401|403)/.test(String(error))) session.modelUnavailable = true;
     addMetric(session, "generation.failed", segment.id, { message: String(error) });
     broadcast(session, "error.recoverable", { message: error instanceof Error ? error.message : "Generation unavailable." }, ["presenter"]);
   }).finally(() => {
     if (session.jobs.get(segment.id) === controller) session.jobs.delete(segment.id);
     broadcast(session, "generation.status", { active: session.jobs.size > 0 }, ["presenter"]);
+    queueConsoleUpdate(session);
   });
 }

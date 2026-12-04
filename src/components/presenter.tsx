@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Simulator } from "@/components/simulator";
+import { ConsoleOverview, ConsoleActivity, type ConsoleStatus } from "@/components/console-status";
 import { SlideCanvas } from "@/components/slides/slide-canvas";
 import type { Candidate, Slide, TranscriptSegment } from "@/lib/contracts";
 
 type DisplaySlide = Slide | { id: string; kind: "original"; title: string; text: string; index: number; pageNumber: number; documentId: string } | null;
-type Snapshot = { theme: "light" | "dark"; status: string; displayVersion: number; visibleSlide: DisplaySlide; candidates: Candidate[]; transcripts: TranscriptSegment[]; mainline: { id: string; title: string; index: number }[]; mainCursor: number; branchAnchor: number | null; metrics: { type: string; at: number; detail?: Record<string, unknown> }[] };
+type Snapshot = { console?: ConsoleStatus; theme: "light" | "dark"; status: string; displayVersion: number; visibleSlide: DisplaySlide; candidates: Candidate[]; transcripts: TranscriptSegment[]; mainline: { id: string; title: string; index: number }[]; mainCursor: number; branchAnchor: number | null; metrics: { type: string; at: number; detail?: Record<string, unknown> }[] };
 
 export function Presenter({ id }: { id: string }) {
   const [token, setToken] = useState("");
@@ -17,6 +18,9 @@ export function Presenter({ id }: { id: string }) {
   const [error, setError] = useState("");
   const [inputSource, setInputSource] = useState("simulator");
   const [generating, setGenerating] = useState(false);
+  const [runtime, setRuntime] = useState<ConsoleStatus | null>(null);
+  const [modelConfigured, setModelConfigured] = useState<boolean | null>(null);
+  const [modelName, setModelName] = useState("");
   const [speechReady, setSpeechReady] = useState(false);
   const [micReady, setMicReady] = useState(false);
   const [showTranscript, setShowTranscript] = useState(true);
@@ -30,7 +34,7 @@ export function Presenter({ id }: { id: string }) {
 
   useEffect(() => { candidateIdRef.current = selectedCandidate; }, [selectedCandidate]);
   useEffect(() => { snapshotRef.current = snapshot; }, [snapshot]);
-  useEffect(() => { fetch("/api/status").then((response) => response.json()).then((status: { speech?: boolean }) => setSpeechReady(status.speech === true)).catch(() => setSpeechReady(false)); }, []);
+  useEffect(() => { fetch("/api/status").then((response) => response.json()).then((status: { speech?: boolean; generation?: boolean; model?: string }) => { setSpeechReady(status.speech === true); setModelConfigured(status.generation === true); setModelName(status.model ?? ""); }).catch(() => setSpeechReady(false)); }, []);
 
   useEffect(() => {
     const access = sessionStorage.getItem(`anyppt:${id}:presenter`) ?? "";
@@ -52,7 +56,14 @@ export function Presenter({ id }: { id: string }) {
         if (message.type === "snapshot") {
           const value = message.snapshot as Snapshot;
           setSnapshot(value);
+          setRuntime(value.console ?? null);
+          setGenerating(Boolean(value.console?.jobs.length));
           setConnection(value.status === "degraded" ? "degraded" : "connected");
+        } else if (message.type === "console.status") {
+          const state = message.console as ConsoleStatus;
+          setRuntime(state);
+          setGenerating(state.jobs.length > 0);
+          setSnapshot((current) => current ? { ...current, status: state.status, mainCursor: state.mainCursor, branchAnchor: state.branchAnchor, candidates: state.candidates.map((candidate) => { const prior = current.candidates.find((item) => item.id === candidate.id); return prior ? { ...candidate, slide: prior.slide } as Candidate : candidate; }) } : current);
         } else if (message.type === "session.status") {
           const status = String(message.status || "unknown");
           setSnapshot((current) => current ? { ...current, status } : current);
@@ -86,7 +97,8 @@ export function Presenter({ id }: { id: string }) {
           setError("");
         } else if (message.type === "candidate.invalidated") {
           setSelectedCandidate("");
-          setSnapshot((current) => current ? { ...current, candidates: message.all ? [] : current.candidates.filter((candidate) => candidate.status === "locked") } : current);
+          const invalidated = Array.isArray(message.candidateIds) ? message.candidateIds : [];
+          setSnapshot((current) => current ? { ...current, candidates: message.all ? [] : current.candidates.filter((candidate) => !invalidated.includes(candidate.id)) } : current);
         } else if (message.type === "error.recoverable") {
           setError(String(message.message || "Slide generation failed."));
         }
@@ -188,17 +200,18 @@ export function Presenter({ id }: { id: string }) {
 
   return <main className="presenter-shell">
     <header className="presenter-topbar"><a className="wordmark light" href="/">anyppt<span>.</span></a><div className="topbar-center"><span className={`status-led ${snapshot?.status === "listening" ? "live" : ""}`} />{snapshot?.status === "listening" ? inputSource === "simulator" ? "SIMULATOR" : "LISTENING" : snapshot?.status === "paused" ? "PAUSED" : snapshot?.status === "degraded" ? "DEGRADED" : snapshot?.status === "ended" ? "STOPPED" : connection.toUpperCase()}</div><div className="topbar-actions"><a className="audience-link" href={`/audience/${id}?token=${encodeURIComponent(audienceToken)}`} target="anyppt-audience">Open audience ↗</a></div></header>
+    <ConsoleOverview runtime={runtime} connection={connection} status={snapshot?.status ?? "ready"} inputSource={inputSource} latest={latestTranscript} selected={selected} hasSlide={Boolean(current)} generating={generating} micReady={micReady} modelConfigured={modelConfigured} modelName={modelName}/>
     <section className="presenter-workspace">
-      <div className="stage-column"><div className="stage-caption"><span>ON SCREEN</span><span>{current ? "kind" in current && current.kind === "original" ? `PAGE ${current.index + 1} / ${snapshot?.mainline.length ?? 0}` : "GENERATED PAGE" : "NO PAGE YET"}</span></div><div className="stage-current"><SlideCanvas slide={current} sessionId={id} token={token} tone={snapshot?.theme ?? "light"} /></div><div className="stage-controls"><button onClick={() => send({ type: "navigation.prev" })} aria-label="Previous slide">←</button><button className="next-control" onClick={advance}>Next <span>→</span></button><span className="key-hint">SPACE / →</span><button className="return-control" onClick={() => send({ type: "navigation.return" })}>Return to mainline <span>↑</span></button></div>
-        <div className="live-transcript"><div className="transcript-heading"><span><i className={`status-led ${snapshot?.status === "listening" ? "live" : ""}`} /> LIVE TRANSCRIPT</span><button onClick={() => setShowTranscript(!showTranscript)}>{showTranscript ? "Hide" : "Show"}</button></div>{showTranscript && <p>{latestTranscript?.text || "Conversation appears here after you start the selected input."}</p>}</div>
+      <div className="stage-column"><div className="stage-caption"><span>On screen</span><span>{current ? "kind" in current && current.kind === "original" ? `PAGE ${current.index + 1} / ${snapshot?.mainline.length ?? 0}` : "GENERATED PAGE" : "NO PAGE YET"}</span></div><div className="stage-current"><SlideCanvas slide={current} sessionId={id} token={token} tone={snapshot?.theme ?? "light"} /></div><div className="stage-controls"><button onClick={() => send({ type: "navigation.prev" })} aria-label="Previous slide">←</button><button className="next-control" onClick={advance}>Next <span>→</span></button><span className="key-hint">SPACE / →</span><button className="return-control" onClick={() => send({ type: "navigation.return" })}>Return to mainline <span>↑</span></button></div>
+        <div className="live-transcript"><div className="transcript-heading"><span>Live transcript {latestTranscript && <small className="transcript-kind">{latestTranscript.role ?? "unknown"} · {latestTranscript.final ? "Final" : "Partial"} · r{latestTranscript.revision}</small>}</span><button onClick={() => setShowTranscript(!showTranscript)}>{showTranscript ? "Hide" : "Show"}</button></div>{showTranscript && <div className="transcript-feed">{snapshot?.transcripts.length ? snapshot.transcripts.slice(-5).map((line) => <div key={line.id} className={"transcript-line " + (!line.final ? "partial" : "")}><small>{line.role ?? "unknown"} · {line.speakerId ?? "unknown speaker"} · {line.final ? "Final" : "Partial"}</small><p>{line.text}</p></div>) : <p>Conversation appears here after you start the selected input.</p>}</div>}</div>
         {inputSource === "simulator" && <Simulator active={snapshot?.status === "listening"} paused={snapshot?.status === "paused"} send={send} />}
       </div>
       <aside className="candidate-column"><div className="operator-panel"><span className="eyebrow-small">Session</span>{error && <p className="presenter-error" role="status">{error}</p>}{snapshot?.status === "listening" ? <div className="listener-actions"><span className="mic-indicator"><i /> {inputSource === "simulator" ? "Simulator active" : "Microphone active"}</span><button onClick={pause}>Pause listening</button><button className="stop-button" onClick={stop}>Stop session</button></div> : <div className="listener-actions"><button className="listen-button" disabled={connection !== "connected" || (inputSource === "microphone" && !speechReady)} onClick={startListening}>{inputSource === "simulator" ? snapshot?.status === "paused" ? "Resume simulator" : "Start simulator" : !speechReady ? "Speech setup required" : snapshot?.status === "paused" ? "Resume listening" : snapshot?.status === "degraded" ? "Retry microphone" : "Start live listening"}<span>↗</span></button><button className="stop-button" onClick={stop}>Stop session</button></div>}{inputSource === "microphone" && !micReady && snapshot?.status !== "listening" && <small>{speechReady ? "Live speech is off. Mainline slides remain available." : "Configure SONIOX_API_KEY on the Node server to enable live speech."}</small>}</div><div className="candidate-heading"><div><h2>Up next</h2></div><span className="candidate-count">{candidates.length}/3</span></div>
-        {selected ? <button className={`candidate-preview ${selectedCandidate === selected.id ? "selected" : ""}`} onClick={() => setSelectedCandidate(selected.id)} aria-label="Select next candidate"><div className="candidate-topline"><span>{selected.status === "locked" ? "LOCKED" : "READY"}</span><span>{selected.kind === "original" ? "REUSED PAGE" : "PRIVATE PREVIEW"}</span></div><div className="candidate-canvas"><SlideCanvas slide={selected.slide} sessionId={id} token={token} tone={snapshot?.theme ?? "light"} renderVersion={0} onRendered={() => send({ type: "candidate.previewed", candidateId: selected.id, slideId: selected.slide.id })} onRenderError={() => send({ type: "candidate.reject", candidateId: selected.id })} /></div><div className="candidate-info"><h3>{selected.slide.title}</h3><div className="candidate-meta"><span>{selected.kind === "original" ? "prepared presentation" : selected.slide.disclosure.replaceAll("_", " ")}</span><span>{selected.kind === "original" ? "original page" : `${selected.slide.evidence.length} source${selected.slide.evidence.length === 1 ? "" : "s"}`}</span></div></div></button> : <div className="candidate-empty"><div className="empty-preview" aria-hidden="true"><span/><span/></div><strong>{generating ? "Preparing slide…" : "No slide prepared"}</strong><p>New slides appear here before you present them.</p></div>}
+        {selected ? <button className={`candidate-preview ${selectedCandidate === selected.id ? "selected" : ""}`} onClick={() => setSelectedCandidate(selected.id)} aria-label="Select next candidate"><div className="candidate-topline"><span>{!selected.previewed ? "Rendering preview" : selected.status === "locked" ? "Locked" : "Ready"}</span><span>{selected.kind === "original" ? "Reused page" : "Private preview"}</span></div><div className="candidate-canvas"><SlideCanvas slide={selected.slide} sessionId={id} token={token} tone={snapshot?.theme ?? "light"} renderVersion={0} onRendered={() => send({ type: "candidate.previewed", candidateId: selected.id, slideId: selected.slide.id })} onRenderError={() => send({ type: "candidate.reject", candidateId: selected.id })} /></div><div className="candidate-info"><h3>{selected.slide.title}</h3><div className="candidate-meta"><span>{selected.kind === "original" ? "prepared presentation" : selected.slide.disclosure.replaceAll("_", " ")}</span><span>{selected.kind === "original" ? "original page" : `${selected.slide.evidence.length} source${selected.slide.evidence.length === 1 ? "" : "s"}`}</span></div></div></button> : <div className="candidate-empty"><div className="empty-preview" aria-hidden="true"><span/><span/></div><strong>{generating ? "Preparing slide…" : "No slide prepared"}</strong><p>New slides appear here before you present them.</p></div>}
         {candidates.filter((candidate) => candidate.id !== selected?.id).map((candidate) => <button key={candidate.id} className="alternative-row" onClick={() => setSelectedCandidate(candidate.id)}><span className="alternative-mark">↗</span><span><strong>{candidate.slide.title}</strong><small>{candidate.reason}</small></span><span className="alternative-status">{candidate.status}</span></button>)}
         {selected && <div className="candidate-actions"><button onClick={() => toggleLock(selected)}>{selected.status === "locked" ? "Unlock" : "Lock candidate"}</button><button onClick={() => skip(selected)}>Skip</button></div>}
         {selected && <details className="evidence-panel"><summary>Context & sources</summary><p>{selected.reason}</p>{selected.kind === "generated" && selected.slide.evidence.map((item) => <div className="evidence-item" key={item.id}><strong>{item.label}</strong><p>{item.excerpt}</p></div>)}{selected.kind === "original" && <div className="evidence-item"><strong>{selected.slide.title}</strong><p>Reused from the imported presentation, page {selected.slide.index + 1}.</p></div>}</details>}
-        <details className="session-measurements"><summary>Session measurements</summary><button onClick={() => send({ type: "snapshot.get" })}>Refresh measurements</button><p>Measured simulator input; microphone performance is deferred.</p>{snapshot?.metrics.filter((metric) => ["generation.response", "candidate.ready", "audience.rendered"].includes(metric.type)).slice(-6).map((metric, index) => <p key={index}>{metric.type}: {String(metric.detail?.durationMs ?? metric.detail?.renderMs ?? "recorded")} ms</p>)}</details>
+        <ConsoleActivity runtime={runtime} connected={connection === "connected" || connection === "degraded"}/>
         
       </aside>
     </section>

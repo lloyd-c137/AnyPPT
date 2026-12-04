@@ -4,7 +4,7 @@ import { WebSocket, WebSocketServer } from "ws";
 import { randomUUID } from "node:crypto";
 import { URL } from "node:url";
 import type { TranscriptSegment } from "./src/lib/contracts";
-import { addMetric, advanceSession, broadcast, getSession, restoreHistory, returnToMainline, snapshot, teardown, type Session } from "./src/server/session-store";
+import { addMetric, advanceSession, broadcast, getSession, restoreHistory, returnToMainline, snapshot, teardown, queueConsoleUpdate, type Session } from "./src/server/session-store";
 import { ingestTranscript } from "./src/server/transcripts";
 import { createSession } from "./src/server/session-store";
 import { acquireRuntimeLock } from "./src/server/runtime-lock";
@@ -27,6 +27,7 @@ function send(socket: WebSocket, type: string, data: object = {}) {
 
 function sessionBroadcast(session: Session, type: string, data: object = {}) {
   broadcast(session, type, data, type.startsWith("display.") || type.startsWith("session.") ? ["presenter", "audience"] : ["presenter"]);
+  queueConsoleUpdate(session);
 }
 
 function sendSnapshot(socket: WebSocket, session: Session, role: "presenter" | "audience") {
@@ -45,6 +46,7 @@ function stopSpeech(socket: WebSocket, session: Session) {
   session.jobs.clear();
   session.timers.forEach(clearTimeout);
   session.timers.clear();
+  queueConsoleUpdate(session);
 }
 
 function attachSoniox(socket: WebSocket, session: Session) {
@@ -243,7 +245,8 @@ function navigate(session: Session, message: Record<string, unknown>) {
   }
   const selected = session.candidates.find((candidate) => candidate.id === message.candidateId);
   if (selected && (!selected.previewed || Date.now() - selected.createdAt > 20000)) {
-    if (Date.now() - selected.createdAt > 20000) session.candidates = session.candidates.filter((candidate) => candidate.id !== selected.id);
+    if (Date.now() - selected.createdAt > 20000) { session.candidates = session.candidates.filter((candidate) => candidate.id !== selected.id); addMetric(session, "candidate.expired", undefined, { reason: "ttl", candidateId: selected.id }); }
+    else addMetric(session, "navigation.ignored", undefined, { reason: "preview_not_ready" });
     sendSnapshotToPresenters(session);
     return;
   }
@@ -272,12 +275,13 @@ app.prepare().then(() => {
     socket.anypptRole = role;
     session.peers.add(socket);
     sendSnapshot(socket, session, role);
+    queueConsoleUpdate(session);
     socket.on("message", (payload, isBinary) => {
       if (role === "audience") {
         if (!isBinary) {
           try {
             const message = JSON.parse(payload.toString());
-            if (message.type === "display.rendered" && Number.isInteger(message.displayVersion)) {
+            if (message.type === "display.rendered" && Number.isInteger(message.displayVersion) && message.displayVersion === session.displayVersion && session.displayVersion > 0) {
               session.displayAck.set(message.displayVersion, Date.now());
               const command = [...session.metrics].reverse().find((metric) => metric.type === "navigation.command" && metric.detail?.displayVersion === message.displayVersion);
               addMetric(session, "audience.rendered", undefined, { displayVersion: message.displayVersion, audienceAckAt: Date.now(), renderMs: Number(message.renderMs) || null, keyToAckMs: command ? Date.now() - Number(command.detail?.commandAt) : null });
@@ -351,11 +355,12 @@ app.prepare().then(() => {
         returnToMainline(session);
       } else if (message.type === "candidate.reject") {
         session.candidates = session.candidates.filter((candidate) => candidate.id !== message.candidateId);
+        addMetric(session, "candidate.rejected", undefined, { reason: "visual_validation_failed", candidateId: message.candidateId });
         sendSnapshotToPresenters(session);
         send(socket, "error.recoverable", { message: "Candidate layout could not be prepared safely. Current slide is unchanged." });
       } else if (message.type === "candidate.previewed") {
         const candidate = session.candidates.find((item) => item.id === message.candidateId && item.slide.id === message.slideId);
-        if (candidate) { candidate.previewed = true; addMetric(session, "candidate.lifecycle", candidate.sourceSegmentId, { state: "previewed", candidateId: candidate.id }); addMetric(session, "candidate.prerendered", candidate.sourceSegmentId, { candidateId: candidate.id }); }
+        if (candidate && !candidate.previewed) { candidate.previewed = true; addMetric(session, "candidate.lifecycle", candidate.sourceSegmentId, { state: "previewed", candidateId: candidate.id }); addMetric(session, "candidate.prerendered", candidate.sourceSegmentId, { candidateId: candidate.id }); }
       } else if (message.type === "candidate.lock") {
         const candidate = session.candidates.find((item) => item.id === message.candidateId);
         if (candidate) {
@@ -379,10 +384,12 @@ app.prepare().then(() => {
     });
     socket.on("close", () => {
       session.peers.delete(socket);
+      queueConsoleUpdate(session);
       if (role === "presenter") stopSpeech(socket, session);
     });
     socket.on("error", () => {
       session.peers.delete(socket);
+      queueConsoleUpdate(session);
       if (role === "presenter") stopSpeech(socket, session);
     });
   });

@@ -11,6 +11,7 @@ export type Session = {
   audienceToken: string;
   status: "ready" | "listening" | "paused" | "ended" | "degraded";
   modelUnavailable?: boolean;
+  lastDecision?: { action: string; reason: string; intentKey: string; at: number };
   evidenceVersion: number;
   theme: "light" | "dark";
   inputSource: "simulator" | "microphone";
@@ -68,6 +69,47 @@ export function broadcast(session: Session, type: string, data: unknown = {}, ro
 export function addMetric(session: Session, type: string, segmentId?: string, detail?: Record<string, unknown>) {
   session.metrics.push({ type, at: Date.now(), ...(segmentId ? { segmentId } : {}), ...(detail ? { detail } : {}) });
   if (session.metrics.length > 1000) session.metrics.splice(0, session.metrics.length - 1000);
+  if (type !== "input.released") queueConsoleUpdate(session);
+}
+
+// Presenter-only projection of existing session state, not a second state machine.
+export function consoleStatus(session: Session) {
+  const recent = session.metrics.filter((m) => m.type !== "input.released").slice(-24);
+  return {
+    status: session.status,
+    inputSource: session.inputSource,
+    modelUnavailable: session.modelUnavailable === true,
+    jobs: [...session.jobs.keys()].map((segmentId) => {
+      const records = session.metrics.filter((m) => m.segmentId === segmentId);
+      const planned = [...records].reverse().find((m) => m.type === "generation.lifecycle" && m.detail?.state === "planned");
+      const stage = [...records].reverse().find((m) => m.at >= (planned?.at ?? 0) && (m.type === "generation.lifecycle" || m.type === "generation.started"));
+      const phase = stage?.type === "generation.started" ? "requesting" : String(stage?.detail?.state ?? "planned");
+      return { segmentId, startedAt: planned?.at ?? Date.now(), phase };
+    }),
+    candidates: session.candidates,
+    lastDecision: session.lastDecision ?? null,
+    mainCursor: session.mainCursor,
+    mainlineCount: session.mainline.length,
+    branchAnchor: session.branchAnchor,
+    historyCursor: session.displayHistoryCursor,
+    historyCount: session.displayHistory.length,
+    generatedCount: session.history.length,
+    displayVersion: session.displayVersion,
+    audienceCount: [...session.peers].filter((p) => (p as WebSocket & { anypptRole?: string }).anypptRole === "audience" && p.readyState === 1).length,
+    audienceAckAt: session.displayAck.get(session.displayVersion) ?? null,
+    lastInputAt: [...session.metrics].reverse().find((m) => m.type === "input.released")?.at ?? null,
+    recent,
+  };
+}
+
+const consoleQueued = new WeakSet<Session>();
+export function queueConsoleUpdate(session: Session) {
+  if (consoleQueued.has(session)) return;
+  consoleQueued.add(session);
+  queueMicrotask(() => {
+    consoleQueued.delete(session);
+    broadcast(session, "console.status", { console: consoleStatus(session) }, ["presenter"]);
+  });
 }
 
 export function commitSlide(session: Session, slide: Slide | Session["visibleSlide"], kind: "generated" | "original" = "generated", branch = false) {
@@ -103,6 +145,7 @@ export function restoreHistory(session: Session, cursor: number) {
   session.displayVersion++;
   session.revision++;
   broadcast(session, "display.committed", { slide: entry.slide, kind: entry.kind, replay: true });
+  addMetric(session, "display.committed", undefined, { kind: entry.kind, slideId: entry.slide.id, replay: true });
   return true;
 }
 
@@ -128,7 +171,7 @@ export function returnToMainline(session: Session) {
 export function snapshot(session: Session, role: "presenter" | "audience") {
   const base = { theme: session.theme, id: session.id, status: session.status, revision: session.revision, displayVersion: session.displayVersion, visibleSlide: session.visibleSlide };
   if (role === "audience") return base;
-  return { ...base, candidates: session.candidates, transcripts: session.transcripts.slice(-30), mainline: session.mainline, mainCursor: session.mainCursor, historyCursor: session.historyCursor, displayHistoryCursor: session.displayHistoryCursor, materials: session.materials.map(({ id, name }) => ({ id, name })), metrics: session.metrics.slice(-80), branchAnchor: session.branchAnchor };
+  return { ...base, console: consoleStatus(session), candidates: session.candidates, transcripts: [...session.segments.values()].slice(-30), mainline: session.mainline, mainCursor: session.mainCursor, historyCursor: session.historyCursor, displayHistoryCursor: session.displayHistoryCursor, materials: session.materials.map(({ id, name }) => ({ id, name })), metrics: session.metrics.slice(-80), branchAnchor: session.branchAnchor };
 }
 
 export function teardown(session: Session) {
