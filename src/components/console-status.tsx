@@ -27,6 +27,8 @@ const eventNames: Record<string, string> = {
   "generation.canceled": "Request canceled", "generation.discarded": "Stale result discarded",
   "generation.failed": "Generation failed", "display.committed": "Slide published",
   "audience.rendered": "Audience rendered slide", "session.paused": "Input paused",
+  "presenter.connected": "Presenter connected", "presenter.disconnected": "Presenter disconnected",
+  "audience.connected": "Audience connected", "audience.disconnected": "Audience disconnected",
   "session.stopped": "Session stopped", "session.listening": "Input started", "candidate.skipped": "Candidate skipped", "candidate.locked": "Candidate locked", "candidate.unlocked": "Candidate unlocked", "navigation.ignored": "Navigation held"
 };
 const seconds = (ms: number) => (Math.max(0, ms) / 1000).toFixed(1) + "s";
@@ -37,6 +39,7 @@ function eventDetail(metric: ConsoleMetric) {
   if (typeof d?.keyToAckMs === "number") return elapsed(d.keyToAckMs);
   if (typeof d?.action === "string") return d.action;
   if (typeof d?.displayVersion === "number") return "Frame " + d.displayVersion;
+  if (typeof d?.peerCount === "number") return d.peerCount + " connected";
   if (typeof d?.reason === "string") return d.reason.replaceAll("_", " ");
   if (typeof d?.message === "string") return d.message.slice(0, 180);
   return "";

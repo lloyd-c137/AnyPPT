@@ -274,6 +274,7 @@ app.prepare().then(() => {
     }
     socket.anypptRole = role;
     session.peers.add(socket);
+    addMetric(session, `${role}.connected`, undefined, { peerCount: [...session.peers].filter((peer) => (peer as WebSocket & { anypptRole?: string }).anypptRole === role && peer.readyState === WebSocket.OPEN).length });
     sendSnapshot(socket, session, role);
     queueConsoleUpdate(session);
     socket.on("message", (payload, isBinary) => {
@@ -401,8 +402,9 @@ app.prepare().then(() => {
         } else queueConsoleUpdate(session);
       } else if (message.type === "snapshot.get") sendSnapshot(socket, session, "presenter");
     });
-    socket.on("close", () => {
+    socket.on("close", (code) => {
       session.peers.delete(socket);
+      addMetric(session, `${role}.disconnected`, undefined, { peerCount: [...session.peers].filter((peer) => (peer as WebSocket & { anypptRole?: string }).anypptRole === role && peer.readyState === WebSocket.OPEN).length, code });
       if (role === "audience" && ![...session.peers].some((peer) => (peer as WebSocket & { anypptRole?: string }).anypptRole === "audience" && peer.readyState === WebSocket.OPEN)) session.displayAck.delete(session.displayVersion);
       queueConsoleUpdate(session);
       if (role === "presenter") stopSpeech(socket, session);
