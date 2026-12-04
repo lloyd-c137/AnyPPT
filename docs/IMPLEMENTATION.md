@@ -25,13 +25,14 @@ v0.2 M0–M4 implemented; M5 functional checks run, performance and broader visu
 - Browser inspected signed line/bar and cycle fixtures, plus 20 recorded real-model outputs at thumbnail size and Chinese audience pages at full size. Five-step composite density led to a full-width adjustment. No observed critical project-fact invention in this synthetic set.
 - Fresh provider failures (402), missing-environment invocation, one json-render API signature mismatch and one gallery TS inference error were observed and resolved/reported, not hidden as success. Provider now responds; 402 is historical evidence, not a current blocker.
 - Styled production browser navigation-to-paint acknowledgment: 30 cached PDF/history commands, P50 28 ms, P95 50 ms, max 128 ms; this is not physical keyboard timing. First run was invalidated for stale CSS after a rebuild; restarted service and repeated successfully.
+- Latest console follow-up: synced `28cfcaf`, read `docs/CONSOLE-STATUS.md`, and verified live input revisions/roles, real DeepSeek NOOP and GENERATE events, model duration, preview rendering, expiry, and pause through production browser state. A real 2.1 s generation produced a clearly labelled offline-sync proposal. Found and fixed the expired-lock inconsistency; `pnpm typecheck`, `pnpm test` (8/8), and `pnpm build` pass. See `docs/CONSOLE-STATUS.md` for what remains unverified. Setup mobile and empty Audience screenshots were visually inspected. The user Chrome Presenter tab was blank after production restart while the Playwright production route rendered; final Chrome rendering remains unresolved.
 - Full methods, commands, raw artifacts, actual outcomes and measurement limitations: docs/PERFORMANCE-v0.2.md.
 
 ## Remaining critical tasks / limits
 
 - Physical-keyboard-to-paint timing, independent usefulness/adoption scoring, broader grounded Q&A latency and real network-disconnect test remain unverified. No complete performance acceptance claim.
 - json-render actual-model comparative quality/cost/latency has not been established; one React contract retained. Limited composite layouts and lexical evidence validation have known ceilings.
-- Inspect all layout families on mobile/full audience size; current generated sample is mostly flow/comparison/diagram. Long graph labels and dense composite text may require compression.
+- Inspect all layout families on mobile/full audience size; current generated sample is mostly flow/comparison/diagram. Long graph labels and dense composite text may require compression. Recheck candidate lock after the TTL fix and the Chrome/Playwright rendering discrepancy.
 
 ## Current blocker
 

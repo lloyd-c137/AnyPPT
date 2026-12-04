@@ -14,6 +14,7 @@ export type ConsoleStatus = {
   displayVersion: number; audienceCount: number; audienceAckAt: number | null;
   lastInputAt: number | null; recent: ConsoleMetric[];
 };
+export const candidateExpired = (candidate: Candidate, now = Date.now()) => candidate.status !== "locked" && now - candidate.createdAt > 20000;
 const phaseNames: Record<string, string> = { planned: "Preparing context", requesting: "Model processing", validating: "Validating output", repairing: "Repairing output" };
 const decisionNames: Record<string, string> = { NOOP: "No new slide needed", RETRIEVE: "Reuse existing slide", GENERATE: "Generate slide", PREFETCH: "Prepare ahead" };
 const eventNames: Record<string, string> = {
@@ -48,8 +49,8 @@ export function ConsoleOverview({ runtime, connection, status, inputSource, late
   const connected = connection === "connected" || connection === "degraded";
   const online = connected && runtime !== null;
   const jobs = online && runtime ? runtime.jobs : [];
-  const ready = online && runtime ? runtime.candidates.filter((c) => c.previewed && now - c.createdAt <= 20000).length : 0;
-  const valid = selected && now - selected.createdAt <= 20000;
+  const ready = online && runtime ? runtime.candidates.filter((c) => c.previewed && !candidateExpired(c, now)).length : 0;
+  const valid = selected && !candidateExpired(selected, now);
   const lastOutcome = runtime?.recent.slice().reverse().find((m) => ["generation.failed", "decision.completed", "generation.discarded", "generation.canceled"].includes(m.type));
   const lastDuration = runtime?.recent.slice().reverse().find((m) => m.type === "generation.response")?.detail?.durationMs;
   const inputValue = !online ? "Unavailable" : status === "paused" ? "Paused" : status === "ended" ? "Stopped" : status === "degraded" ? "Input error" : status !== "listening" ? "Not started" : latest && !latest.final ? "Receiving partial" : "Awaiting speech";
@@ -82,6 +83,6 @@ export function ConsoleActivity({ runtime, connected }: { runtime: ConsoleStatus
 export function CandidateReadiness({ candidate }: { candidate: Candidate }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(timer); }, []);
-  const expired = now - candidate.createdAt > 20000;
+  const expired = candidateExpired(candidate, now);
   return <span style={expired ? { color: "#d5ab6a" } : undefined}>{expired ? "Expired" : !candidate.previewed ? "Rendering preview" : candidate.status === "locked" ? "Locked" : "Ready"}</span>;
 }

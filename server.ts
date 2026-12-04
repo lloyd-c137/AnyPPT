@@ -244,8 +244,8 @@ function navigate(session: Session, message: Record<string, unknown>) {
     return;
   }
   const selected = session.candidates.find((candidate) => candidate.id === message.candidateId);
-  if (selected && (!selected.previewed || Date.now() - selected.createdAt > 20000)) {
-    if (Date.now() - selected.createdAt > 20000) { session.candidates = session.candidates.filter((candidate) => candidate.id !== selected.id); addMetric(session, "candidate.expired", undefined, { reason: "ttl", candidateId: selected.id }); }
+  if (selected && (!selected.previewed || selected.status !== "locked" && Date.now() - selected.createdAt > 20000)) {
+    if (selected.status !== "locked" && Date.now() - selected.createdAt > 20000) { session.candidates = session.candidates.filter((candidate) => candidate.id !== selected.id); addMetric(session, "candidate.expired", undefined, { reason: "ttl", candidateId: selected.id }); broadcast(session, "error.recoverable", { message: "This preview expired before it was published. Review the current candidate before advancing." }, ["presenter"]); }
     else addMetric(session, "navigation.ignored", undefined, { reason: "preview_not_ready" });
     sendSnapshotToPresenters(session);
     return;
@@ -365,6 +365,18 @@ app.prepare().then(() => {
       } else if (message.type === "candidate.lock") {
         const candidate = session.candidates.find((item) => item.id === message.candidateId);
         if (candidate) {
+          if (!candidate.previewed) {
+            sendSnapshotToPresenters(session);
+            broadcast(session, "error.recoverable", { message: "This preview is still rendering and cannot be locked yet." }, ["presenter"]);
+            return;
+          }
+          if (candidate.status !== "locked" && Date.now() - candidate.createdAt > 20000) {
+            session.candidates = session.candidates.filter((item) => item.id !== candidate.id);
+            addMetric(session, "candidate.expired", candidate.sourceSegmentId, { reason: "lock_after_ttl", candidateId: candidate.id });
+            sendSnapshotToPresenters(session);
+            broadcast(session, "error.recoverable", { message: "This preview expired before it could be locked. Review a current candidate." }, ["presenter"]);
+            return;
+          }
           candidate.status = "locked";
           addMetric(session, "candidate.locked", candidate.sourceSegmentId, { candidateId: candidate.id });
           session.revision++;
